@@ -30,14 +30,26 @@
 
   <div class="msg" id="msg"></div>
 
+  <!-- Tambah banyak sekaligus -->
   <div class="panel">
+    <div class="ptitle">Tambah banyak (paste / upload file)</div>
+    <textarea id="bulkText" placeholder="Satu username per baris, contoh:&#10;Krockedodloo&#10;Builderman&#10;Roblox"></textarea>
+    <div class="hint">Atau upload file .txt (satu username per baris):</div>
+    <input type="file" id="bulkFile" accept=".txt,text/plain" style="margin-top:8px">
+    <div style="margin-top:12px"><button class="btn" id="bulkBtn" onclick="bulkAdd()">Cek & Tambah semua</button></div>
+    <div class="hint">Otomatis ambil avatar, display name, user ID, dan badge verified untuk tiap username.</div>
+  </div>
+
+  <!-- Tambah satuan -->
+  <div class="panel">
+    <div class="ptitle">Tambah satuan</div>
     <div class="formrow">
       <div class="full">
         <label class="f">Username Roblox</label>
         <input id="username" placeholder="mis. Krockedodloo" autocomplete="off">
       </div>
       <div>
-        <label class="f">Kategori</label>
+        <label class="f">Label (opsional)</label>
         <select id="category">
           <option value="">—</option>
           <option value="datpol">datpol</option>
@@ -54,6 +66,7 @@
         <button class="btn" id="addBtn" onclick="add()">Tambah</button>
       </div>
     </div>
+    <div class="hint">Label & "verif mail" di sini manual — status email tidak bisa dibaca dari username.</div>
   </div>
 
   <div class="count" id="count"></div>
@@ -66,22 +79,26 @@ const $ = i => document.getElementById(i);
 let pass = sessionStorage.getItem('admin') || '';
 
 function showMsg(t, ok){ const m=$('msg'); m.textContent=t; m.className='msg show '+(ok?'ok':'err'); }
-
 function showPanel(){ $('loginBox').style.display='none'; $('panel').style.display='block'; load(); }
 
-function doLogin(){
+async function doLogin(){
   pass = $('pass').value;
   sessionStorage.setItem('admin', pass);
-  // validasi dengan 1 request percobaan
-  fetch('/api/accounts', {method:'POST', headers:{'Content-Type':'application/json','x-admin':pass}, body:JSON.stringify({action:'ping'})})
-    .then(r => { if(r.status===401){ $('loginErr').classList.add('show'); sessionStorage.removeItem('admin'); } else showPanel(); });
+  const r = await fetch('/api/accounts', {method:'POST', headers:{'Content-Type':'application/json','x-admin':pass}, body:JSON.stringify({action:'ping'})});
+  if (r.ok) { showPanel(); return; }
+  sessionStorage.removeItem('admin');
+  let m = 'Password salah.';
+  try { const d = await r.json(); if (d.detail) m = d.detail; } catch(_){}
+  $('loginErr').textContent = m; $('loginErr').classList.add('show');
 }
 function logout(){ sessionStorage.removeItem('admin'); location.reload(); }
 
 async function api(body){
   const r = await fetch('/api/accounts', {method:'POST', headers:{'Content-Type':'application/json','x-admin':pass}, body:JSON.stringify(body)});
-  if(r.status===401){ logout(); return null; }
-  return r.json();
+  if (r.status === 401) { logout(); return null; }
+  let d = {};
+  try { d = await r.json(); } catch(_) { return {error:'server', detail:'Respon server tidak valid.'}; }
+  return d;
 }
 
 async function add(){
@@ -91,6 +108,7 @@ async function add(){
   const d = await api({action:'add', username, category:$('category').value, verifMail:$('verif').checked});
   $('addBtn').disabled = false;
   if(!d) return;
+  if(d.detail) return showMsg(d.detail, false);
   if(d.error==='notfound') return showMsg('Username tidak ditemukan di Roblox.', false);
   if(d.error==='dup') return showMsg(d.name+' sudah ada.', false);
   if(d.error) return showMsg('Gagal menambah.', false);
@@ -99,16 +117,35 @@ async function add(){
   load();
 }
 
+async function bulkAdd(){
+  let text = $('bulkText').value || '';
+  const file = $('bulkFile').files[0];
+  if (file) { try { text += '\n' + await file.text(); } catch(_){} }
+  const usernames = text.split(/[\n,\r;]+/).map(s=>s.trim()).filter(Boolean);
+  if(!usernames.length) return showMsg('Isi dulu username-nya.', false);
+  $('bulkBtn').disabled = true;
+  showMsg('Memproses '+usernames.length+' username...', true);
+  const d = await api({action:'bulk', usernames});
+  $('bulkBtn').disabled = false;
+  if(!d) return;
+  if(d.detail) return showMsg(d.detail, false);
+  if(d.error) return showMsg('Gagal: '+d.error, false);
+  $('bulkText').value=''; $('bulkFile').value='';
+  showMsg(`Selesai — ${d.added} ditambahkan, ${d.dup} sudah ada, ${d.notfound} tidak ketemu.`, true);
+  load();
+}
+
 async function del(id){
   if(!confirm('Hapus akun ini?')) return;
-  await api({action:'delete', id}); load();
+  const d = await api({action:'delete', id}); if(d && d.detail) return showMsg(d.detail,false); load();
 }
-async function refresh(id){ await api({action:'refresh', id}); load(); }
+async function refresh(id){ const d = await api({action:'refresh', id}); if(d && d.detail) return showMsg(d.detail,false); load(); }
 
 async function load(){
-  const r = await fetch('/api/accounts');
-  const list = await r.json();
-  $('count').textContent = list.length + ' akun';
+  let list = [];
+  try { const r = await fetch('/api/accounts'); list = await r.json(); if(list.error){ showMsg(list.detail||'Gagal memuat.',false); list=[]; } }
+  catch(_){ showMsg('Gagal memuat daftar.', false); }
+  $('count').textContent = (list.length||0) + ' akun';
   $('list').innerHTML = list.map(a => `
     <div class="acc">
       <img src="${esc(a.avatar||'')}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
@@ -127,7 +164,6 @@ async function load(){
     </div>`).join('') || '<div class="empty">Belum ada akun.</div>';
 }
 
-// auto masuk kalau password sudah tersimpan
 if(pass) showPanel();
 $('pass') && $('pass').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
 </script>
