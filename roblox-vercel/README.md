@@ -23,3 +23,4 @@ Selesai. Buka:
 - "verif mail", "datpol", "datver" = **label manual** yang diset di admin,
   karena status email terverifikasi TIDAK bisa dibaca dari username publik.
 - Yang otomatis terdeteksi dari username: avatar, display name, user ID, badge verified.
+
