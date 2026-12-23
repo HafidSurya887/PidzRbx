@@ -30,14 +30,13 @@
 
   <div class="msg" id="msg"></div>
 
-  <!-- Tambah banyak sekaligus -->
+  <!-- Tambah banyak -->
   <div class="panel">
     <div class="ptitle">Tambah banyak (paste / upload file)</div>
     <textarea id="bulkText" placeholder="Satu username per baris, contoh:&#10;Krockedodloo&#10;Builderman&#10;Roblox"></textarea>
-    <div class="hint">Atau upload file .txt (satu username per baris):</div>
+    <div class="hint">Atau upload file .txt:</div>
     <input type="file" id="bulkFile" accept=".txt,text/plain" style="margin-top:8px">
     <div style="margin-top:12px"><button class="btn" id="bulkBtn" onclick="bulkAdd()">Cek & Tambah semua</button></div>
-    <div class="hint">Otomatis ambil avatar, display name, user ID, dan badge verified untuk tiap username.</div>
   </div>
 
   <!-- Tambah satuan -->
@@ -50,12 +49,7 @@
       </div>
       <div>
         <label class="f">Label (opsional)</label>
-        <select id="category">
-          <option value="">—</option>
-          <option value="datpol">datpol</option>
-          <option value="datver">datver</option>
-          <option value="datpen">datpen</option>
-        </select>
+        <select id="category"><option value="">—</option><option value="datpol">datpol</option><option value="datver">datver</option><option value="datpen">datpen</option></select>
       </div>
       <div>
         <label class="f">&nbsp;</label>
@@ -66,106 +60,156 @@
         <button class="btn" id="addBtn" onclick="add()">Tambah</button>
       </div>
     </div>
-    <div class="hint">Label & "verif mail" di sini manual — status email tidak bisa dibaca dari username.</div>
+  </div>
+
+  <!-- Pengaturan tampilan -->
+  <div class="panel">
+    <div class="ptitle">Pengaturan tampilan</div>
+
+    <label class="f">Tombol salin</label>
+    <div id="btnEditor"></div>
+    <button class="btn ghost sm" onclick="addCopyBtn()" style="margin-top:4px">+ Tambah tombol</button>
+
+    <label class="f" style="margin-top:18px">Urutan baris di kartu (centang = tampil)</label>
+    <div id="orderEditor"></div>
+
+    <div style="margin-top:14px"><button class="btn" onclick="saveSettings()">Simpan pengaturan</button></div>
   </div>
 
   <div class="count" id="count"></div>
   <div class="list" id="list"></div>
 </div>
 
+<script src="app.js"></script>
 <script>
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const $ = i => document.getElementById(i);
+const $ = (i) => document.getElementById(i);
 let pass = sessionStorage.getItem('admin') || '';
+let settings = DEFAULT_SETTINGS;
+let orderEdit = [];
+const FIELDS = [['displayName','Display name'],['username','Username'],['id','User ID'],['profile','Profil']];
+const FLABEL = Object.fromEntries(FIELDS);
 
 function showMsg(t, ok){ const m=$('msg'); m.textContent=t; m.className='msg show '+(ok?'ok':'err'); }
-function showPanel(){ $('loginBox').style.display='none'; $('panel').style.display='block'; load(); }
+
+async function showPanel(){
+  $('loginBox').style.display='none'; $('panel').style.display='block';
+  try { settings = await (await fetch('/api/settings')).json(); } catch(_){ settings = DEFAULT_SETTINGS; }
+  buildEditor();
+  load();
+}
 
 async function doLogin(){
-  pass = $('pass').value;
-  sessionStorage.setItem('admin', pass);
+  pass = $('pass').value; sessionStorage.setItem('admin', pass);
   const r = await fetch('/api/accounts', {method:'POST', headers:{'Content-Type':'application/json','x-admin':pass}, body:JSON.stringify({action:'ping'})});
-  if (r.ok) { showPanel(); return; }
+  if (r.ok) return showPanel();
   sessionStorage.removeItem('admin');
-  let m = 'Password salah.';
-  try { const d = await r.json(); if (d.detail) m = d.detail; } catch(_){}
-  $('loginErr').textContent = m; $('loginErr').classList.add('show');
+  let m='Password salah.'; try{ const d=await r.json(); if(d.detail) m=d.detail; }catch(_){}
+  $('loginErr').textContent=m; $('loginErr').classList.add('show');
 }
 function logout(){ sessionStorage.removeItem('admin'); location.reload(); }
 
-async function api(body){
-  const r = await fetch('/api/accounts', {method:'POST', headers:{'Content-Type':'application/json','x-admin':pass}, body:JSON.stringify(body)});
-  if (r.status === 401) { logout(); return null; }
-  let d = {};
-  try { d = await r.json(); } catch(_) { return {error:'server', detail:'Respon server tidak valid.'}; }
-  return d;
+async function apiPost(url, body){
+  const r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json','x-admin':pass}, body:JSON.stringify(body)});
+  if (r.status===401){ logout(); return null; }
+  try { return await r.json(); } catch(_){ return {error:'server', detail:'Respon server tidak valid.'}; }
+}
+const api = (body) => apiPost('/api/accounts', body);
+
+/* ---------- Pengaturan: editor ---------- */
+function fieldSelect(sel){
+  return `<select class="cb-field">${FIELDS.map(([v,l])=>`<option value="${v}" ${v===sel?'selected':''}>${l}</option>`).join('')}</select>`;
+}
+function copyBtnRow(b){
+  return `<div class="setrow">
+    <input type="text" class="cb-label" value="${esc(b.label)}" placeholder="Label" maxlength="20">
+    ${fieldSelect(b.field)}
+    <button class="iconbtn" onclick="this.closest('.setrow').remove()">✕</button>
+  </div>`;
+}
+function addCopyBtn(){ $('btnEditor').insertAdjacentHTML('beforeend', copyBtnRow({label:'Baru', field:'username'})); }
+
+function buildEditor(){
+  $('btnEditor').innerHTML = (settings.copyButtons||[]).map(copyBtnRow).join('');
+  const order = (settings.order&&settings.order.length)?settings.order:DEFAULT_SETTINGS.order;
+  orderEdit = order.map(f=>({field:f, show:true}));
+  for (const [f] of FIELDS) if(!order.includes(f)) orderEdit.push({field:f, show:false});
+  renderOrder();
+}
+function renderOrder(){
+  $('orderEditor').innerHTML = orderEdit.map((o,i)=>`
+    <div class="ordrow ${o.show?'':'off'}">
+      <input type="checkbox" ${o.show?'checked':''} onchange="toggleOrder(${i})">
+      <span class="nm">${FLABEL[o.field]}</span>
+      <button class="iconbtn" onclick="moveOrder(${i},-1)">↑</button>
+      <button class="iconbtn" onclick="moveOrder(${i},1)">↓</button>
+    </div>`).join('');
+}
+function toggleOrder(i){ orderEdit[i].show=!orderEdit[i].show; renderOrder(); }
+function moveOrder(i,d){ const j=i+d; if(j<0||j>=orderEdit.length) return; [orderEdit[i],orderEdit[j]]=[orderEdit[j],orderEdit[i]]; renderOrder(); }
+
+async function saveSettings(){
+  const copyButtons = [...$('btnEditor').querySelectorAll('.setrow')].map(r=>({
+    label: r.querySelector('.cb-label').value.trim(),
+    field: r.querySelector('.cb-field').value,
+  }));
+  const order = orderEdit.filter(o=>o.show).map(o=>o.field);
+  if(!order.length) return showMsg('Minimal 1 baris harus tampil.', false);
+  const d = await apiPost('/api/settings', {copyButtons, order});
+  if(!d) return;
+  if(d.detail) return showMsg(d.detail, false);
+  if(d.error) return showMsg('Gagal simpan pengaturan.', false);
+  settings = d.settings;
+  showMsg('Pengaturan tersimpan.', true);
+  load();
 }
 
+/* ---------- Akun ---------- */
 async function add(){
-  const username = $('username').value.trim();
-  if(!username) return;
-  $('addBtn').disabled = true;
-  const d = await api({action:'add', username, category:$('category').value, verifMail:$('verif').checked});
-  $('addBtn').disabled = false;
+  const username=$('username').value.trim(); if(!username) return;
+  $('addBtn').disabled=true;
+  const d=await api({action:'add', username, category:$('category').value, verifMail:$('verif').checked});
+  $('addBtn').disabled=false;
   if(!d) return;
-  if(d.detail) return showMsg(d.detail, false);
-  if(d.error==='notfound') return showMsg('Username tidak ditemukan di Roblox.', false);
-  if(d.error==='dup') return showMsg(d.name+' sudah ada.', false);
-  if(d.error) return showMsg('Gagal menambah.', false);
+  if(d.detail) return showMsg(d.detail,false);
+  if(d.error==='notfound') return showMsg('Username tidak ditemukan di Roblox.',false);
+  if(d.error==='dup') return showMsg(d.name+' sudah ada.',false);
+  if(d.error) return showMsg('Gagal menambah.',false);
   $('username').value=''; $('verif').checked=false;
-  showMsg('Ditambahkan: '+d.account.name, true);
-  load();
+  showMsg('Ditambahkan: '+d.account.name,true); load();
 }
-
 async function bulkAdd(){
-  let text = $('bulkText').value || '';
-  const file = $('bulkFile').files[0];
-  if (file) { try { text += '\n' + await file.text(); } catch(_){} }
-  const usernames = text.split(/[\n,\r;]+/).map(s=>s.trim()).filter(Boolean);
-  if(!usernames.length) return showMsg('Isi dulu username-nya.', false);
-  $('bulkBtn').disabled = true;
-  showMsg('Memproses '+usernames.length+' username...', true);
-  const d = await api({action:'bulk', usernames});
-  $('bulkBtn').disabled = false;
+  let text=$('bulkText').value||''; const file=$('bulkFile').files[0];
+  if(file){ try{ text+='\n'+await file.text(); }catch(_){} }
+  const usernames=text.split(/[\n,\r;]+/).map(s=>s.trim()).filter(Boolean);
+  if(!usernames.length) return showMsg('Isi dulu username-nya.',false);
+  $('bulkBtn').disabled=true; showMsg('Memproses '+usernames.length+' username...',true);
+  const d=await api({action:'bulk', usernames});
+  $('bulkBtn').disabled=false;
   if(!d) return;
-  if(d.detail) return showMsg(d.detail, false);
-  if(d.error) return showMsg('Gagal: '+d.error, false);
+  if(d.detail) return showMsg(d.detail,false);
+  if(d.error) return showMsg('Gagal: '+d.error,false);
   $('bulkText').value=''; $('bulkFile').value='';
-  showMsg(`Selesai — ${d.added} ditambahkan, ${d.dup} sudah ada, ${d.notfound} tidak ketemu.`, true);
-  load();
+  showMsg(`Selesai — ${d.added} ditambahkan, ${d.dup} sudah ada, ${d.notfound} tidak ketemu.`,true); load();
 }
-
-async function del(id){
-  if(!confirm('Hapus akun ini?')) return;
-  const d = await api({action:'delete', id}); if(d && d.detail) return showMsg(d.detail,false); load();
-}
-async function refresh(id){ const d = await api({action:'refresh', id}); if(d && d.detail) return showMsg(d.detail,false); load(); }
+async function del(id){ if(!confirm('Hapus akun ini?')) return; const d=await api({action:'delete', id}); if(d&&d.detail) return showMsg(d.detail,false); load(); }
+async function refresh(id){ const d=await api({action:'refresh', id}); if(d&&d.detail) return showMsg(d.detail,false); load(); }
 
 async function load(){
-  let list = [];
-  try { const r = await fetch('/api/accounts'); list = await r.json(); if(list.error){ showMsg(list.detail||'Gagal memuat.',false); list=[]; } }
-  catch(_){ showMsg('Gagal memuat daftar.', false); }
-  $('count').textContent = (list.length||0) + ' akun';
-  $('list').innerHTML = list.map(a => `
-    <div class="acc">
-      <img src="${esc(a.avatar||'')}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
-      <div class="info">
-        <div class="dn">${esc(a.displayName)} ${a.verifiedBadge?'<span class="badge vb">✔</span>':''}</div>
-        <div class="hn">@${esc(a.name)} · ID ${esc(a.id)}</div>
-        <div class="tags">
-          ${a.verifMail?'<span class="badge verif">verif mail</span>':''}
-          ${a.category?`<span class="badge cat">${esc(a.category)}</span>`:''}
-        </div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:6px">
-        <button class="btn ghost sm" onclick="refresh('${esc(a.id)}')">Refresh</button>
-        <button class="btn danger sm" onclick="del('${esc(a.id)}')">Hapus</button>
-      </div>
-    </div>`).join('') || '<div class="empty">Belum ada akun.</div>';
+  let list=[];
+  try{
+    const [ra,rs]=await Promise.all([fetch('/api/accounts'), fetch('/api/settings')]);
+    list=await ra.json(); settings=await rs.json();
+    if(list.error){ showMsg(list.detail||'Gagal memuat.',false); list=[]; }
+  }catch(_){ showMsg('Gagal memuat daftar.',false); }
+  $('count').textContent=(list.length||0)+' akun';
+  const actions=(id)=>`<div style="display:flex;flex-direction:column;gap:6px">
+    <button class="btn ghost sm" onclick="refresh('${esc(id)}')">Refresh</button>
+    <button class="btn danger sm" onclick="del('${esc(id)}')">Hapus</button></div>`;
+  $('list').innerHTML = list.map(a=>accCard(a, settings, actions(a.id))).join('') || '<div class="empty">Belum ada akun.</div>';
 }
 
 if(pass) showPanel();
-$('pass') && $('pass').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+$('pass') && $('pass').addEventListener('keydown', e=>{ if(e.key==='Enter') doLogin(); });
 </script>
 </body>
 </html>

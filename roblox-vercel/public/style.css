@@ -31,6 +31,10 @@ label.f{display:block;font-size:12px;color:var(--mut);margin:0 0 5px 2px}
 .acc .dn{font-weight:700;font-size:16px;display:flex;align-items:center;gap:6px}
 .acc .hn{color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.copyrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cbtn{background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
+.cbtn:active{border-color:var(--accent2)}
+.cbtn.copied{background:rgba(47,169,104,.15);border-color:rgba(47,169,104,.4);color:#7fd6a5}
 .badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;line-height:1.4}
 .badge.cat{background:transparent;border:1px solid #6b4a2e;color:#d9ad7a}
 .badge.verif{background:rgba(47,169,104,.14);color:#53c98a;border:1px solid rgba(47,169,104,.3)}
@@ -52,6 +56,16 @@ textarea:focus{border-color:var(--accent2)}
 .hint{color:var(--mut);font-size:12px;margin:8px 2px 0}
 .ptitle{font-size:14px;font-weight:700;margin:0 0 12px}
 input[type=file]{padding:9px;font-size:13px}
+/* editor pengaturan */
+.setrow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.setrow input[type=text]{flex:1}
+.setrow select{width:130px}
+.setrow .grip{color:var(--mut);font-size:12px;min-width:84px}
+.iconbtn{background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:9px;width:34px;height:38px;font-size:15px;cursor:pointer;flex:none}
+.iconbtn:active{border-color:var(--accent2)}
+.ordrow{display:flex;gap:8px;align-items:center;margin-bottom:8px;background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:8px 10px}
+.ordrow .nm{flex:1;font-size:14px}
+.ordrow.off .nm{color:var(--mut)}
 .login{max-width:340px;margin:60px auto}
 .login .panel{text-align:center}
 .login input{margin:14px 0}
