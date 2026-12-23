@@ -1,20 +1,44 @@
-import { kv } from '@vercel/kv';
+import { Redis } from '@upstash/redis';
 import { robloxLookup, robloxLookupMany } from './lookup.js';
 
 export const maxDuration = 60;
 
 const KEY = 'accounts';
 
+// Baca kredensial dari env var apa pun namanya (Upstash / Redis / KV)
+function getRedis() {
+  const url =
+    process.env.KV_REST_API_URL ||
+    process.env.UPSTASH_REDIS_REST_URL ||
+    process.env.REDIS_REST_URL;
+  const token =
+    process.env.KV_REST_API_TOKEN ||
+    process.env.UPSTASH_REDIS_REST_TOKEN ||
+    process.env.REDIS_REST_TOKEN;
+  if (!url || !token) return null;
+  return new Redis({ url, token });
+}
+
 async function getList(res) {
-  try {
-    return (await kv.get(KEY)) || [];
-  } catch (e) {
+  const redis = getRedis();
+  if (!redis) {
     res.status(500).json({
       error: 'kv',
-      detail: 'Database (Vercel KV) belum terhubung. Di dashboard: Storage → Create Database → KV → Connect ke project ini, lalu Redeploy.',
+      detail: 'Database belum terhubung. Di dashboard: Storage → pilih Upstash → Connect ke project ini, lalu Redeploy.',
     });
     return null;
   }
+  try {
+    return (await redis.get(KEY)) || [];
+  } catch (e) {
+    res.status(500).json({ error: 'kv', detail: 'Gagal baca database: ' + (e.message || e) });
+    return null;
+  }
+}
+
+async function setList(list) {
+  const redis = getRedis();
+  if (redis) await redis.set(KEY, list);
 }
 
 export default async function handler(req, res) {
@@ -55,7 +79,7 @@ export default async function handler(req, res) {
       info.category = body.category || '';
       info.addedAt = Date.now();
       list.push(info);
-      await kv.set(KEY, list);
+      await setList(list);
       return res.json({ ok: true, account: info });
     }
 
@@ -75,14 +99,14 @@ export default async function handler(req, res) {
         existing.add(String(f.id));
         added++;
       }
-      await kv.set(KEY, list);
+      await setList(list);
       return res.json({ ok: true, added, dup, notfound: Math.max(0, distinct - found.length) });
     }
 
     if (action === 'delete') {
       const id = String(body.id || '');
       list = list.filter((a) => String(a.id) !== id);
-      await kv.set(KEY, list);
+      await setList(list);
       return res.json({ ok: true });
     }
 
@@ -98,7 +122,7 @@ export default async function handler(req, res) {
           }
         }
       }
-      await kv.set(KEY, list);
+      await setList(list);
       return res.json({ ok: true });
     }
 
