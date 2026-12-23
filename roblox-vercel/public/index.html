@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daftar Akun Roblox</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Daftar Akun</h1>
+      <div class="sub" id="count">memuat...</div>
+    </div>
+    <a class="btn ghost sm" href="admin.html">Admin</a>
+  </div>
+
+  <div class="searchbar">
+    <input id="q" placeholder="Cari username / display name..." autocomplete="off">
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">Belum ada akun. Tambah lewat halaman Admin.</div>
+</div>
+
+<script>
+const grid = document.getElementById('grid');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let data = [];
+
+function card(a){
+  return `<div class="acc" data-s="${esc((a.name+' '+a.displayName).toLowerCase())}">
+    <img src="${esc(a.avatar||'')}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+    <div class="info">
+      <div class="dn">${esc(a.displayName)} ${a.verifiedBadge?'<span class="badge vb">✔</span>':''}</div>
+      <div class="hn">@${esc(a.name)} · ID ${esc(a.id)}</div>
+      <div class="tags">
+        ${a.verifMail?'<span class="badge verif">verif mail</span>':''}
+        ${a.category?`<span class="badge cat">${esc(a.category)}</span>`:''}
+      </div>
+    </div>
+  </div>`;
+}
+
+function render(list){
+  document.getElementById('count').textContent = list.length + ' akun';
+  document.getElementById('empty').style.display = list.length ? 'none' : 'block';
+  grid.innerHTML = list.map(card).join('');
+}
+
+async function load(){
+  try{
+    const r = await fetch('/api/accounts');
+    data = await r.json();
+    render(data);
+  }catch(e){ document.getElementById('count').textContent = 'gagal memuat'; }
+}
+
+document.getElementById('q').addEventListener('input', e => {
+  const v = e.target.value.toLowerCase().trim();
+  render(data.filter(a => (a.name+' '+a.displayName).toLowerCase().includes(v)));
+});
+
+load();
+</script>
+</body>
+</html>
