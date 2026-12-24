@@ -1,6 +1,0 @@
-{
-  "regions": ["bom1"],
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- .",
-  "crons": [{ "path": "/cron/backup", "schedule": "0 20 * * *" }],
-  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
-}
