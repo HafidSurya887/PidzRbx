@@ -30,3 +30,4 @@ Selesai. Buka:
 - Urutan informasi dan tombol salin dapat diatur di halaman admin.
 - Endpoint publik `/api/accounts` hanya mengirim data profil publik dan tidak mengirim password atau IP. Admin yang sudah lolos autentikasi dapat memuat data internal melalui header `x-admin`.
 - Halaman publik tidak menampilkan password atau IP. Halaman profil menandai informasi yang belum tersedia, bukan mengisi data perkiraan. Status password dan DATPOL/DATVER tidak diverifikasi oleh pemeriksaan username publik.
+
