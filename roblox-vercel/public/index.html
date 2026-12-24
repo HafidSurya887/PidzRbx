@@ -69,13 +69,39 @@ function dateLabel(value) {
   return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
+function gameIcon(g) {
+  return g.icon
+    ? `<img class="game-ic" src="${esc(g.icon)}" alt="" loading="lazy" onerror="this.classList.add('ph');this.removeAttribute('src')">`
+    : `<span class="game-ic ph"></span>`;
+}
+
 function gamesBlock(title, num, games, emptyText, withBadge) {
   const items = (games || []).map((g) =>
-    `<div class="game-row"><span class="game-name">${esc(g.name || 'Game')}</span>${withBadge && g.count != null ? `<span class="game-badge">${esc(g.count)} badge</span>` : ''}</div>`
+    `<div class="game-row">${gameIcon(g)}<span class="game-name">${esc(g.name || 'Game')}</span>${withBadge && g.count != null ? `<span class="game-badge">${esc(g.count)} badge</span>` : ''}</div>`
   ).join('');
   return `<div class="detail-section">
       <div class="detail-section-title"><span>${num}</span><h3>${esc(title)}</h3></div>
       ${items ? `<div class="game-list">${items}</div>` : `<div class="detail-placeholder"><span>${esc(emptyText)}</span></div>`}
+    </div>`;
+}
+
+function inventoryBlock(num, items) {
+  const list = items || [];
+  if (!list.length) {
+    return `<div class="detail-section">
+        <div class="detail-section-title"><span>${num}</span><h3>Item dipakai</h3></div>
+        <div class="detail-placeholder"><span>Tidak ada item avatar publik yang terbaca.</span></div>
+      </div>`;
+  }
+  const cells = list.map((it) =>
+    `<div class="inv-cell">
+        <div class="inv-thumb">${it.image ? `<img src="${esc(it.image)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div>
+        <span class="inv-name">${esc(it.name || 'Item')}</span>
+      </div>`
+  ).join('');
+  return `<div class="detail-section">
+      <div class="detail-section-title"><span>${num}</span><h3>Item dipakai (${list.length})</h3></div>
+      <div class="inv-grid">${cells}</div>
     </div>`;
 }
 
@@ -119,7 +145,8 @@ function detailMarkup(a, d) {
     const played = (d.gamesPlayed || []).length;
     gamesPart =
       gamesBlock(`Game dimainkan${played ? ' · ' + played : ''}`, '02', d.gamesPlayed, 'Belum ada badge game publik yang terbaca.', true) +
-      gamesBlock('Game favorit', '03', d.favoriteGames, 'Tidak ada game favorit publik.', false);
+      gamesBlock('Game favorit', '03', d.favoriteGames, 'Tidak ada game favorit publik.', false) +
+      inventoryBlock('04', d.wornItems);
   }
 
   const foot = `<div class="detail-actions">

@@ -42,6 +42,39 @@ async function getFavoriteGames(id) {
   return d.data.map((g) => ({ name: g.name || 'Game', id: g.id })).slice(0, 12);
 }
 
+// Ikon/logo game berdasarkan universe id (publik).
+async function getGameIcons(universeIds) {
+  const ids = [...new Set(universeIds.filter(Boolean).map(String))];
+  const map = {};
+  for (let i = 0; i < ids.length; i += 50) {
+    const chunk = ids.slice(i, i + 50).join(',');
+    const d = await getJson(
+      `https://thumbnails.roblox.com/v1/games/icons?universeIds=${chunk}&size=150x150&format=Png&isCircular=false`
+    );
+    if (d && Array.isArray(d.data)) for (const t of d.data) if (t.imageUrl) map[t.targetId] = t.imageUrl;
+  }
+  return map;
+}
+
+// Item avatar yang sedang dipakai (publik): nama + gambar.
+async function getWornItems(id) {
+  const d = await getJson(`https://avatar.roblox.com/v1/users/${encodeURIComponent(id)}/avatar`);
+  if (!d || !Array.isArray(d.assets)) return [];
+  const assets = d.assets
+    .map((x) => ({ id: x.id, name: x.name || 'Item', type: (x.assetType && x.assetType.name) || '' }))
+    .slice(0, 24);
+  const ids = assets.map((a) => a.id).filter(Boolean);
+  const thumbs = {};
+  for (let i = 0; i < ids.length; i += 50) {
+    const chunk = ids.slice(i, i + 50).join(',');
+    const t = await getJson(
+      `https://thumbnails.roblox.com/v1/assets?assetIds=${chunk}&size=150x150&format=Png&isCircular=false`
+    );
+    if (t && Array.isArray(t.data)) for (const it of t.data) if (it.imageUrl) thumbs[it.targetId] = it.imageUrl;
+  }
+  return assets.map((a) => ({ ...a, image: thumbs[a.id] || '' }));
+}
+
 // Badge dikelompokkan per game -> "game dimainkan" + jumlah badge.
 // Maksimal 4 halaman (400 badge) biar tetap cepat.
 async function getBadgeGames(id) {
@@ -59,7 +92,7 @@ async function getBadgeGames(id) {
       const uni = b.awardingUniverse || {};
       const key = uni.id || uni.name || 'lain';
       const name = uni.name || 'Game tidak diketahui';
-      const cur = byGame.get(key) || { name, count: 0, rootPlaceId: uni.rootPlaceId || null };
+      const cur = byGame.get(key) || { id: uni.id || null, name, count: 0, rootPlaceId: uni.rootPlaceId || null };
       cur.count++;
       byGame.set(key, cur);
     }
@@ -77,11 +110,20 @@ export default async function handler(req, res) {
   const user = await getUser(id);
   if (!user) return res.status(404).json({ error: 'notfound' });
 
-  const [avatar, favoriteGames, badgeInfo] = await Promise.all([
+  const [avatar, favoriteGames, badgeInfo, worn] = await Promise.all([
     getAvatar(id),
     getFavoriteGames(id),
     getBadgeGames(id),
+    getWornItems(id),
   ]);
+
+  // Lampirkan ikon/logo game (favorit + yang dimainkan).
+  const icons = await getGameIcons([
+    ...favoriteGames.map((g) => g.id),
+    ...badgeInfo.games.map((g) => g.id),
+  ]);
+  for (const g of favoriteGames) g.icon = icons[g.id] || '';
+  for (const g of badgeInfo.games) g.icon = icons[g.id] || '';
 
   res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
   return res.json({
@@ -90,5 +132,6 @@ export default async function handler(req, res) {
     favoriteGames,
     gamesPlayed: badgeInfo.games,
     totalBadges: badgeInfo.totalBadges,
+    wornItems: worn,
   });
 }

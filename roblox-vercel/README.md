@@ -31,4 +31,3 @@ Selesai. Buka:
 - Urutan baris dan tombol salin (USN / link profil) diatur di halaman admin.
 - Klik "Detail akun" untuk melihat daftar game dimainkan (dari badge) + game favorit,
   semuanya bersumber dari API resmi Roblox.
-
