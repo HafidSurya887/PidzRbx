@@ -76,7 +76,10 @@
     <div style="margin-top:14px"><button class="btn" onclick="saveSettings()">Simpan pengaturan</button></div>
   </div>
 
-  <div class="count" id="count"></div>
+  <div class="countbar" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px;flex-wrap:wrap">
+    <div class="count" id="count" style="margin:0"></div>
+    <button class="btn danger sm" id="deleteAllBtn" onclick="deleteAll()">🗑️ Hapus semua akun</button>
+  </div>
   <div class="list" id="list"></div>
 </div>
 
@@ -205,7 +208,19 @@ async function bulkAdd(){
   $('bulkText').value=''; $('bulkFile').value='';
   showMsg(`Selesai — ${d.added} ditambahkan, ${d.dup} duplikat, ${d.invalid} format tidak valid, ${d.notfound} username tidak ditemukan.`,true); load();
 }
-async function del(id){ if(!confirm('Hapus akun ini?')) return; const d=await api({action:'delete', id}); if(d&&d.detail) return showMsg(d.detail,false); load(); }
+async function del(id){ if(!confirm('Hapus akun ini?')) return; const d=await api({action:'delete', id}); if(d&&d.detail) return showMsg(d.detail,false); showMsg('Akun berhasil dihapus.',true); load(); }
+async function deleteAll(){
+  const total = Number(($('count').textContent.match(/\d+/)||[])[0] || 0);
+  if(!total) return showMsg('Belum ada akun untuk dihapus.',false);
+  if(!confirm(`Yakin hapus SEMUA ${total} akun? Tindakan ini tidak bisa dibatalkan.`)) return;
+  $('deleteAllBtn').disabled = true;
+  const d = await api({action:'deleteAll'});
+  $('deleteAllBtn').disabled = false;
+  if(!d) return;
+  if(d.detail || d.error) return showMsg(d.detail || 'Gagal menghapus semua akun.',false);
+  showMsg(`${d.deleted || total} akun berhasil dihapus.`,true);
+  load();
+}
 async function refresh(id){ const d=await api({action:'refresh', id}); if(d&&d.detail) return showMsg(d.detail,false); load(); }
 
 async function load(){
@@ -219,7 +234,8 @@ async function load(){
   const actions=(id)=>`<div style="display:flex;flex-direction:column;gap:6px">
     <button class="btn ghost sm" onclick="refresh('${esc(id)}')">Refresh</button>
     <button class="btn danger sm" onclick="del('${esc(id)}')">Hapus</button></div>`;
-  $('list').innerHTML = list.map(a=>accCard(a, settings, actions(a.id))).join('') || '<div class="empty">Belum ada akun.</div>';
+  $('list').innerHTML = list.map(a=>accCard(a, {...settings, copyButtons: []}, actions(a.id))).join('') || '<div class="empty">Belum ada akun.</div>';
+  $('deleteAllBtn').disabled = !list.length;
 }
 
 if(pass) showPanel();

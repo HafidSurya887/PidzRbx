@@ -55,10 +55,12 @@ async function copyText(txt, btn) {
     t.remove();
   }
   if (btn) {
-    const html = btn.innerHTML;
-    btn.innerHTML = iconSvg('copy') + '<span>tersalin</span>';
+    const html = btn.dataset.originalHtml || btn.innerHTML;
+    btn.dataset.originalHtml = html;
+    btn.innerHTML = '<span class="copy-check">✓</span><span>Tersalin</span>';
     btn.classList.add('copied');
-    setTimeout(() => { btn.innerHTML = html; btn.classList.remove('copied'); }, 900);
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(() => { btn.innerHTML = html; btn.classList.remove('copied'); }, 1800);
   }
 }
 

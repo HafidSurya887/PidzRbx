@@ -82,3 +82,7 @@ input[type=file]{padding:9px;font-size:13px}
 .acc .info .dn,.acc .info .hn{overflow-wrap:anywhere;white-space:normal}
 .copyrow .cbtn{min-height:34px}
 @media(max-width:480px){.acc{align-items:flex-start}.acc img{width:52px;height:52px}.copyrow{gap:5px}.copyrow .cbtn{padding:7px 9px}}
+
+.copy-check{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:rgba(47,169,104,.22);font-size:12px;font-weight:800;line-height:1}
+.cbtn.copied{background:rgba(47,169,104,.16);border-color:rgba(47,169,104,.55);color:#8be0ae}
+.btn.danger:disabled{opacity:.45;cursor:not-allowed}

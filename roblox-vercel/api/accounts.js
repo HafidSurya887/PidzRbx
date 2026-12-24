@@ -116,6 +116,12 @@ export default async function handler(req, res) {
       return res.json({ ok: true, added, dup, invalid: parsed.length - valid.length, notfound });
     }
 
+    if (action === 'deleteAll') {
+      const deleted = list.length;
+      await setList([]);
+      return res.json({ ok: true, deleted });
+    }
+
     if (action === 'delete') {
       const id = String(body.id || '');
       list = list.filter((a) => String(a.id) !== id);
