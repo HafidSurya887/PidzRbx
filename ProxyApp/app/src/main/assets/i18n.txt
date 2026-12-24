@@ -1,0 +1,2196 @@
+# Kamus bahasa Proxy Pidz.
+# "= teks"  : kalimat persis (satu baris tampilan)
+# "~ regex" : pola (seluruh baris), $1 $2 ... = bagian yang ditangkap
+# "> teks"  : potongan kalimat yang diganti di dalam pesan panjang
+# lalu "en: ..." dan "zh: ...". Baris kosong memisahkan blok. \n = baris baru.
+
+# ===================== umum / kepala =====================
+= Belum login
+en: Not logged in
+zh: 未登录
+
+= Residential Proxy
+en: Residential Proxy
+zh: 住宅代理
+
+~ VIP (\d+) hari
+en: VIP $1 days
+zh: VIP 剩余 $1 天
+
+= VIP habis
+en: VIP expired
+zh: VIP 已到期
+
+= Koneksi
+en: Connect
+zh: 连接
+
+= Target
+en: Target
+zh: 目标
+
+= Cari IP
+en: Find IP
+zh: 查找 IP
+
+= Akun
+en: Account
+zh: 账户
+
+# ===================== halaman Koneksi =====================
+= Tidak aktif
+en: Inactive
+zh: 未连接
+
+= Terhubung
+en: Connected
+zh: 已连接
+
+= Menyambungkan...
+en: Connecting...
+zh: 正在连接...
+
+= Menyambungkan…
+en: Connecting…
+zh: 正在连接…
+
+= Ketuk untuk menyambung
+en: Tap to connect
+zh: 点击连接
+
+= Ketuk untuk putus
+en: Tap to disconnect
+zh: 点击断开
+
+= Protokol koneksi
+en: Connection protocol
+zh: 连接协议
+
+= Protokol diganti. Berlaku untuk koneksi baru; putus & sambung lagi supaya semua app ikut.
+en: Protocol changed. It applies to new connections; disconnect and reconnect so all apps use it.
+zh: 协议已更改，仅对新连接生效；请断开后重新连接，让所有应用都使用新协议。
+
+= HTTP / HTTPS: tersambung ke server lewat HTTP CONNECT. Situs HTTPS tetap terenkripsi. Coba ini kalau SOCKS5 sering gagal atau diblokir jaringan.
+en: HTTP / HTTPS: connects to the server via HTTP CONNECT. HTTPS sites stay encrypted. Try this if SOCKS5 often fails or is blocked by your network.
+zh: HTTP / HTTPS：通过 HTTP CONNECT 连接服务器，HTTPS 网站仍然加密。如果 SOCKS5 经常失败或被网络拦截，可以试试这个。
+
+= SOCKS5: protokol bawaan, paling cocok untuk game dan semua jenis app.
+en: SOCKS5: the default protocol, best for games and all kinds of apps.
+zh: SOCKS5：默认协议，最适合游戏和各类应用。
+
+= Diagnosa jaringan ›
+en: Network diagnostics ›
+zh: 网络诊断 ›
+
+= Diagnosa jaringan ›
+en: Network diagnostics ›
+zh: 网络诊断 ›
+
+= Diagnosa jaringan
+en: Network diagnostics
+zh: 网络诊断
+
+= IP keluar
+en: Exit IP
+zh: 出口 IP
+
+= Lokasi
+en: Location
+zh: 位置
+
+= Durasi
+en: Duration
+zh: 时长
+
+= Lalu lintas sesi
+en: Session traffic
+zh: 本次流量
+
+~ total (.+)
+en: total $1
+zh: 共 $1
+
+= Unduh
+en: Download
+zh: 下载
+
+= Unggah
+en: Upload
+zh: 上传
+
+= Cara pakai
+en: How to use
+zh: 使用方法
+
+= Tempel IP target
+en: Paste the target IP
+zh: 粘贴目标 IP
+
+= Salin IP yang lokasinya mau ditiru, lalu tempel di tab Target. App langsung membaca negara, provinsi, kota, ASN, dan kode posnya.
+en: Copy the IP whose location you want to match, then paste it in the Target tab. The app reads its country, province, city, ASN and postal code right away.
+zh: 复制想要模仿其位置的 IP，粘贴到“目标”页。应用会立即识别其国家、省份、城市、ASN 和邮编。
+
+= Pilih cara mencari proxy
+en: Choose how to find a proxy
+zh: 选择代理匹配方式
+
+= Fleksibel: paling cepat, ikut stok yang tersedia dan memilih IP terdekat. Tercocok: lebih ketat, hanya tersambung kalau lokasinya sama.
+en: Flexible: fastest, follows available stock and picks the nearest IP. Exact: stricter, only connects when the location matches.
+zh: 灵活：最快，按现有库存连接并选择最近的 IP。精确：更严格，只有位置相同才会连接。
+
+= Tekan Sambungkan
+en: Tap Connect
+zh: 点击“连接”
+
+= Butuh IP yang benar-benar mirip? Pakai tab Cari IP (Smart / Ultimate), lalu tekan Hubungkan pada hasil terbaik.
+en: Need a really similar IP? Use the Find IP tab (Smart / Ultimate), then tap Connect on the best result.
+zh: 需要高度相似的 IP？使用“查找 IP”页（Smart / Ultimate），然后在最佳结果上点击“连接”。
+
+= Kalau gagal
+en: If it fails
+zh: 如果失败
+
+= Ketuk Bersihkan sesi & port, lalu coba lagi. Stok kota kecil kadang kosong sementara; app otomatis mencari yang terdekat.
+en: Tap Clear session & ports, then try again. Small cities are sometimes out of stock for a while; the app automatically finds the nearest one.
+zh: 点击“清除会话和端口”后重试。小城市有时会暂时缺货，应用会自动寻找最近的位置。
+
+= Di data seluler tersambung tapi internet tidak jalan?
+en: Connected on mobile data but no internet?
+zh: 使用移动数据时已连接但无法上网？
+
+= HP sedang membatasi app di latar. Izinkan Proxy Pidz: Baterai = Tidak dibatasi, Data latar belakang = aktif, dan matikan Penghemat Data.
+en: Your phone is restricting the app in the background. Allow Proxy Pidz: Battery = Unrestricted, Background data = on, and turn off Data Saver.
+zh: 手机正在限制应用后台运行。请允许 Proxy Pidz：电池 = 不受限制，后台数据 = 开启，并关闭省流量模式。
+
+= Buka pengaturan izin ›
+en: Open permission settings ›
+zh: 打开权限设置 ›
+
+= Buka pengaturan izin ›
+en: Open permission settings ›
+zh: 打开权限设置 ›
+
+= Masih bingung? Tanya Asisten CS ›
+en: Still unsure? Ask the CS Assistant ›
+zh: 还有疑问？问问客服助手 ›
+
+= Masih bingung? Tanya Asisten CS ›
+en: Still unsure? Ask the CS Assistant ›
+zh: 还有疑问？问问客服助手 ›
+
+= Bersihkan sesi & port
+en: Clear session & ports
+zh: 清除会话和端口
+
+= Sesi dibersihkan
+en: Session cleared
+zh: 会话已清除
+
+# ===================== halaman Target =====================
+= IP target
+en: Target IP
+zh: 目标 IP
+
+= Tempel
+en: Paste
+zh: 粘贴
+
+= Hapus
+en: Clear
+zh: 清空
+
+= Contoh: 182.8.179.5
+en: Example: 182.8.179.5
+zh: 例如：182.8.179.5
+
+= Lokasi target akan tampil di sini
+en: The target location will appear here
+zh: 目标位置将显示在这里
+
+= Negara
+en: Country
+zh: 国家
+
+= Provinsi
+en: Province
+zh: 省份
+
+= Kota
+en: City
+zh: 城市
+
+= Kode pos
+en: Postal code
+zh: 邮编
+
+= Cara memilih proxy
+en: How to pick a proxy
+zh: 代理选择方式
+
+= Tercocok
+en: Exact
+zh: 精确
+
+= Fleksibel
+en: Flexible
+zh: 灵活
+
+= Sambungkan
+en: Connect
+zh: 连接
+
+= Tercocok: hanya tersambung kalau kota atau provinsinya sama dengan target, dan IP-nya bersih (bukan proxy/hosting). Lebih ketat, sedikit lebih lama.
+en: Exact: only connects when the city or province matches the target and the IP is clean (not flagged as proxy/hosting). Stricter, a bit slower.
+zh: 精确：只有城市或省份与目标相同、且 IP 干净（未被标记为代理/托管）时才连接。更严格，稍慢一些。
+
+= Fleksibel: ikut stok provider. Dicari mulai dari kota + ASN target, lalu kota, provinsi, ASN, dan terakhir negara. Dari IP yang tersedia, dipilih yang paling dekat dengan target.
+en: Flexible: follows provider stock. It searches the target city + ASN first, then the city, province, ASN and finally the country. Among the available IPs, the one closest to the target is chosen.
+zh: 灵活：按供应商库存连接。依次搜索目标城市 + ASN、城市、省份、ASN，最后是国家。在可用 IP 中选择离目标最近的一个。
+
+~ Membaca lokasi (.+) \.\.\.
+en: Reading location of $1 ...
+zh: 正在读取 $1 的位置...
+
+= Lokasi IP ini tidak terbaca
+en: This IP's location could not be read
+zh: 无法读取此 IP 的位置
+
+= Tempel IP proxy dulu
+en: Paste an IP first
+zh: 请先粘贴 IP
+
+= IP ditempel
+en: IP pasted
+zh: 已粘贴 IP
+
+= Clipboard kosong
+en: Clipboard is empty
+zh: 剪贴板为空
+
+= Tidak bisa tersambung
+en: Could not connect
+zh: 无法连接
+
+= Gagal menyambung
+en: Connection failed
+zh: 连接失败
+
+= Gagal
+en: Failed
+zh: 失败
+
+= Belum ada proxy yang cocok. Coba lagi atau ubah lokasi.
+en: No matching proxy yet. Try again or change the location.
+zh: 暂无匹配的代理。请重试或更换位置。
+
+= Lokasi ini belum ada IP rumahan ber-IPv6, jadi memakai IPv4.
+en: No residential IPv6 is available for this location yet, so IPv4 is used.
+zh: 该位置暂无带 IPv6 的住宅 IP，因此使用 IPv4。
+
+= IP IPv6 belum tersedia untuk lokasi ini, mencoba IPv4...
+en: No IPv6 IP for this location yet, trying IPv4...
+zh: 该位置暂无 IPv6 IP，正在尝试 IPv4...
+
+= Belum ada proxy untuk lokasi IP ini, bahkan di mode Fleksibel. Coba lagi nanti.
+en: No proxy is available for this IP's location yet, even in Flexible mode. Please try again later.
+zh: 即使在灵活模式下，该 IP 位置也暂无可用代理。请稍后重试。
+
+= Semua akun proxy di server sedang ditolak penyedia (bahkan tanpa filter lokasi), kemungkinan kuota/traffic akun habis. Hubungi admin.
+en: All proxy accounts on the server are being rejected by the provider (even without a location filter); their quota/traffic is probably used up. Contact the admin.
+zh: 服务器上的所有代理账户都被供应商拒绝（即使不限位置），可能是流量配额已用完。请联系管理员。
+
+> Stok provider (
+en: Provider stock (
+zh: 供应商库存（
+
+> , IP acak), dipilih yang terdekat:
+en: , random IP), nearest picked:
+zh: ，随机 IP），已选最近：
+
+> Cocok (proxy yang sama seperti sebelumnya):
+en: Match (same proxy as before):
+zh: 匹配（与上次相同的代理）：
+
+> Dari provider (stok ada):
+en: From provider (in stock):
+zh: 来自供应商（有库存）：
+
+> Diminta ke provider:
+en: Requested from provider:
+zh: 已向供应商请求：
+
+> Dari pool, lokasi belum terverifikasi
+en: From pool, location not verified
+zh: 来自代理池，位置未验证
+
+> (lokasi belum dicek)
+en: (location not checked)
+zh: （位置未检查）
+
+> BUKAN kota/provinsi target (stok kota & provinsi target kosong):
+en: NOT the target city/province (target city & province out of stock):
+zh: 不是目标城市/省份（目标城市和省份无库存）：
+
+> Terdekat, tapi ditandai proxy/hosting:
+en: Nearest, but flagged as proxy/hosting:
+zh: 最近，但被标记为代理/托管：
+
+> Belum ada proxy tepat di
+en: No exact proxy yet in
+zh: 暂无精确匹配的代理，位于
+
+> . Coba lagi (IP berganti tiap coba) atau pindah ke mode Fleksibel.
+en: . Try again (the IP changes each try) or switch to Flexible mode.
+zh: 。请重试（每次 IP 都会变化）或切换到灵活模式。
+
+> Cocok:
+en: Match:
+zh: 匹配：
+
+> IP acak
+en: random IP
+zh: 随机 IP
+
+> Tingkat (P=provinsi K=kota Ki=kota induk A=ASN Z=kode pos, hidup/diterima):
+en: Levels (P=province K=city Ki=parent city A=ASN Z=postal code, live/received):
+zh: 层级（P=省份 K=城市 Ki=上级城市 A=ASN Z=邮编，可用/收到）：
+
+> Galat per akun (6 huruf awal login):
+en: Errors per account (first 6 letters of login):
+zh: 各账户错误（登录名前 6 位）：
+
+> provinsi + kota induk + ASN
+en: province + parent city + ASN
+zh: 省份 + 上级城市 + ASN
+
+> provinsi + kota induk
+en: province + parent city
+zh: 省份 + 上级城市
+
+> provinsi + kota + ASN + kode pos
+en: province + city + ASN + postal code
+zh: 省份 + 城市 + ASN + 邮编
+
+> negara + kota + ASN + kode pos
+en: country + city + ASN + postal code
+zh: 国家 + 城市 + ASN + 邮编
+
+> provinsi + kota + kode pos
+en: province + city + postal code
+zh: 省份 + 城市 + 邮编
+
+> provinsi + kota + ASN
+en: province + city + ASN
+zh: 省份 + 城市 + ASN
+
+> negara + kota + ASN
+en: country + city + ASN
+zh: 国家 + 城市 + ASN
+
+> provinsi + kota
+en: province + city
+zh: 省份 + 城市
+
+> negara + kota
+en: country + city
+zh: 国家 + 城市
+
+> provinsi + ASN
+en: province + ASN
+zh: 省份 + ASN
+
+> negara + ASN
+en: country + ASN
+zh: 国家 + ASN
+
+> dipilih terdekat:
+en: nearest picked:
+zh: 已选最近：
+
+# ===================== Cari IP =====================
+= Tempel IP target, contoh: 182.8.179.5
+en: Paste the target IP, e.g. 182.8.179.5
+zh: 粘贴目标 IP，例如 182.8.179.5
+
+= MODE PENCARIAN
+en: SEARCH MODE
+zh: 搜索模式
+
+= Ganti
+en: Change
+zh: 更换
+
+= Intensitas pencarian
+en: Search intensity
+zh: 搜索强度
+
+= Cepat
+en: Fast
+zh: 快速
+
+= Seimbang
+en: Balanced
+zh: 均衡
+
+= Maksimal
+en: Maximum
+zh: 最大
+
+= Berhenti
+en: Stop
+zh: 停止
+
+= Menghentikan...
+en: Stopping...
+zh: 正在停止...
+
+= Pilih negara dulu
+en: Choose a country first
+zh: 请先选择国家
+
+= Tempel IP target dulu
+en: Paste the target IP first
+zh: 请先粘贴目标 IP
+
+= Tempel IP target, pilih mode, lalu tekan Cari IP
+en: Paste the target IP, choose a mode, then tap Find IP
+zh: 粘贴目标 IP，选择模式，然后点击“查找 IP”
+
+= Negara, provinsi, kota, dan ASN mengikuti IP yang kamu tempel.
+en: Country, province, city and ASN follow the IP you paste.
+zh: 国家、省份、城市和 ASN 将与你粘贴的 IP 保持一致。
+
+= Pilih mode pencarian
+en: Choose a search mode
+zh: 选择搜索模式
+
+~ Ketat (\d)/5
+en: Strictness $1/5
+zh: 严格度 $1/5
+
+= PALING PINTAR
+en: SMARTEST
+zh: 最智能
+
+= REKOMENDASI
+en: RECOMMENDED
+zh: 推荐
+
+= AKURASI TERTINGGI
+en: HIGHEST ACCURACY
+zh: 最高精度
+
+= KUNCI KOTA
+en: CITY LOCK
+zh: 锁定城市
+
+= KUNCI PROVINSI
+en: PROVINCE LOCK
+zh: 锁定省份
+
+= KUNCI ASN
+en: ASN LOCK
+zh: 锁定 ASN
+
+= OKTET MIRIP
+en: SIMILAR OCTETS
+zh: 相似网段
+
+= FILTER MANUAL
+en: MANUAL FILTER
+zh: 手动筛选
+
+= IPV6 KE IPV4
+en: IPV6 TO IPV4
+zh: IPV6 转 IPV4
+
+= IPv6 ke IPv4
+en: IPv6 to IPv4
+zh: IPv6 转 IPv4
+
+= Negara, provinsi, kota, dan ASN wajib sama, dicek ulang lewat 2 sumber lokasi, lalu diuji koneksinya. Hanya satu hasil terbaik yang ditampilkan; IP bersih selalu didahulukan dari yang ditandai proxy/hosting.
+en: Country, province, city and ASN must match, double-checked with 2 location sources, then the connection is tested. Only the single best result is shown; clean IPs always come before ones flagged as proxy/hosting.
+zh: 国家、省份、城市和 ASN 必须一致，经 2 个位置来源复核后再测试连接。只显示一个最佳结果；干净的 IP 始终优先于被标记为代理/托管的 IP。
+
+= Minta IP ke provider untuk kota + ASN target, lalu pilih oktet paling mirip dengan IP target. Hanya satu hasil terbaik yang ditampilkan; IP bersih didahulukan.
+en: Requests IPs for the target city + ASN, then picks the one whose octets are most similar to the target IP. Only the single best result is shown; clean IPs come first.
+zh: 向供应商请求目标城市 + ASN 的 IP，然后选出网段与目标 IP 最相似的一个。只显示一个最佳结果；干净的 IP 优先。
+
+= Negara, kota, dan ASN wajib sama dengan target, dan bukan IP yang ditandai proxy/hosting.
+en: Country, city and ASN must match the target, and the IP must not be flagged as proxy/hosting.
+zh: 国家、城市和 ASN 必须与目标一致，且不能是被标记为代理/托管的 IP。
+
+= Negara dan kota sama, urut oktet paling mirip.
+en: Same country and city, sorted by most similar octets.
+zh: 国家和城市相同，按网段相似度排序。
+
+= Negara dan provinsi sama, kota boleh beda. Untuk IP yang lokasinya nyasar ke kota lain di provinsi yang sama.
+en: Same country and province; the city may differ. For IPs whose location drifts to another city in the same province.
+zh: 国家和省份相同，城市可以不同。适用于位置偏到同省其他城市的 IP。
+
+= Negara dan provider (ASN) sama dengan target.
+en: Same country and provider (ASN) as the target.
+zh: 国家和运营商（ASN）与目标相同。
+
+= Cukup negara sama, utamakan IP yang oktet depannya sama.
+en: Same country is enough; IPs with matching leading octets come first.
+zh: 只需国家相同，优先前段网段相同的 IP。
+
+= Filter sendiri: negara, kota, dan ASN yang kamu isi.
+en: Your own filter: the country, city and ASN you enter.
+zh: 自定义筛选：按你填写的国家、城市和 ASN。
+
+= Cari IPv4 yang kembar dengan IPv6 target: provider, kota, ASN, dan jarak.
+en: Finds an IPv4 that twins the target IPv6: provider, city, ASN and distance.
+zh: 寻找与目标 IPv6 相匹配的 IPv4：运营商、城市、ASN 和距离。
+
+= Mencari proxy...
+en: Searching for proxies...
+zh: 正在搜索代理...
+
+= Mengecek lokasi...
+en: Checking location...
+zh: 正在检查位置...
+
+= Gagal mencari proxy
+en: Proxy search failed
+zh: 搜索代理失败
+
+~ Lokasi IP (.+) tidak terbaca\. Coba lagi\.
+en: The location of IP $1 could not be read. Try again.
+zh: 无法读取 IP $1 的位置。请重试。
+
+~ Mencari\.\.\. ([\d.]+) dtk · (\d+) IP dicek · (\d+) cocok · oktet terdekat (\d)/4
+en: Searching... $1 s · $2 IPs checked · $3 matched · closest octets $4/4
+zh: 搜索中... $1 秒 · 已检查 $2 个 IP · 匹配 $3 个 · 最接近网段 $4/4
+
+~ Mencari\.\.\. ([\d.]+) dtk · (\d+) IP dicek · (\d+) cocok
+en: Searching... $1 s · $2 IPs checked · $3 matched
+zh: 搜索中... $1 秒 · 已检查 $2 个 IP · 匹配 $3 个
+
+~ Selesai · (\d+) proxy cocok · ([\d.]+) dtk \(hasil pertama ([\d.]+) dtk\)(.*)
+en: Done · $1 matching proxies · $2 s (first result $3 s)$4
+zh: 完成 · $1 个匹配代理 · $2 秒（首个结果 $3 秒）$4
+
+~ Selesai · (\d+) proxy cocok · ([\d.]+) dtk(.*)
+en: Done · $1 matching proxies · $2 s$3
+zh: 完成 · $1 个匹配代理 · $2 秒$3
+
+~ Mencari\.\.\. (\d+) IP dicek, (\d+) cocok, oktet terdekat: (\d) sama
+en: Searching... $1 IPs checked, $2 matched, closest octets: $3 match
+zh: 搜索中... 已检查 $1 个 IP，匹配 $2 个，最接近网段：$3 段相同
+
+~ Mencari\.\.\. (\d+) IP dicek, (\d+) cocok(.*)
+en: Searching... $1 IPs checked, $2 matched$3
+zh: 搜索中... 已检查 $1 个 IP，匹配 $2 个$3
+
+~ Memverifikasi (\d+) kandidat \(2 sumber lokasi \+ tes koneksi\)\.\.\.
+en: Verifying $1 candidates (2 location sources + connection test)...
+zh: 正在验证 $1 个候选（2 个位置来源 + 连接测试）...
+
+= Belum ada yang kota dan provinsinya sama. Ini yang terdekat di negara yang sama.
+en: None with the same city and province yet. This is the nearest in the same country.
+zh: 暂无城市和省份都相同的结果。这是同一国家内最近的。
+
+= Belum ketemu proxy yang kota dan provinsinya sama. Coba lagi (IP berganti tiap coba).
+en: No proxy with the same city and province found yet. Try again (the IP changes each try).
+zh: 尚未找到城市和省份都相同的代理。请重试（每次 IP 都会变化）。
+
+~ Selesai · (\d+) proxy cocok ditemukan(.*)
+en: Done · $1 matching proxies found$2
+zh: 完成 · 找到 $1 个匹配代理$2
+
+> IP diperiksa)
+en: IPs checked)
+zh: 个 IP 已检查)
+
+~ Semua \((\d+)\)
+en: All ($1)
+zh: 全部 ($1)
+
+= Oktet tebal berwarna = sama persis dengan IP target. Angka dihitung dari IP proxy yang sebenarnya.
+en: Bold colored octets = exactly the same as the target IP. Counted from the real proxy IP.
+zh: 彩色粗体网段 = 与目标 IP 完全相同。按实际代理 IP 计算。
+
+~ Tidak ada proxy dengan (\d)/4 oktet sama\.
+en: No proxy with $1/4 matching octets.
+zh: 没有 $1/4 网段相同的代理。
+
+= TERVERIFIKASI
+en: VERIFIED
+zh: 已验证
+
+= SUMBER LOKASI BEDA
+en: LOCATION SOURCES DIFFER
+zh: 位置来源不一致
+
+= PALING MENDEKATI
+en: CLOSEST MATCH
+zh: 最接近
+
+= Lokasi dari provider
+en: Location from provider
+zh: 位置来自供应商
+
+> database umum membaca:
+en: public database reads:
+zh: 公共数据库显示：
+
+= ASN sama
+en: Same ASN
+zh: ASN 相同
+
+= ASN beda
+en: Different ASN
+zh: ASN 不同
+
+= Kota sama
+en: Same city
+zh: 城市相同
+
+= Kota beda
+en: Different city
+zh: 城市不同
+
+= Provinsi sama
+en: Same province
+zh: 省份相同
+
+= Provinsi beda
+en: Different province
+zh: 省份不同
+
+= Kode pos sama
+en: Same postal code
+zh: 邮编相同
+
+= Kode pos beda
+en: Different postal code
+zh: 邮编不同
+
+= titik kota sama
+en: same city point
+zh: 同一城市坐标
+
+= ✓ 2 sumber lokasi setuju
+en: ✓ 2 location sources agree
+zh: ✓ 2 个位置来源一致
+
+= ✗ sumber lokasi kedua membaca beda
+en: ✗ second location source differs
+zh: ✗ 第二个位置来源不一致
+
+= sumber kedua tidak tersedia
+en: second source unavailable
+zh: 第二来源不可用
+
+~ ✓ tes koneksi lolos \((\d+) ms\)
+en: ✓ connection test passed ($1 ms)
+zh: ✓ 连接测试通过（$1 毫秒）
+
+~ Hubungkan  ·  (\d+) ms
+en: Connect  ·  $1 ms
+zh: 连接  ·  $1 毫秒
+
+= Memeriksa IP...
+en: Checking IP...
+zh: 正在检查 IP...
+
+= Target IPv6, IP proxy yang keluar IPv4, jadi oktet tidak bisa dibandingkan. Dinilai dari ASN, kota, provinsi, dan jarak.
+en: Target is IPv6 but the proxy exits on IPv4, so octets can't be compared. Rated by ASN, city, province and distance.
+zh: 目标是 IPv6，而代理出口是 IPv4，无法比较网段。按 ASN、城市、省份和距离评估。
+
+# ---- Custom ----
+= Pilih negara (wajib)
+en: Choose a country (required)
+zh: 选择国家（必填）
+
+= NEGARA (WAJIB)
+en: COUNTRY (REQUIRED)
+zh: 国家（必填）
+
+= PROVINSI (OPSIONAL)
+en: PROVINCE (OPTIONAL)
+zh: 省份（可选）
+
+= Pilih atau ketik provinsi
+en: Pick or type a province
+zh: 选择或输入省份
+
+= Pilih provinsi
+en: Choose province
+zh: 选择省份
+
+= Daftar provinsi baru ada untuk Indonesia. Negara lain: ketik nama provinsi/state dalam bahasa Inggris.
+en: The province list is only available for Indonesia. For other countries, type the province/state name in English.
+zh: 省份列表目前仅支持印度尼西亚。其他国家请用英文输入省/州名称。
+
+= KOTA (OPSIONAL)
+en: CITY (OPTIONAL)
+zh: 城市（可选）
+
+= Pilih atau ketik kota
+en: Pick or type a city
+zh: 选择或输入城市
+
+= Pilih kota
+en: Choose city
+zh: 选择城市
+
+= Daftar kota negara ini belum ada, ketik manual saja.
+en: No city list for this country yet, just type it.
+zh: 该国家暂无城市列表，请手动输入。
+
+= ISP / ASN (OPSIONAL)
+en: ISP / ASN (OPTIONAL)
+zh: ISP / ASN（可选）
+
+= Nama ISP atau ASN, contoh: Telkom / 7713
+en: ISP name or ASN, e.g. Telkom / 7713
+zh: ISP 名称或 ASN，例如 Telkom / 7713
+
+= KODE POS (OPSIONAL)
+en: POSTAL CODE (OPTIONAL)
+zh: 邮编（可选）
+
+= Contoh: 60111
+en: Example: 60111
+zh: 例如：60111
+
+= Kode pos hanya menyaring hasil, jadi bisa lebih sedikit yang cocok.
+en: The postal code narrows the results, so fewer may match.
+zh: 邮编会缩小结果范围，匹配的可能更少。
+
+= Cari...
+en: Search...
+zh: 搜索...
+
+= Tidak ada yang cocok.
+en: No matches.
+zh: 无匹配项。
+
+= Pilih negara
+en: Choose country
+zh: 选择国家
+
+= Pilih
+en: Choose
+zh: 选择
+
+# ===================== Akun =====================
+= Daftar lewat web, lalu login di sini.
+en: Sign up on the web, then log in here.
+zh: 请先在网站注册，然后在这里登录。
+
+= Akun terverifikasi
+en: Verified account
+zh: 已验证账户
+
+= Langganan
+en: Subscription
+zh: 订阅
+
+= Status
+en: Status
+zh: 状态
+
+= Sisa waktu
+en: Time left
+zh: 剩余时间
+
+= Berlaku sampai
+en: Valid until
+zh: 有效期至
+
+= VIP aktif
+en: VIP active
+zh: VIP 有效
+
+= Habis
+en: Expired
+zh: 已到期
+
+~ (\d+) hari
+en: $1 days
+zh: $1 天
+
+= Perpanjang lewat web
+en: Renew on the web
+zh: 在网站续费
+
+= Setelah pembayaran dikonfirmasi admin, masa aktif langsung bertambah. Cukup buka app lagi.
+en: Once the admin confirms your payment, your active period is extended right away. Just reopen the app.
+zh: 管理员确认付款后，有效期会立即延长。重新打开应用即可。
+
+= Perangkat & pemakaian
+en: Device & usage
+zh: 设备与用量
+
+= HP ini
+en: This phone
+zh: 本机
+
+= Data terpakai hari ini
+en: Data used today
+zh: 今日已用流量
+
+= Satu akun untuk 1 HP. Mau pindah HP? Minta admin melepas HP lama.
+en: One account per phone. Switching phones? Ask the admin to release the old one.
+zh: 一个账户只能用于 1 部手机。要换手机？请让管理员解绑旧手机。
+
+= Bahasa
+en: Language
+zh: 语言
+
+= Bahasa diganti
+en: Language changed
+zh: 语言已切换
+
+= Bantuan
+en: Help
+zh: 帮助
+
+= Asisten CS
+en: CS Assistant
+zh: 客服助手
+
+= Panduan cara pakai, saran mode, dan solusi masalah
+en: How-to guide, mode suggestions and troubleshooting
+zh: 使用指南、模式建议和问题解决
+
+= Chat dengan admin
+en: Chat with admin
+zh: 联系管理员
+
+= Lewat web, bisa kirim foto
+en: On the web, photos supported
+zh: 通过网页，可发送图片
+
+= Cek koneksi kalau internet tidak jalan
+en: Check the connection if the internet doesn't work
+zh: 无法上网时检查连接
+
+= Aplikasi
+en: App
+zh: 应用
+
+= Versi
+en: Version
+zh: 版本
+
+= Cek pembaruan
+en: Check for updates
+zh: 检查更新
+
+= Kalau sering gagal tersambung
+en: If connecting often fails
+zh: 经常连接失败时使用
+
+= Keluar akun
+en: Log out
+zh: 退出登录
+
+= Login dulu untuk cek pembaruan
+en: Log in first to check for updates
+zh: 请先登录再检查更新
+
+= Mengecek pembaruan...
+en: Checking for updates...
+zh: 正在检查更新...
+
+= Aplikasi sudah versi terbaru
+en: The app is up to date
+zh: 已是最新版本
+
+= Tidak ada browser untuk membuka link
+en: No browser to open the link
+zh: 没有可打开链接的浏览器
+
+# ===================== login =====================
+= Masuk dengan akun VIP kamu
+en: Log in with your VIP account
+zh: 使用你的 VIP 账户登录
+
+= Masuk
+en: Log in
+zh: 登录
+
+= Username
+en: Username
+zh: 用户名
+
+= Password
+en: Password
+zh: 密码
+
+= Belum punya akun? Daftar dan beli paket di
+en: No account yet? Sign up and buy a plan at
+zh: 还没有账户？请在以下网站注册并购买套餐
+
+= Isi username dan password.
+en: Enter your username and password.
+zh: 请输入用户名和密码。
+
+= Isi username dan password
+en: Enter your username and password
+zh: 请输入用户名和密码
+
+= Memeriksa...
+en: Checking...
+zh: 正在检查...
+
+= Akun belum VIP atau sudah habis. Hubungi admin.
+en: This account is not VIP or has expired. Contact the admin.
+zh: 该账户不是 VIP 或已到期。请联系管理员。
+
+= Masa VIP kamu sudah habis. Perpanjang lewat web, lalu login lagi.
+en: Your VIP has expired. Renew on the web, then log in again.
+zh: 你的 VIP 已到期。请在网站续费后重新登录。
+
+= Username atau password salah.
+en: Wrong username or password.
+zh: 用户名或密码错误。
+
+= Akun diblokir.
+en: Account blocked.
+zh: 账户已被封禁。
+
+= Akun terikat ke HP lain. Minta admin reset HP.
+en: This account is bound to another phone. Ask the admin to reset the device.
+zh: 该账户已绑定其他手机。请让管理员重置设备。
+
+= Batas connect harian tercapai.
+en: Daily connection limit reached.
+zh: 已达到每日连接上限。
+
+= Belum ada proxy tersedia. Hubungi admin.
+en: No proxy available yet. Contact the admin.
+zh: 暂无可用代理。请联系管理员。
+
+= HP ini diblokir admin dari akun ini. Hubungi admin.
+en: The admin has blocked this phone from this account. Contact the admin.
+zh: 管理员已禁止本机使用该账户。请联系管理员。
+
+= Kamu dikeluarkan admin. Login ulang pakai password.
+en: You were signed out by the admin. Log in again with your password.
+zh: 你已被管理员登出。请使用密码重新登录。
+
+= Password perlu dibuat ulang. Pakai Lupa password di web atau minta admin.
+en: Your password needs to be reset. Use Forgot password on the web or ask the admin.
+zh: 需要重设密码。请在网站使用“忘记密码”或联系管理员。
+
+= Server sedang gangguan, coba lagi beberapa menit.
+en: The server is having problems, try again in a few minutes.
+zh: 服务器出现故障，请几分钟后重试。
+
+= Sesi habis, login ulang.
+en: Session expired, please log in again.
+zh: 会话已过期，请重新登录。
+
+= Terlalu banyak percobaan. Coba lagi nanti.
+en: Too many attempts. Try again later.
+zh: 尝试次数过多，请稍后再试。
+
+= Terlalu banyak salah password. Coba lagi 10 menit.
+en: Too many wrong passwords. Try again in 10 minutes.
+zh: 密码错误次数过多，请 10 分钟后再试。
+
+= Tidak bisa menghubungi server. Cek internet.
+en: Can't reach the server. Check your internet.
+zh: 无法连接服务器，请检查网络。
+
+= VIP belum aktif atau sudah habis.
+en: VIP is not active or has expired.
+zh: VIP 未开通或已到期。
+
+~ Server error \((-?\d+)\)\.
+en: Server error ($1).
+zh: 服务器错误（$1）。
+
+= Respons server kosong
+en: Empty server response
+zh: 服务器无响应内容
+
+= Sesi akun berakhir (akun ini login di HP lain). Login ulang untuk melanjutkan.
+en: Your session ended (this account logged in on another phone). Log in again to continue.
+zh: 账户会话已结束（该账户已在其他手机登录）。请重新登录以继续。
+
+# ===================== VPN / pesan koneksi =====================
+= Izin VPN ditolak atau bentrok dengan VPN lain
+en: VPN permission denied or conflicting with another VPN
+zh: VPN 权限被拒绝或与其他 VPN 冲突
+
+= Tunnel native gagal dijalankan
+en: The native tunnel failed to start
+zh: 本地隧道启动失败
+
+~ Proxy dimatikan otomatis setelah (\d+) menit supaya kuota tidak terbuang\. Tekan Sambungkan untuk lanjut\.
+en: The proxy was turned off automatically after $1 minutes to save quota. Tap Connect to continue.
+zh: 为节省流量，代理已在 $1 分钟后自动关闭。点击“连接”继续使用。
+
+# ===================== pembaruan / dialog =====================
+= Update tersedia
+en: Update available
+zh: 有可用更新
+
+~ Versi (.+)
+en: Version $1
+zh: 版本 $1
+
+= Nanti
+en: Later
+zh: 稍后
+
+= Update
+en: Update
+zh: 更新
+
+= Tutup
+en: Close
+zh: 关闭
+
+= Reset hitungan
+en: Reset counters
+zh: 重置计数
+
+= Crash terakhir
+en: Last crash
+zh: 上次崩溃
+
+# ===================== nama negara (daftar pilihan) =====================
+= Singapura
+en: Singapore
+zh: 新加坡
+
+= Filipina
+en: Philippines
+zh: 菲律宾
+
+= Jepang
+en: Japan
+zh: 日本
+
+= Korea Selatan
+en: South Korea
+zh: 韩国
+
+= Inggris
+en: United Kingdom
+zh: 英国
+
+= Jerman
+en: Germany
+zh: 德国
+
+= Prancis
+en: France
+zh: 法国
+
+= Belanda
+en: Netherlands
+zh: 荷兰
+
+= Amerika Serikat
+en: United States
+zh: 美国
+
+= Kanada
+en: Canada
+zh: 加拿大
+
+= Brasil
+en: Brazil
+zh: 巴西
+
+= Turki
+en: Turkey
+zh: 土耳其
+
+= Acak (semua negara)
+en: Random (all countries)
+zh: 随机（所有国家）
+
+~ Negara: (.+)  ▾
+en: Country: $1  ▾
+zh: 国家：$1  ▾
+
+# ===================== Asisten CS =====================
+= Asisten Proxy Pidz
+en: Proxy Pidz Assistant
+zh: Proxy Pidz 助手
+
+= Online, langsung dijawab
+en: Online, instant answers
+zh: 在线，即时回复
+
+~ Halo, (.+)! Aku asisten Proxy Pidz\.
+en: Hi, $1! I'm the Proxy Pidz assistant.
+zh: 你好，$1！我是 Proxy Pidz 助手。
+
+= Halo! Aku asisten Proxy Pidz.
+en: Hi! I'm the Proxy Pidz assistant.
+zh: 你好！我是 Proxy Pidz 助手。
+
+= Mau dibantu apa?
+en: How can I help?
+zh: 需要什么帮助？
+
+= ← Kembali ke menu
+en: ← Back to menu
+zh: ← 返回菜单
+
+= Cara pakai, langkah demi langkah
+en: How to use, step by step
+zh: 使用方法（分步骤）
+
+= Mode mana yang cocok untukku?
+en: Which mode suits me?
+zh: 哪种模式适合我？
+
+= Tersambung tapi internet tidak jalan
+en: Connected but no internet
+zh: 已连接但无法上网
+
+= Lokasi tidak sesuai target
+en: Location doesn't match the target
+zh: 位置与目标不符
+
+= Gagal tersambung
+en: Can't connect
+zh: 连接失败
+
+= Beli / perpanjang VIP
+en: Buy / renew VIP
+zh: 购买 / 续费 VIP
+
+= Ganti HP / login ditolak
+en: New phone / login rejected
+zh: 换手机 / 登录被拒
+
+= Langkah 1 dari 3: salin IP target (IP yang lokasinya mau ditiru), lalu tekan tombol di bawah.
+en: Step 1 of 3: copy the target IP (the IP whose location you want to match), then tap the button below.
+zh: 第 1 步（共 3 步）：复制目标 IP（想要模仿其位置的 IP），然后点击下方按钮。
+
+= Tempel IP dari clipboard
+en: Paste IP from clipboard
+zh: 从剪贴板粘贴 IP
+
+= Aku ketik sendiri di tab Target
+en: I'll type it in the Target tab
+zh: 我在“目标”页手动输入
+
+~ Pakai IP yang sudah ada \((.+)\)
+en: Use the current IP ($1)
+zh: 使用当前 IP（$1）
+
+= Clipboard belum berisi IP. Salin dulu IP-nya (contoh: 182.8.179.5), lalu tekan lagi.
+en: The clipboard doesn't contain an IP yet. Copy the IP first (e.g. 182.8.179.5), then tap again.
+zh: 剪贴板中还没有 IP。请先复制 IP（例如 182.8.179.5），再点一次。
+
+~ IP (.+) sudah ditempel\. Membaca lokasinya\.\.\.
+en: IP $1 pasted. Reading its location...
+zh: 已粘贴 IP $1，正在读取其位置...
+
+> Lokasi target:
+en: Target location:
+zh: 目标位置：
+
+= Lokasinya belum terbaca, tapi kamu tetap bisa lanjut.
+en: The location couldn't be read yet, but you can still continue.
+zh: 暂时无法读取位置，但你仍然可以继续。
+
+= Langkah 2 dari 3: pilih cara mencari proxy.
+en: Step 2 of 3: choose how to find a proxy.
+zh: 第 2 步（共 3 步）：选择代理匹配方式。
+
+= Saranku: Fleksibel. Paling cepat, ikut stok yang ada, dan otomatis memilih IP terdekat dari target.
+en: My suggestion: Flexible. It's the fastest, follows available stock and automatically picks the IP nearest to the target.
+zh: 我的建议：灵活。速度最快，按现有库存连接，并自动选择离目标最近的 IP。
+
+= Kalau kota dan ASN harus sama persis, pakai Cari IP – Smart Mode.
+en: If the city and ASN must match exactly, use Find IP – Smart Mode.
+zh: 如果城市和 ASN 必须完全一致，请使用“查找 IP – Smart Mode”。
+
+= Target IPv6: app mencari IP keluar IPv6; kalau stoknya tidak ada, otomatis memakai IPv4.
+en: IPv6 target: the app looks for an IPv6 exit IP; if none is in stock, it automatically uses IPv4.
+zh: IPv6 目标：应用会寻找 IPv6 出口 IP；如无库存，将自动使用 IPv4。
+
+= Fleksibel (disarankan)
+en: Flexible (recommended)
+zh: 灵活（推荐）
+
+= Tercocok (lebih ketat)
+en: Exact (stricter)
+zh: 精确（更严格）
+
+= Cari IP – Smart Mode (kota & ASN sama)
+en: Find IP – Smart Mode (same city & ASN)
+zh: 查找 IP – Smart Mode（城市和 ASN 相同）
+
+= Cari IP – Ultimate (oktet paling mirip)
+en: Find IP – Ultimate (most similar octets)
+zh: 查找 IP – Ultimate（网段最相似）
+
+= Langkah 3 dari 3: tekan Sambungkan. App mencari proxy lalu langsung tersambung; hasilnya tampil di tab Target dan Koneksi.
+en: Step 3 of 3: tap Connect. The app finds a proxy and connects right away; the result shows in the Target and Connect tabs.
+zh: 第 3 步（共 3 步）：点击“连接”。应用会搜索代理并立即连接；结果显示在“目标”和“连接”页。
+
+= Sambungkan sekarang
+en: Connect now
+zh: 立即连接
+
+= Langkah 3 dari 3: tekan Cari IP. Tunggu sampai muncul hasil terbaik, lalu tekan Hubungkan di kartu hasilnya.
+en: Step 3 of 3: tap Find IP. Wait for the best result, then tap Connect on its card.
+zh: 第 3 步（共 3 步）：点击“查找 IP”。等待最佳结果出现后，在结果卡片上点击“连接”。
+
+= Mulai Cari IP sekarang
+en: Start Find IP now
+zh: 立即开始查找 IP
+
+= Kebutuhanmu yang mana? Pilih salah satu, nanti kusarankan modenya.
+en: What do you need? Pick one and I'll suggest the mode.
+zh: 你的需求是什么？选一个，我来推荐模式。
+
+= Cepat tersambung, lokasi kira-kira dekat
+en: Connect fast, location roughly nearby
+zh: 快速连接，位置大致接近即可
+
+= Pakai Fleksibel di tab Target. Ikut stok provider, dan dari IP yang tersedia dipilih yang paling dekat dengan target. Mode sudah kupilihkan.
+en: Use Flexible in the Target tab. It follows provider stock and picks the available IP closest to the target. I've selected the mode for you.
+zh: 在“目标”页使用“灵活”。按供应商库存连接，并在可用 IP 中选择离目标最近的。已为你选好模式。
+
+= Lanjut: tempel IP
+en: Next: paste the IP
+zh: 下一步：粘贴 IP
+
+= Kota & ASN harus sama persis
+en: City & ASN must match exactly
+zh: 城市和 ASN 必须完全一致
+
+= Pakai Cari IP – Smart Mode. Hanya menampilkan IP yang negara, provinsi, kota, dan ASN-nya sama, dicek dengan 2 sumber lokasi. Mode sudah kupilihkan.
+en: Use Find IP – Smart Mode. It only shows IPs with the same country, province, city and ASN, checked with 2 location sources. I've selected the mode for you.
+zh: 使用“查找 IP – Smart Mode”。只显示国家、省份、城市和 ASN 都相同的 IP，并经 2 个位置来源核对。已为你选好模式。
+
+= IP harus mirip (oktet depan sama)
+en: IP must be similar (same leading octets)
+zh: IP 必须相似（前段网段相同）
+
+= Pakai Cari IP – Ultimate. Meminta IP untuk kota + ASN target, lalu memilih yang oktetnya paling mirip. Mode sudah kupilihkan.
+en: Use Find IP – Ultimate. It requests IPs for the target city + ASN and picks the one with the most similar octets. I've selected the mode for you.
+zh: 使用“查找 IP – Ultimate”。请求目标城市 + ASN 的 IP，并选出网段最相似的一个。已为你选好模式。
+
+= Saring sendiri (negara, provinsi, kota, ISP)
+en: Filter myself (country, province, city, ISP)
+zh: 自行筛选（国家、省份、城市、ISP）
+
+= Pakai Cari IP – Custom. Isi negara (wajib), lalu provinsi, kota, ISP/ASN, atau kode pos sesuai kebutuhan. Mode sudah kupilihkan.
+en: Use Find IP – Custom. Fill in the country (required), then province, city, ISP/ASN or postal code as needed. I've selected the mode for you.
+zh: 使用“查找 IP – Custom”。填写国家（必填），再按需填写省份、城市、ISP/ASN 或邮编。已为你选好模式。
+
+= Buka Cari IP
+en: Open Find IP
+zh: 打开“查找 IP”
+
+= Biasanya karena HP membatasi app di latar. Coba:
+en: Usually your phone is restricting the app in the background. Try:
+zh: 通常是手机在后台限制了应用。请尝试：
+
+= 1. Baterai Proxy Pidz = Tidak dibatasi
+en: 1. Proxy Pidz battery = Unrestricted
+zh: 1. Proxy Pidz 电池 = 不受限制
+
+= 2. Data latar belakang = aktif, Penghemat Data = mati
+en: 2. Background data = on, Data Saver = off
+zh: 2. 后台数据 = 开启，省流量 = 关闭
+
+= 3. Buka Setting (ikon roda gigi di atas) > Protokol, pilih HTTP atau HTTPS, lalu sambung ulang
+en: 3. Open Settings (gear icon at the top) > Protocol, choose HTTP or HTTPS, then reconnect
+zh: 3. 打开设置（顶部齿轮图标）> 协议，选择 HTTP 或 HTTPS，然后重新连接
+
+= 4. Masih gagal? Jalankan Diagnosa jaringan dan kirim screenshot-nya ke admin.
+en: 4. Still failing? Run Network diagnostics and send the screenshot to the admin.
+zh: 4. 仍然失败？运行“网络诊断”并把截图发给管理员。
+
+= Buka pengaturan izin
+en: Open permission settings
+zh: 打开权限设置
+
+= Jalankan Diagnosa jaringan
+en: Run Network diagnostics
+zh: 运行网络诊断
+
+= IP dari provider diambil acak dari stok lokasi itu. Fleksibel memilih yang paling dekat; kalau stok kota kosong, dipakai kota terdekat di provinsi yang sama (jaraknya tertulis di layar).
+en: Provider IPs are taken at random from that location's stock. Flexible picks the closest one; if the city is out of stock, the nearest city in the same province is used (the distance is shown on screen).
+zh: 供应商的 IP 从该位置库存中随机分配。“灵活”会选最近的；如果该城市无库存，将使用同省最近的城市（距离会显示在屏幕上）。
+
+= Kalau kota harus sama persis, pakai Cari IP – Smart Mode: hanya menampilkan IP yang kota dan ASN-nya sama.
+en: If the city must match exactly, use Find IP – Smart Mode: it only shows IPs with the same city and ASN.
+zh: 如果城市必须完全一致，请使用“查找 IP – Smart Mode”：只显示城市和 ASN 相同的 IP。
+
+= Buka Cari IP – Smart Mode
+en: Open Find IP – Smart Mode
+zh: 打开“查找 IP – Smart Mode”
+
+= Coba urutan ini:
+en: Try these in order:
+zh: 请按顺序尝试：
+
+= 1. Ketuk Bersihkan sesi & port, lalu sambung lagi
+en: 1. Tap Clear session & ports, then connect again
+zh: 1. 点击“清除会话和端口”，然后重新连接
+
+= 2. Pastikan VIP masih aktif (lihat tab Akun)
+en: 2. Make sure your VIP is still active (see the Account tab)
+zh: 2. 确认 VIP 仍然有效（查看“账户”页）
+
+= 3. Pakai mode Fleksibel, karena stok kota kecil kadang kosong sementara
+en: 3. Use Flexible mode, since small cities are sometimes out of stock for a while
+zh: 3. 使用“灵活”模式，因为小城市有时会暂时缺货
+
+= 4. Kalau tetap gagal, screenshot pesannya dan kirim ke admin.
+en: 4. If it still fails, screenshot the message and send it to the admin.
+zh: 4. 如果仍然失败，请截图提示信息并发给管理员。
+
+= Bersihkan sesi & port sekarang
+en: Clear session & ports now
+zh: 立即清除会话和端口
+
+= Sesi dibersihkan. Silakan sambungkan lagi.
+en: Session cleared. Please connect again.
+zh: 会话已清除，请重新连接。
+
+= Paket dibeli atau diperpanjang lewat web. Setelah admin mengonfirmasi pembayaran, masa aktif langsung bertambah. Cukup buka app lagi.
+en: Plans are bought or renewed on the web. Once the admin confirms the payment, your active period is extended right away. Just reopen the app.
+zh: 套餐需在网站购买或续费。管理员确认付款后，有效期会立即延长。重新打开应用即可。
+
+= Buka web pembelian
+en: Open the purchase website
+zh: 打开购买网站
+
+= Satu akun hanya untuk 1 HP. Kalau ganti HP atau login ditolak, minta admin melepas HP lama, lalu login lagi di HP baru.
+en: One account works on 1 phone only. If you change phones or your login is rejected, ask the admin to release the old phone, then log in on the new one.
+zh: 一个账户只能用于 1 部手机。如果换了手机或登录被拒，请让管理员解绑旧手机，然后在新手机上登录。
+
+= Admin bisa dihubungi lewat chat di web (bisa kirim foto). Login di web dengan akun yang sama, lalu buka Chat.
+en: You can reach the admin through the chat on the website (photos supported). Log in on the web with the same account, then open Chat.
+zh: 可通过网站聊天联系管理员（可发送图片）。用同一账户登录网站后打开“聊天”。
+
+= Buka chat admin
+en: Open admin chat
+zh: 打开管理员聊天
+
+# ===================== tambahan (hasil uji kamus) =====================
+= AKUN
+en: ACCOUNT
+zh: 账户
+
+= AKUN VIP
+en: VIP ACCOUNT
+zh: VIP 账户
+
+= Kota (opsional), mis. balikpapan
+en: City (optional), e.g. balikpapan
+zh: 城市（可选），例如 balikpapan
+
+= Daftar kota hanya untuk Indonesia. Ketik manual untuk negara lain.
+en: The city list is only for Indonesia. Type it manually for other countries.
+zh: 城市列表仅适用于印度尼西亚，其他国家请手动输入。
+
+= Kosongkan kota dan ASN kalau cukup per negara. Kalau lokasi yang diminta tidak ada, otomatis dicarikan yang lain.
+en: Leave city and ASN empty if the country is enough. If the requested location isn't available, another one is found automatically.
+zh: 如只需按国家，请留空城市和 ASN。若所需位置不可用，将自动寻找其他位置。
+
+= MENYAMBUNGKAN...
+en: CONNECTING...
+zh: 正在连接...
+
+= Menyambungkan
+en: Connecting
+zh: 正在连接
+
+= Proxy ini tidak merespons lagi. Pilih yang lain.
+en: This proxy no longer responds. Pick another one.
+zh: 该代理已无响应，请选择其他代理。
+
+= IP proxy ini sudah berganti dan tidak cocok lagi. Pilih yang lain atau cari ulang.
+en: This proxy's IP has changed and no longer matches. Pick another one or search again.
+zh: 该代理的 IP 已变化，不再匹配。请选择其他代理或重新搜索。
+
+= Belum ada proxy
+en: No proxy yet
+zh: 暂无代理
+
+= Format IP tidak valid
+en: Invalid IP format
+zh: IP 格式无效
+
+= Proxy tidak bisa tersambung
+en: The proxy could not connect
+zh: 代理无法连接
+
+= Penghemat data aktif
+en: Data Saver is on
+zh: 省流量模式已开启
+
+= HP membatasi data seluler untuk Proxy Pidz saat berjalan di latar. Akibatnya koneksi terlihat tersambung tapi internet tidak jalan di data seluler.
+en: Your phone limits mobile data for Proxy Pidz in the background. As a result it looks connected, but the internet doesn't work on mobile data.
+zh: 手机在后台限制了 Proxy Pidz 的移动数据。因此看起来已连接，但移动数据下无法上网。
+
+= Tekan "Izinkan", lalu nyalakan "Data tidak dibatasi" / "Data latar belakang" untuk Proxy Pidz.
+en: Tap "Allow", then turn on "Unrestricted data" / "Background data" for Proxy Pidz.
+zh: 点击“允许”，然后为 Proxy Pidz 开启“不限制流量”/“后台数据”。
+
+= Izinkan
+en: Allow
+zh: 允许
+
+= Izinkan berjalan di latar
+en: Allow running in the background
+zh: 允许后台运行
+
+= Supaya koneksi tidak terputus saat kamu membuka app lain (terutama di data seluler), izinkan Proxy Pidz berjalan tanpa penghemat baterai.
+en: So the connection doesn't drop when you open other apps (especially on mobile data), allow Proxy Pidz to run without battery optimization.
+zh: 为避免打开其他应用时连接中断（尤其是移动数据下），请允许 Proxy Pidz 不受电池优化限制运行。
+
+= Di beberapa HP (Infinix, Xiaomi, Oppo, Vivo) atur juga: Info aplikasi > Baterai > Tidak dibatasi, dan Data seluler > Data latar belakang: aktif.
+en: On some phones (Infinix, Xiaomi, Oppo, Vivo) also set: App info > Battery > Unrestricted, and Mobile data > Background data: on.
+zh: 部分手机（Infinix、小米、Oppo、Vivo）还需设置：应用信息 > 电池 > 不受限制，以及 移动数据 > 后台数据：开启。
+
+= Gagal menyalakan VPN
+en: Failed to start the VPN
+zh: VPN 启动失败
+
+= Tersambung, cek IP belum berhasil
+en: Connected, IP check not done yet
+zh: 已连接，IP 检测尚未成功
+
+= Proxy menerima koneksi tapi cek IP keluar gagal. Coba buka situs; kalau tetap tidak bisa, putuskan lalu coba proxy lain (bisa mati / kuota habis).
+en: The proxy accepts connections but the exit IP check failed. Try opening a website; if it still doesn't work, disconnect and try another proxy (it may be down / out of quota).
+zh: 代理已接受连接，但出口 IP 检测失败。请尝试打开网站；如果仍不行，请断开并换一个代理（可能已失效/流量用完）。
+
+= (ketuk untuk menutup)
+en: (tap to close)
+zh: （点击关闭）
+
+= Ditandai proxy/hosting
+en: Flagged as proxy/hosting
+zh: 被标记为代理/托管
+
+= Nanti saja
+en: Not now
+zh: 以后再说
+
+= Buka pengaturan
+en: Open settings
+zh: 打开设置
+
+= Aktif
+en: Active
+zh: 已连接
+
+= IP berganti
+en: IP changed
+zh: IP 已变化
+
+~ IP yang dipilih (\S+), tapi provider memberi (\S+) \((.*)\)\. Kalau lokasinya tidak cocok, putuskan lalu Hubungkan hasil lain\.
+en: You picked $1, but the provider gave $2 ($3). If the location doesn't match, disconnect and connect another result.
+zh: 你选择的是 $1，但供应商分配了 $2（$3）。如果位置不符，请断开后连接其他结果。
+
+~ VIP (\d+) jam
+en: VIP $1 hrs
+zh: VIP 剩余 $1 小时
+
+~ (\d+) jam
+en: $1 hours
+zh: $1 小时
+
+> IPv6 aktif · 
+en: IPv6 active · 
+zh: IPv6 已启用 · 
+
+= Target IPv6: lokasi dan ISP sudah dicocokkan. IP keluar IPv4 (provider belum punya IPv6 di sini).
+en: IPv6 target: location and ISP matched. The exit IP is IPv4 (the provider has no IPv6 here yet).
+zh: IPv6 目标：位置和 ISP 已匹配。出口 IP 为 IPv4（供应商在此处暂无 IPv6）。
+
+# ===================== info admin, chat, Gmail (7.57) =====================
+= 📢  Info dari admin
+en: 📢  Notice from admin
+zh: 📢  管理员通知
+
+= Info dari admin
+en: Notice from admin
+zh: 管理员通知
+
+= Oke
+en: OK
+zh: 好的
+
+= Langsung di app, bisa kirim foto
+en: Right in the app, photos supported
+zh: 直接在应用内，可发送图片
+
+= Login dulu untuk chat admin
+en: Log in first to chat with the admin
+zh: 请先登录再联系管理员
+
+= Chat admin
+en: Admin chat
+zh: 管理员聊天
+
+= Biasanya dibalas dalam beberapa menit
+en: Usually replies within a few minutes
+zh: 通常几分钟内回复
+
+= Belum ada pesan. Tulis pertanyaanmu, admin akan membalas di sini.
+en: No messages yet. Write your question and the admin will reply here.
+zh: 暂无消息。写下你的问题，管理员会在这里回复。
+
+= Tulis pesan...
+en: Write a message...
+zh: 输入消息...
+
+= Kirim
+en: Send
+zh: 发送
+
+= Tidak ada galeri untuk memilih foto
+en: No gallery app to pick a photo
+zh: 没有可选择图片的图库应用
+
+= Pesan gagal terkirim. Cek internet.
+en: Message not sent. Check your internet.
+zh: 消息发送失败，请检查网络。
+
+= Terlalu cepat. Tunggu sebentar.
+en: Too fast. Please wait a moment.
+zh: 发送太快，请稍等。
+
+= Pesan kosong.
+en: Empty message.
+zh: 消息为空。
+
+= Foto terlalu besar.
+en: Photo is too large.
+zh: 图片太大。
+
+= Mengirim foto...
+en: Sending photo...
+zh: 正在发送图片...
+
+= Foto tidak bisa dikirim
+en: The photo couldn't be sent
+zh: 图片无法发送
+
+= Chat admin ada langsung di app ini, bisa kirim teks dan foto. Balasan admin muncul di sana, dan tombol bantuan diberi tanda angka kalau ada pesan baru.
+en: Admin chat is right here in the app, with text and photos. The admin's replies appear there, and the help button shows a number when there are new messages.
+zh: 管理员聊天就在应用内，可发送文字和图片。管理员的回复会显示在那里，有新消息时帮助按钮会显示数字。
+
+= Gmail akun
+en: Account Gmail
+zh: 账户 Gmail
+
+= Gmail
+en: Gmail
+zh: Gmail
+
+= Belum ada
+en: Not set
+zh: 未设置
+
+= Tambah / ganti Gmail
+en: Add / change Gmail
+zh: 添加 / 更换 Gmail
+
+= Untuk lupa password dan masuk web. Kode dikirim ke Gmail itu.
+en: For password recovery and web login. A code is sent to that Gmail.
+zh: 用于找回密码和登录网站。验证码会发送到该 Gmail。
+
+= Kode 6 digit akan dikirim ke Gmail ini. Gmail dipakai untuk lupa password dan masuk web.
+en: A 6-digit code will be sent to this Gmail. It's used for password recovery and web login.
+zh: 将向此 Gmail 发送 6 位验证码。Gmail 用于找回密码和登录网站。
+
+= Kirim kode
+en: Send code
+zh: 发送验证码
+
+= Batal
+en: Cancel
+zh: 取消
+
+= Mengirim kode...
+en: Sending code...
+zh: 正在发送验证码...
+
+= Gagal mengirim kode. Cek internet.
+en: Failed to send the code. Check your internet.
+zh: 验证码发送失败，请检查网络。
+
+= Masukkan kode
+en: Enter the code
+zh: 输入验证码
+
+~ Kode dikirim ke (\S+)\. Cek juga folder spam\. Berlaku 10 menit\.
+en: The code was sent to $1. Also check your spam folder. Valid for 10 minutes.
+zh: 验证码已发送至 $1。也请检查垃圾邮件文件夹。10 分钟内有效。
+
+= 6 digit
+en: 6 digits
+zh: 6 位数字
+
+= Simpan
+en: Save
+zh: 保存
+
+= Gmail tersimpan
+en: Gmail saved
+zh: Gmail 已保存
+
+= Gagal menyimpan. Cek internet.
+en: Failed to save. Check your internet.
+zh: 保存失败，请检查网络。
+
+= Login dulu
+en: Log in first
+zh: 请先登录
+
+= Format email tidak valid.
+en: Invalid email format.
+zh: 邮箱格式无效。
+
+= Email ini sudah dipakai akun lain.
+en: This email is already used by another account.
+zh: 该邮箱已被其他账户使用。
+
+= Kode sudah sering diminta. Tunggu beberapa menit.
+en: The code was requested too often. Wait a few minutes.
+zh: 验证码请求过于频繁，请等几分钟。
+
+= Kode salah atau sudah kedaluwarsa.
+en: Wrong or expired code.
+zh: 验证码错误或已过期。
+
+= Pengiriman email gagal. Coba lagi sebentar lagi atau hubungi admin.
+en: Sending the email failed. Try again shortly or contact the admin.
+zh: 邮件发送失败。请稍后再试或联系管理员。
+
+= Belum ada proxy ber-IPv6 di lokasi ini, jadi ditampilkan IPv4 dengan lokasi dan ISP yang sama. Coba cari lagi untuk peluang dapat IPv6.
+en: No IPv6 proxy in this location yet, so an IPv4 with the same location and ISP is shown. Search again for a chance at IPv6.
+zh: 该位置暂无带 IPv6 的代理，因此显示位置和 ISP 相同的 IPv4。可再次搜索以争取 IPv6。
+
+= Gateway provider memutus koneksi sebelum login di semua akun (bukan karena lokasi). Biasanya jaringanmu sedang dibatasi sementara karena terlalu banyak koneksi. Coba ganti jaringan (WiFi / data) atau tunggu beberapa menit.
+en: The provider gateway cut the connection before login on every account (not a location issue). Usually your network is temporarily limited because of too many connections. Try another network (WiFi / data) or wait a few minutes.
+zh: 供应商网关在所有账户登录前就断开了连接（与位置无关）。通常是你的网络因连接过多被暂时限制。请换个网络（WiFi / 移动数据）或等几分钟。
+
+= Semua akun proxy ditolak atau diputus provider saat login (bukan karena lokasi). Biasanya traffic/saldo akun di provider habis, akun baru belum aktif, atau login/password akun di admin salah. Hubungi admin.
+en: All proxy accounts were rejected or cut off by the provider at login (not a location issue). Usually the provider account's traffic/balance is used up, a new account isn't active yet, or the account login/password in admin is wrong. Contact the admin.
+zh: 所有代理账户在登录时都被供应商拒绝或断开（与位置无关）。通常是供应商账户流量/余额用完、新账户尚未激活，或后台填写的账户登录名/密码有误。请联系管理员。
+
+# ===================== bonus dari admin (7.61) =====================
+= Bonus untukmu
+en: Bonus for you
+zh: 你的奖励
+
+= Bonus dari admin
+en: Bonus from admin
+zh: 管理员奖励
+
+= Klaim
+en: Claim
+zh: 领取
+
+= Klaim sekarang
+en: Claim now
+zh: 立即领取
+
+= Nanti
+en: Later
+zh: 稍后
+
+= Tambah masa aktif
+en: Adds active time
+zh: 增加有效期
+
+= Tekan Klaim, masa aktif langsung bertambah.
+en: Tap Claim and your active time is extended right away.
+zh: 点击领取，有效期立即延长。
+
+= Mengklaim bonus…
+en: Claiming bonus…
+zh: 正在领取奖励…
+
+= Bonus diklaim
+en: Bonus claimed
+zh: 奖励已领取
+
+~ \+(\d+) hari (\d+) jam
+en: +$1 days $2 hours
+zh: +$1 天 $2 小时
+
+~ \+(\d+) hari
+en: +$1 days
+zh: +$1 天
+
+~ \+(\d+) jam
+en: +$1 hours
+zh: +$1 小时
+
+= Bonus tidak ada, sudah diklaim, atau sudah lewat batas waktunya.
+en: Bonus not found, already claimed, or past its deadline.
+zh: 奖励不存在、已领取或已过期。
+
+= Bonus ini sudah diklaim.
+en: This bonus was already claimed.
+zh: 该奖励已领取。
+
+# ===================== update dari dalam app (7.62) =====================
+= Coba lagi
+en: Try again
+zh: 重试
+
+= Buka di browser
+en: Open in browser
+zh: 在浏览器中打开
+
+= Batal
+en: Cancel
+zh: 取消
+
+= Mengunduh...
+en: Downloading...
+zh: 正在下载...
+
+= Memasang...
+en: Installing...
+zh: 正在安装...
+
+= Menyiapkan unduhan...
+en: Preparing download...
+zh: 正在准备下载...
+
+~ Mengunduh (\d+)% \((.+) / (.+)\)
+en: Downloading $1% ($2 / $3)
+zh: 正在下载 $1%（$2 / $3）
+
+~ Mengunduh (.+)
+en: Downloading $1
+zh: 正在下载 $1
+
+= Memasang... tekan "Update" / "Pasang" di layar berikutnya.
+en: Installing... tap "Update" / "Install" on the next screen.
+zh: 正在安装... 请在下一个界面点击“更新”/“安装”。
+
+= Izinkan Proxy Pidz memasang aplikasi (aktifkan "Izinkan dari sumber ini"), lalu kembali dan tekan Update lagi.
+en: Allow Proxy Pidz to install apps (turn on "Allow from this source"), then come back and tap Update again.
+zh: 请允许 Proxy Pidz 安装应用（开启“允许来自此来源”），然后返回并再次点击更新。
+
+= Unduhan gagal. Cek internet lalu coba lagi.
+en: Download failed. Check your internet and try again.
+zh: 下载失败。请检查网络后重试。
+
+= Link update berupa halaman web, bukan file APK. Hubungi admin.
+en: The update link is a web page, not an APK file. Contact the admin.
+zh: 更新链接是网页，不是 APK 文件。请联系管理员。
+
+= File yang terunduh bukan APK. Hubungi admin.
+en: The downloaded file is not an APK. Contact the admin.
+zh: 下载的文件不是 APK。请联系管理员。
+
+= Unduhan terputus. Coba lagi.
+en: Download interrupted. Try again.
+zh: 下载中断。请重试。
+
+= File APK rusak. Coba unduh lagi.
+en: The APK file is corrupted. Try downloading again.
+zh: APK 文件已损坏。请重新下载。
+
+= APK ini bukan aplikasi Proxy Pidz. Hubungi admin.
+en: This APK is not the Proxy Pidz app. Contact the admin.
+zh: 此 APK 不是 Proxy Pidz 应用。请联系管理员。
+
+~ APK di link masih versi lama \((\d+)\)\. Admin perlu mengganti link dengan APK terbaru\.
+en: The APK at the link is still an old version ($1). The admin needs to replace the link with the latest APK.
+zh: 链接中的 APK 仍是旧版本（$1）。管理员需要更换为最新 APK 的链接。
+
+~ Link update tidak bisa dibuka \(HTTP (\d+)\): file dihapus atau link salah\. Hubungi admin\.
+en: The update link can't be opened (HTTP $1): the file was deleted or the link is wrong. Contact the admin.
+zh: 无法打开更新链接（HTTP $1）：文件已删除或链接错误。请联系管理员。
+
+~ Server unduhan menolak \(HTTP (\d+)\)\. Coba lagi nanti\.
+en: The download server refused (HTTP $1). Try again later.
+zh: 下载服务器拒绝（HTTP $1）。请稍后重试。
+
+= Pemasangan dibatalkan.
+en: Installation cancelled.
+zh: 安装已取消。
+
+= APK ditandatangani kunci berbeda dengan aplikasi terpasang. Hubungi admin.
+en: The APK is signed with a different key than the installed app. Contact the admin.
+zh: 该 APK 的签名与已安装应用不同。请联系管理员。
+
+= Memori HP penuh. Kosongkan memori lalu coba lagi.
+en: Phone storage is full. Free up space and try again.
+zh: 手机存储已满。请清理空间后重试。
+
+= APK tidak cocok dengan HP ini.
+en: This APK is not compatible with this phone.
+zh: 此 APK 与该手机不兼容。
+
+= Pemasangan diblokir HP (izin pasang aplikasi / Play Protect).
+en: Installation was blocked by the phone (install permission / Play Protect).
+zh: 安装被手机阻止（安装权限 / Play Protect）。
+
+= Tidak bisa membuka layar pemasangan.
+en: Can't open the install screen.
+zh: 无法打开安装界面。
+
+= Versi ini sudah diganti admin. Tutup lalu cek pembaruan lagi.
+en: This version was replaced by the admin. Close and check for updates again.
+zh: 该版本已被管理员替换。请关闭后重新检查更新。
+
+= Unduhan tidak lengkap. Coba lagi.
+en: Download incomplete. Try again.
+zh: 下载不完整。请重试。
+
+= File update rusak saat diunduh. Coba lagi.
+en: The update file got corrupted while downloading. Try again.
+zh: 更新文件下载时损坏。请重试。
+
+# ===================== mode Akurat + penjelasan baru (7.64) =====================
+= IP NYASAR
+en: MISPLACED IP
+zh: 位置偏差IP
+
+= Akurat
+en: Accurate
+zh: 精准
+
+= Cari IP yang provinsi, kota, dan providernya (ASN) sama persis dengan IP kamu. Dicek 2 kali biar yakin. Keluar yang terbaik + 2 cadangan.
+en: Finds an IP with exactly the same province, city, and provider (ASN) as your IP. Checked twice to be sure. Shows the best result + 2 backups.
+zh: 寻找与你的 IP 省份、城市和运营商（ASN）完全相同的 IP。双重检查确保准确。显示最佳结果 + 2 个备用。
+
+= Pakai ini kalau lokasi IP kamu sering nyasar. Lokasi IP kamu dan tiap hasil dicek ke 3 database, lalu tiap hasil diberi skor kecocokan: lokasi & jarak, provider (ASN), jenis jaringan (seluler/rumahan), dan angka IP. Kota/provinsi lain boleh, yang skornya paling tinggi ditaruh paling atas.
+en: Use this if your IP's location is often wrong. Your IP and every result are checked in 3 databases, then each result gets a match score: location & distance, provider (ASN), network type (mobile/home), and IP numbers. Other cities/provinces are allowed; the highest score is shown on top.
+zh: 如果你的 IP 位置经常偏差，请使用此模式。你的 IP 和每个结果都会在 3 个数据库中核对，然后为每个结果打匹配分：位置与距离、运营商（ASN）、网络类型（移动/家庭）以及 IP 数字。允许其他城市/省份，分数最高的排在最前。
+
+= Cari IP yang angkanya paling mirip dengan IP kamu (oktet), di kota dan provider yang sama. Agak lama, tapi hasilnya paling mirip. Keluar yang terbaik + 2 cadangan.
+en: Finds the IP whose numbers (octets) are most similar to yours, in the same city and provider. A bit slower, but the most similar. Shows the best + 2 backups.
+zh: 在同一城市和运营商中寻找数字（网段）与你最相似的 IP。稍慢，但最相似。显示最佳结果 + 2 个备用。
+
+= Kota dan provider wajib sama, dan IP-nya bukan IP server/VPN.
+en: City and provider must match, and the IP must not be a server/VPN IP.
+zh: 城市和运营商必须相同，且不能是服务器/VPN IP。
+
+= Yang penting kotanya sama. Diurutkan dari angka IP yang paling mirip.
+en: Just the same city. Sorted by the most similar IP numbers.
+zh: 只要同一城市。按最相似的 IP 数字排序。
+
+= Yang penting provinsinya sama, kota boleh beda.
+en: Just the same province; the city may differ.
+zh: 只要同一省份，城市可不同。
+
+= Yang penting providernya sama (mis. sama-sama Telkomsel).
+en: Just the same provider (e.g. both Telkomsel).
+zh: 只要同一运营商（例如都是 Telkomsel）。
+
+= Yang penting negaranya sama. Paling cepat, paling longgar.
+en: Just the same country. Fastest and loosest.
+zh: 只要同一国家。最快、最宽松。
+
+= Pilih sendiri provinsinya (semua provinsi ada), kota, atau provider. Dicek 2 kali, keluar maksimal 3 yang paling pas.
+en: Choose the province yourself (all provinces available), city, or provider. Checked twice, up to 3 best results.
+zh: 自己选择省份（全部省份可选）、城市或运营商。双重检查，最多显示 3 个最合适的。
+
+= Punya IP IPv6? Mode ini mencari IPv4 yang lokasi dan providernya sama.
+en: Have an IPv6 IP? This mode finds an IPv4 with the same location and provider.
+zh: 你的是 IPv6？此模式寻找位置和运营商相同的 IPv4。
+
+= Mengecek lokasi asli IP ke 3 database...
+en: Checking the IP's real location in 3 databases...
+zh: 正在 3 个数据库中核对 IP 的真实位置...
+
+= Cari IP – Akurat (IP nyasar)
+en: Search IP – Accurate (misplaced IP)
+zh: 搜索 IP – 精准（位置偏差 IP）
+
+~ Lokasi IP sudah benar \(database sepakat\): (.*)
+en: IP location is correct (databases agree): $1
+zh: IP 位置正确（数据库一致）：$1
+
+~ Lokasi IP dikoreksi: (.*) → (.*) \((\d) dari (\d) database sepakat\)
+en: IP location corrected: $1 → $2 ($3 of $4 databases agree)
+zh: IP 位置已校正：$1 → $2（$4 个数据库中 $3 个一致）
+
+= CS Proxy Pidz
+en: Proxy Pidz Support
+zh: Proxy Pidz 客服
+
+# ===================== 7.68: Akurat (cek nyasar 3 database) + Fleksibel sekota =====================
+= AKURAT · TIDAK NYASAR
+en: ACCURATE · NOT MISPLACED
+zh: 精准 · 无偏差
+
+= LOKASI NYASAR
+en: MISPLACED LOCATION
+zh: 位置偏差
+
+~ ✓ kota sama menurut (\d) dari (\d) database(.*)
+en: ✓ same city according to $1 of $2 databases$3
+zh: ✓ $2 个数据库中有 $1 个认为同城$3
+
+~ ✗ nyasar: kota sama hanya menurut (\d) dari (\d) database(.*)
+en: ✗ misplaced: same city according to only $1 of $2 databases$3
+zh: ✗ 位置偏差：$2 个数据库中仅 $1 个认为同城$3
+
+~ database lain tidak tersedia(.*)
+en: other databases unavailable$1
+zh: 其他数据库不可用$1
+
+= Belum ada yang sekota. Ini yang 1 provinsi (tekan Cari lagi untuk peluang dapat yang sekota).
+en: Nothing in the same city yet. These are in the same province (tap Search again for a chance at the same city).
+zh: 暂无同城结果。以下为同省结果（再次点击搜索可能找到同城）。
+
+~ Stok sekota belum ada, dipakai yang terdekat: (.*)
+en: No same-city stock yet, using the nearest: $1
+zh: 暂无同城库存，使用最近的：$1
+
+> tes koneksi lolos
+en: connection test passed
+zh: 连接测试通过
+
+# ===================== 7.69: skor kecocokan =====================
+~ KECOCOKAN (\d+)% · TIDAK NYASAR
+en: MATCH $1% · NOT MISPLACED
+zh: 匹配度 $1% · 无偏差
+
+~ KECOCOKAN (\d+)% · LOKASI NYASAR
+en: MATCH $1% · MISPLACED
+zh: 匹配度 $1% · 位置偏差
+
+~ KECOCOKAN (\d+)%
+en: MATCH $1%
+zh: 匹配度 $1%
+
+~ ✓ lokasi disepakati (\d) dari (\d) database(.*)
+en: ✓ location agreed by $1 of $2 databases$3
+zh: ✓ $2 个数据库中有 $1 个位置一致$3
+
+~ ✗ nyasar: database lain bilang (.*?)(   .*)?$
+en: ✗ misplaced: other databases say $1$2
+zh: ✗ 位置偏差：其他数据库显示为 $1$2
+
+# ===================== 7.71: IPv6 dicek lokasinya sendiri =====================
+> Target IPv6: lokasi dan ISP sudah dicocokkan. IP keluar IPv4 (IPv6 proxy di sini tidak ada atau lokasinya beda, jadi tidak dipakai).
+en: IPv6 target: location and ISP matched. Exit IP is IPv4 (this proxy has no IPv6 here, or its IPv6 is in a different location, so it is not used).
+zh: IPv6 目标：位置和运营商已匹配。出口 IP 为 IPv4（此代理在此处没有 IPv6，或其 IPv6 位置不同，因此不使用）。
+
+= IPv6 proxy ini tidak merespons lagi. Pilih yang lain.
+en: This proxy's IPv6 is no longer responding. Choose another one.
+zh: 此代理的 IPv6 已无响应。请选择其他代理。
+
+~ Lokasi IP dikoreksi: (.*) → (.*) \(2 dari (\d) database menunjuk lokasi berdekatan\)
+en: IP location corrected: $1 → $2 (2 of $3 databases point to nearby places)
+zh: IP 位置已修正：$1 → $2（$3 个数据库中有 2 个指向相近位置）
+
+~ Lokasi IP dikoreksi: (.*) → (.*) \((\d) dari (\d) database sepakat provinsinya\)
+en: IP location corrected: $1 → $2 ($3 of $4 databases agree on the province)
+zh: IP 位置已修正：$1 → $2（$4 个数据库中有 $3 个省份一致）
+
+= Mengecek lokasi ke 3 database...
+en: Checking location in 3 databases...
+zh: 正在向 3 个数据库查询位置...
+
+= Lokasi dipilih manual.
+en: Location chosen manually.
+zh: 已手动选择位置。
+
+= Database beda-beda, dipakai yang paling disepakati.
+en: Databases disagree; the most agreed location is used.
+zh: 各数据库结果不同，使用最一致的位置。
+
+~ ✓ (\d) database sepakat\.
+en: ✓ $1 databases agree.
+zh: ✓ $1 个数据库一致。
+
+~ Lokasi asli IP (.*)
+en: Real location of IP $1
+zh: IP $1 的真实位置
+
+= Otomatis (paling disepakati)
+en: Automatic (most agreed)
+zh: 自动（最一致）
+
+> Ketuk di sini kalau lokasi aslinya beda, lalu pilih yang benar.
+en: Tap here if the real location is different, then choose the correct one.
+zh: 如果真实位置不同，请点此并选择正确的位置。
+
+> Database 1
+en: Database 1
+zh: 数据库 1
+
+> Database 2
+en: Database 2
+zh: 数据库 2
+
+> Database 3
+en: Database 3
+zh: 数据库 3
+
+= IP server/hosting
+en: Server/hosting IP
+zh: 服务器/托管 IP
+
+= ditandai proxy
+en: flagged as proxy
+zh: 被标记为代理
+
+~ IP dengan ISP yang sama \((.*)\) belum ketemu di pencarian ini\. Hasil di bawah ISP lain, bisa jadi tidak cocok\. Tekan Cari IP lagi \(IP berganti tiap pencarian\)\.
+en: No IP from the same ISP ($1) was found in this search. The results below are from other ISPs and may not match. Tap Search IP again (IPs change on every search).
+zh: 本次搜索未找到同一 ISP（$1）的 IP。下面的结果来自其他 ISP，可能不匹配。请再次点击搜索 IP（每次搜索 IP 都会变化）。
+
+~ Database beda kota; dipakai lokasi yang paling di tengah: (.*)
+en: Databases disagree on the city; using the most central location: $1
+zh: 各数据库城市不同；使用最居中的位置：$1
+
+~ Lokasi IP dikoreksi: (.*) → (.*) \(lokasi paling di tengah dari (\d) database\)
+en: IP location corrected: $1 → $2 (most central location of $3 databases)
+zh: IP 位置已修正：$1 → $2（$3 个数据库中最居中的位置）
+
+~ ✓ (\d) database sepakat: (.*)\.
+en: ✓ $1 databases agree: $2.
+zh: ✓ $1 个数据库一致：$2。
+
+~ (.*) \(kota database lain: (.*)\)
+en: $1 (other database's city: $2)
+zh: $1（其他数据库的城市：$2）
+
+> · blok IP sama (
+en: · same IP block (
+zh: · 同一 IP 段（
+
+> /4), terbaca 
+en: /4), read as 
+zh: /4），识别为 
+
+> · kecocokan 
+en: · match 
+zh: · 匹配度 
+
+> · ASN sama, terbaca 
+en: · same ASN, read as 
+zh: · ASN 相同，识别为 
+
+= Blok IP sama
+en: Same IP block
+zh: 同一 IP 段
+
+~ (IPv6 proxy ini|Proxy ini) sudah tidak merespons \(perangkat pemilik IP-nya kemungkinan sedang offline\)\. Kartunya dihapus, pilih hasil lain atau cari ulang\.
+en: This proxy no longer responds (the device behind this IP is probably offline). Its card was removed; pick another result or search again.
+zh: 此代理已无响应（该 IP 背后的设备可能已离线）。卡片已移除，请选择其他结果或重新搜索。
+
+
+# ===================== 7.94: Setting, tema, protokol HTTP/HTTPS terpisah =====================
+= Setting
+en: Settings
+zh: 设置
+
+= Setting aplikasi
+en: App settings
+zh: 应用设置
+
+= Tema gelap / terang, protokol (SOCKS5 / HTTP / HTTPS), bahasa
+en: Dark / light theme, protocol (SOCKS5 / HTTP / HTTPS), language
+zh: 深色 / 浅色主题、协议（SOCKS5 / HTTP / HTTPS）、语言
+
+= Tampilan
+en: Appearance
+zh: 外观
+
+= Terang
+en: Light
+zh: 浅色
+
+= Gelap
+en: Dark
+zh: 深色
+
+= Ikuti HP
+en: Follow phone
+zh: 跟随手机
+
+= Tema langsung diganti. Koneksi yang sedang jalan tidak terputus.
+en: The theme changes right away. A running connection is not interrupted.
+zh: 主题立即更改。正在运行的连接不会中断。
+
+= Lainnya
+en: Other
+zh: 其他
+
+= Ubah ›
+en: Change ›
+zh: 更改 ›
+
+= Protokol: SOCKS5
+en: Protocol: SOCKS5
+zh: 协议：SOCKS5
+
+= Protokol: HTTP
+en: Protocol: HTTP
+zh: 协议：HTTP
+
+= Protokol: HTTPS
+en: Protocol: HTTPS
+zh: 协议：HTTPS
+
+= Protokol: HTTPS (server tanpa TLS, lewat HTTP)
+en: Protocol: HTTPS (server has no TLS, using HTTP)
+zh: 协议：HTTPS（服务器不支持 TLS，改用 HTTP）
+
+= HTTP: tersambung ke server lewat HTTP CONNECT. Situs HTTPS tetap terenkripsi ujung ke ujung. Coba ini kalau SOCKS5 sering gagal atau diblokir jaringan.
+en: HTTP: connects to the server via HTTP CONNECT. HTTPS sites stay end-to-end encrypted. Try this if SOCKS5 often fails or is blocked by the network.
+zh: HTTP：通过 HTTP CONNECT 连接服务器。HTTPS 网站仍保持端到端加密。如果 SOCKS5 经常失败或被网络屏蔽，请试试这个。
+
+= HTTPS: sambungan dari HP ke server proxy ikut dienkripsi (TLS), jadi operator/WiFi tidak bisa melihat isi permintaan ke proxy. Kalau server tidak mendukung TLS, otomatis memakai HTTP supaya tetap tersambung.
+en: HTTPS: the link from your phone to the proxy server is also encrypted (TLS), so the carrier/WiFi cannot see requests to the proxy. If the server does not support TLS, HTTP is used automatically so you stay connected.
+zh: HTTPS：手机到代理服务器的连接也会加密（TLS），运营商/WiFi 无法看到发往代理的请求。如果服务器不支持 TLS，会自动改用 HTTP 以保持连接。
+
+# ===================== 8.01: Wallpaper =====================
+= Wallpaper
+en: Wallpaper
+zh: 壁纸
+
+= Pakai fotomu sendiri sebagai latar aplikasi.
+en: Use your own photo as the app background.
+zh: 用你自己的照片作为应用背景。
+
+= Pilih dari galeri
+en: Pick from gallery
+zh: 从相册选择
+
+= Hapus
+en: Remove
+zh: 移除
+
+= Wallpaper dipasang
+en: Wallpaper set
+zh: 壁纸已设置
+
+= Wallpaper dihapus
+en: Wallpaper removed
+zh: 壁纸已移除
+
+= Gagal memasang wallpaper
+en: Failed to set wallpaper
+zh: 设置壁纸失败
+
+= Tidak ada galeri untuk memilih foto
+en: No gallery to pick a photo
+zh: 没有可用于选择照片的相册
+
+# ===================== 8.02: Musik =====================
+= Musik
+en: Music
+zh: 音乐
+
+= Belum ada musik. Lagu ditambahkan admin lewat panel server, lalu muncul di sini otomatis.
+en: No music yet. Tracks are added by the admin via the server panel and appear here automatically.
+zh: 暂无音乐。曲目由管理员通过服务器面板添加，会自动显示在这里。
