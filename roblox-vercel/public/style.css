@@ -348,3 +348,15 @@ body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 
 .detail-actions.three-copy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .detail-actions.three-copy button{min-width:0;padding:12px 5px;font-size:13px}
+
+
+/* Manual account review controls (admin only) */
+.review-tools{margin-top:12px;padding-top:12px;border-top:1px solid #403b38}
+.review-statuses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.review-btn{min-height:44px;border:1px solid #514a45;border-radius:12px;background:#242220;color:#d8d0ca;font-weight:800;font-size:13px;cursor:pointer;padding:7px 4px}
+.review-btn.valid.selected{background:#173c2b;border-color:#2f8a58;color:#baf1cf}
+.review-btn.invalid.selected{background:#481b24;border-color:#a53b50;color:#ffc4ce}
+.review-btn.secure.selected{background:#1e3548;border-color:#477da6;color:#c5e5ff}
+.review-btn.cross.selected{background:#423521;border-color:#94713a;color:#f4ddb0}
+.review-current{font-size:12px;color:#a99f98;margin-top:8px}
+@media(max-width:420px){.review-statuses{gap:5px}.review-btn{font-size:11px;min-height:42px}}

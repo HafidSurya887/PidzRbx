@@ -75,7 +75,10 @@
 
   <div class="countbar" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px;flex-wrap:wrap">
     <div class="count" id="count" style="margin:0"></div>
-    <button class="btn danger sm" id="deleteAllBtn" onclick="deleteAll()">🗑️ Hapus semua akun</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost sm" id="restoreAllBtn" onclick="restoreAll()">↶ Kembalikan semua</button>
+      <button class="btn danger sm" id="deleteAllBtn" onclick="deleteAll()">🗑️ Hapus semua akun</button>
+    </div>
   </div>
 
   <div class="searchbar" style="margin-bottom:14px">
@@ -92,6 +95,12 @@ let pass = sessionStorage.getItem('admin') || '';
 let settings = DEFAULT_SETTINGS;
 let orderEdit = [];
 let accounts = [];
+const REVIEW_KEY = 'pidz_manual_review_status_v1';
+function getReviewStatuses(){ try { return JSON.parse(localStorage.getItem(REVIEW_KEY) || '{}'); } catch(_) { return {}; } }
+function saveReviewStatuses(v){ localStorage.setItem(REVIEW_KEY, JSON.stringify(v)); }
+function reviewKey(a){ return String(a.id || a.name || '').toLowerCase(); }
+function markReviewed(id, status){ const all=getReviewStatuses(); all[id]={status, done:true}; saveReviewStatuses(all); applyAdminSearch(); }
+function restoreAll(){ const all=getReviewStatuses(); for(const a of accounts){ const k=reviewKey(a); if(all[k]) all[k].done=false; } saveReviewStatuses(all); applyAdminSearch(); showMsg('Semua akun dikembalikan ke daftar pemeriksaan. Label status sebelumnya tetap tersimpan.',true); }
 const FIELDS = [['usn','USN'],['displayName','Display name'],['username','Username'],['id','User ID'],['profile','Profil']];
 const FLABEL = Object.fromEntries(FIELDS);
 
@@ -233,16 +242,36 @@ async function deleteAll(){
 async function refresh(id){ const d=await api({action:'refresh', id}); if(d&&d.detail) return showMsg(d.detail,false); showMsg('Profil disegarkan.',true); load(); }
 
 function renderList(list){
-  const actions=(a)=>`<div class="account-actions">
-    <button class="btn ghost sm" data-v="${esc(a.name||'')}" onclick="copyText(this.dataset.v,this)">Salin USN</button>
-    <button class="btn ghost sm" onclick="refresh('${esc(a.id)}')">Refresh</button>
-    <button class="btn danger sm" onclick="del('${esc(a.id)}')">Hapus</button></div>`;
-  $('list').innerHTML = list.map(a=>accCard(a, {...settings, copyButtons: []}, actions(a))).join('') || '<div class="empty">Belum ada akun.</div>';
+  const statuses=getReviewStatuses();
+  const actions=(a)=>{
+    const key=reviewKey(a), current=(statuses[key] && typeof statuses[key]==='object') ? statuses[key].status : (statuses[key] || '');
+    const state=current ? `<div class="review-current">Status tersimpan: <b>${esc(current)}</b></div>` : '';
+    return `<div class="review-tools">
+      <div class="review-statuses">
+        <button class="review-btn valid ${current==='Valid'?'selected':''}" onclick="markReviewed('${esc(key)}','Valid')">✓ Valid</button>
+        <button class="review-btn invalid ${current==='Invalid'?'selected':''}" onclick="markReviewed('${esc(key)}','Invalid')">× Invalid</button>
+        <button class="review-btn secure ${current==='Secure'?'selected':''}" onclick="markReviewed('${esc(key)}','Secure')">⬡ Secure</button>
+        <button class="review-btn cross ${current==='Cross'?'selected':''}" onclick="markReviewed('${esc(key)}','Cross')">◇ Cross</button>
+      </div>
+      ${state}
+      <div class="account-actions">
+        <button class="btn ghost sm" data-v="${esc(a.name||'')}" onclick="copyText(this.dataset.v,this)">Salin USN</button>
+        <button class="btn ghost sm" onclick="refresh('${esc(a.id)}')">Refresh</button>
+        <button class="btn danger sm" onclick="del('${esc(a.id)}')">Hapus</button>
+      </div>
+    </div>`;
+  };
+  $('list').innerHTML = list.map(a=>accCard(a, {...settings, copyButtons: []}, actions(a))).join('') || '<div class="empty">Tidak ada akun yang menunggu pemeriksaan. Gunakan “Kembalikan semua” untuk menampilkannya lagi.</div>';
 }
 function applyAdminSearch(){
   const v=$('adminSearch').value.toLowerCase().trim();
-  const list = v ? accounts.filter(a=>`${a.name||''} ${a.displayName||''}`.toLowerCase().includes(v)) : accounts;
-  renderList(list);
+  const statuses=getReviewStatuses();
+  const matches = v ? accounts.filter(a=>`${a.name||''} ${a.displayName||''}`.toLowerCase().includes(v)) : accounts;
+  const pending=matches.filter(a=>!(statuses[reviewKey(a)] && typeof statuses[reviewKey(a)]==='object' && statuses[reviewKey(a)].done));
+  const reviewed=matches.length-pending.length;
+  $('count').textContent=`${pending.length} menunggu · ${reviewed} sudah diberi status · ${accounts.length} total`;
+  $('restoreAllBtn').disabled = !accounts.some(a=>statuses[reviewKey(a)] && typeof statuses[reviewKey(a)]==='object' && statuses[reviewKey(a)].done);
+  renderList(pending);
 }
 
 async function load(){
@@ -253,7 +282,6 @@ async function load(){
     if(list.error){ showMsg(list.detail||'Gagal memuat.',false); list=[]; }
   }catch(_){ showMsg('Gagal memuat daftar.',false); }
   accounts = Array.isArray(list) ? list : [];
-  $('count').textContent=(accounts.length||0)+' akun';
   applyAdminSearch();
   $('deleteAllBtn').disabled = !accounts.length;
 }
