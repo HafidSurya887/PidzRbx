@@ -277,20 +277,21 @@ body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .detail-secondary{border:1px solid #4a433e;background:transparent;color:#d4c5bb}
 
 /* Daftar game di detail akun */
-.game-list{display:grid;gap:6px}
-.game-row{display:flex;align-items:center;gap:10px;background:#292624;border:1px solid #38322e;border-radius:10px;padding:7px 10px}
-.game-ic{width:30px;height:30px;flex:none;border-radius:8px;object-fit:cover;background:#1f1d1b;border:1px solid #403b38}
+.game-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.game-row{display:flex;align-items:center;gap:8px;background:#292624;border:1px solid #38322e;border-radius:9px;padding:6px 8px;min-width:0}
+.game-ic{width:26px;height:26px;flex:none;border-radius:7px;object-fit:cover;background:#1f1d1b;border:1px solid #403b38}
 .game-ic.ph{background:linear-gradient(135deg,#322d2a,#262320)}
-.game-name{font-size:11px;color:#ece2da;font-weight:600;overflow-wrap:anywhere;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.game-badge{flex:none;font-size:9px;font-weight:800;letter-spacing:.04em;color:#e2b28a;border:1px solid #70513a;border-radius:999px;padding:3px 8px}
-.detail-section .detail-placeholder{min-height:auto;padding:11px}
+.game-name{font-size:10px;color:#ece2da;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game-badge{flex:none;font-size:8px;font-weight:800;letter-spacing:.02em;color:#e2b28a;border:1px solid #70513a;border-radius:999px;padding:2px 6px}
+.detail-section .detail-placeholder{min-height:auto;padding:10px}
 
 /* Inventory / item dipakai */
-.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:7px}
-.inv-cell{display:flex;flex-direction:column;gap:5px;align-items:center;text-align:center}
-.inv-thumb{width:100%;aspect-ratio:1;border-radius:10px;background:#242220;border:1px solid #38322e;overflow:hidden;display:grid;place-items:center}
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:5px}
+.inv-cell{display:flex;flex-direction:column;gap:3px;align-items:center;text-align:center}
+.inv-thumb{width:100%;aspect-ratio:1;border-radius:8px;background:#242220;border:1px solid #38322e;overflow:hidden;display:grid;place-items:center}
 .inv-thumb img{width:100%;height:100%;object-fit:cover}
-.inv-name{font-size:9px;line-height:1.25;color:#b6aba2;overflow-wrap:anywhere}
+.inv-name{font-size:8px;line-height:1.2;color:#b6aba2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.inv-more{font-size:9px;color:#8f857e;text-align:center;padding:8px 0 2px}
 
 /* Shared admin refinements keep the existing admin workflow intact */
 .admin-page{background:radial-gradient(900px 420px at 50% -180px,rgba(157,0,40,.18),transparent 70%),#1d1b1a}

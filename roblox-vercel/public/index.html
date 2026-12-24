@@ -93,8 +93,11 @@ function inventoryBlock(num, items) {
         <div class="detail-placeholder"><span>Tidak ada item avatar publik yang terbaca.</span></div>
       </div>`;
   }
-  const cells = list.map((it) =>
-    `<div class="inv-cell">
+  const LIMIT = 14;
+  const shown = list.slice(0, LIMIT);
+  const rest = list.length - shown.length;
+  const cells = shown.map((it) =>
+    `<div class="inv-cell" title="${esc(it.name || 'Item')}">
         <div class="inv-thumb">${it.image ? `<img src="${esc(it.image)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div>
         <span class="inv-name">${esc(it.name || 'Item')}</span>
       </div>`
@@ -102,6 +105,7 @@ function inventoryBlock(num, items) {
   return `<div class="detail-section">
       <div class="detail-section-title"><span>${num}</span><h3>Item dipakai (${list.length})</h3></div>
       <div class="inv-grid">${cells}</div>
+      ${rest > 0 ? `<div class="inv-more">+${rest} item lainnya</div>` : ''}
     </div>`;
 }
 
