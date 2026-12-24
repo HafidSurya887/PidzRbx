@@ -129,6 +129,34 @@ export default async function handler(req, res) {
       return res.json({ ok: true });
     }
 
+    if (action === 'checkAccount' || action === 'checkAll') {
+      const targets = action === 'checkAll'
+        ? list
+        : list.filter((a) => String(a.id) === String(body.id || ''));
+      if (!targets.length) return res.status(404).json({ error: 'notfound', detail: 'Akun tidak ditemukan di stok.' });
+      const names = targets.map((a) => a.name || a.usn).filter(Boolean);
+      const found = await robloxLookupMany(names);
+      const foundIds = new Set(found.map((u) => String(u.id)));
+      let foundCount = 0;
+      for (const a of targets) {
+        const exists = foundIds.has(String(a.id));
+        if (exists) foundCount++;
+        a.checkResult = {
+          usernameStatus: exists ? 'found' : 'not_found',
+          passwordStatus: 'not_checked',
+          verificationStatus: 'not_available_publicly',
+          category: 'unknown',
+          checkedAt: Date.now(),
+        };
+      }
+      await setList(list);
+      if (action === 'checkAccount') {
+        const account = targets[0];
+        return res.json({ ok: true, result: account.checkResult });
+      }
+      return res.json({ ok: true, checked: targets.length, found: foundCount, missing: targets.length - foundCount });
+    }
+
     if (action === 'refresh') {
       const id = String(body.id || '');
       for (const a of list) {

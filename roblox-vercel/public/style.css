@@ -86,3 +86,10 @@ input[type=file]{padding:9px;font-size:13px}
 .copy-check{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:rgba(47,169,104,.22);font-size:12px;font-weight:800;line-height:1}
 .cbtn.copied{background:rgba(47,169,104,.16);border-color:rgba(47,169,104,.55);color:#8be0ae}
 .btn.danger:disabled{opacity:.45;cursor:not-allowed}
+
+/* Pemeriksaan stok */
+.checker-panel p{line-height:1.5}
+.check-summary{margin-top:10px;color:var(--mut);font-size:13px;line-height:1.5}
+.account-actions{display:flex;flex-direction:column;gap:6px;flex:none}
+.check-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+@media(max-width:520px){.account-actions{width:100%;flex-direction:row;flex-wrap:wrap}.account-actions .btn{flex:1}}

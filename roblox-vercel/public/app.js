@@ -84,9 +84,16 @@ function accCard(a, settings, actionsHtml) {
     return `<div class="${cls}">${esc(value)}${vb}</div>`;
   }).join('');
 
+  const check = a.checkResult;
+  const checkTag = check ? `<div class="check-tags">
+    <span class="badge ${check.usernameStatus === 'found' ? 'verif' : 'cat'}">${check.usernameStatus === 'found' ? 'Username ditemukan' : 'Username tidak ditemukan'}</span>
+    <span class="badge cat">Password: belum diuji</span>
+    <span class="badge cat">DATPOL/DATVER: belum dipastikan</span>
+  </div>` : '';
   const tags = `<div class="tags">
     ${a.verifMail ? '<span class="badge verif">verif mail</span>' : ''}
     ${a.category ? `<span class="badge cat">${esc(a.category)}</span>` : ''}
+    ${checkTag}
   </div>`;
 
   const copyRow = btns.length ? `<div class="copyrow">${btns.map((b) => {
