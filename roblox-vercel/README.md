@@ -32,3 +32,4 @@ Selesai. Buka:
 - Klik "Detail akun" untuk melihat daftar game dimainkan (dari badge) + game favorit,
   semuanya bersumber dari API resmi Roblox.
 
+
