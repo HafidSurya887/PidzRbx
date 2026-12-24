@@ -129,9 +129,6 @@ function detailMarkup(a, d) {
       <div class="detail-stat"><span>TOTAL BADGE</span><strong>${esc(totalBadges)}</strong></div>
     </div>
     <div class="detail-section">
-      <div class="detail-section-title"><span>01</span><h3>Informasi profil</h3></div>
-      <div class="detail-info-row"><span>Username</span><strong>@${esc(username)}</strong></div>
-      <div class="detail-info-row"><span>Display name</span><strong>${esc(display)}</strong></div>
       <div class="detail-info-row"><span>Masuk ke daftar</span><strong>${esc(dateLabel(a.addedAt))}</strong></div>
       <div class="detail-info-row"><span>Profil resmi</span><a href="${esc(profile)}" target="_blank" rel="noopener noreferrer">Buka Roblox ↗</a></div>
     </div>`;
@@ -144,9 +141,9 @@ function detailMarkup(a, d) {
   } else {
     const played = (d.gamesPlayed || []).length;
     gamesPart =
-      gamesBlock(`Game dimainkan${played ? ' · ' + played : ''}`, '02', d.gamesPlayed, 'Belum ada badge game publik yang terbaca.', true) +
-      gamesBlock('Game favorit', '03', d.favoriteGames, 'Tidak ada game favorit publik.', false) +
-      inventoryBlock('04', d.wornItems);
+      gamesBlock(`Game dimainkan${played ? ' · ' + played : ''}`, '01', (d.gamesPlayed || []).slice(0, 6), 'Belum ada badge game publik yang terbaca.', true) +
+      gamesBlock('Game favorit', '02', (d.favoriteGames || []).slice(0, 6), 'Tidak ada game favorit publik.', false) +
+      inventoryBlock('03', d.wornItems);
   }
 
   const foot = `<div class="detail-actions">
