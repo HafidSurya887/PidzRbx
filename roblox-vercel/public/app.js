@@ -68,7 +68,11 @@ async function copyText(txt, btn) {
 function accCard(a, settings, actionsHtml) {
   const s = settings || DEFAULT_SETTINGS;
   const order = (s.order && s.order.length) ? s.order : DEFAULT_SETTINGS.order;
-  const btns = s.copyButtons || [];
+  // Tombol salin USN/PW/IP wajib tampil di halaman utama.
+  // Jika konfigurasi lama dari database kosong, gunakan tombol bawaan.
+  const btns = (Array.isArray(s.copyButtons) && s.copyButtons.length)
+    ? s.copyButtons
+    : DEFAULT_SETTINGS.copyButtons;
 
   const lines = order.map((f, i) => {
     const def = FIELD_DEFS[f];
