@@ -69,69 +69,81 @@ function dateLabel(value) {
   return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-function detailMarkup(a) {
-  const username = a.name || a.usn || 'Unknown';
-  const display = a.displayName || username;
+function gamesBlock(title, num, games, emptyText, withBadge) {
+  const items = (games || []).map((g) =>
+    `<div class="game-row"><span class="game-name">${esc(g.name || 'Game')}</span>${withBadge && g.count != null ? `<span class="game-badge">${esc(g.count)} badge</span>` : ''}</div>`
+  ).join('');
+  return `<div class="detail-section">
+      <div class="detail-section-title"><span>${num}</span><h3>${esc(title)}</h3></div>
+      ${items ? `<div class="game-list">${items}</div>` : `<div class="detail-placeholder"><span>${esc(emptyText)}</span></div>`}
+    </div>`;
+}
+
+function detailMarkup(a, d) {
+  const username = (d && d.name) || a.name || a.usn || 'Unknown';
+  const display = (d && d.displayName) || a.displayName || username;
   const profile = PROFILE_URL(a.id);
-  const check = a.checkResult?.usernameStatus;
-  const usernameState = check === 'found' ? 'Ditemukan di pencarian publik' : check === 'not_found' ? 'Tidak ditemukan pada pemeriksaan terakhir' : 'Belum diperiksa';
-  const category = a.category ? `<span class="detail-tag manual">Label admin: ${esc(a.category)}</span>` : '<span class="detail-tag">Belum ada label admin</span>';
-  return `<div class="detail-profile-head">
-      <img class="detail-avatar" src="${esc(a.avatar || '')}" alt="Avatar ${esc(username)}" onerror="this.style.visibility='hidden'">
+  const verified = d ? d.verifiedBadge : a.verifiedBadge;
+  const category = a.category ? `<span class="detail-tag manual">Label: ${esc(a.category)}</span>` : '<span class="detail-tag">Belum ada label</span>';
+  const createdLabel = d && d.created ? dateLabel(d.created) : 'Memuat…';
+  const totalBadges = d ? String(d.totalBadges || 0) : '…';
+
+  const head = `<div class="detail-profile-head">
+      <img class="detail-avatar" src="${esc((d && d.avatar) || a.avatar || '')}" alt="Avatar ${esc(username)}" onerror="this.style.visibility='hidden'">
       <div class="detail-identity">
         <div class="detail-kicker">ROBLOX PROFILE</div>
         <h2 id="detailTitle">${esc(display)}</h2>
         <div class="detail-username">@${esc(username)}</div>
-        <div class="detail-tags">${a.verifiedBadge ? '<span class="detail-tag verified">✓ Verified Badge</span>' : '<span class="detail-tag">Verified badge: tidak terdeteksi</span>'}${category}</div>
+        <div class="detail-tags">${verified ? '<span class="detail-tag verified">✓ Verified Badge</span>' : '<span class="detail-tag">Verified badge: tidak terdeteksi</span>'}${category}</div>
       </div>
     </div>
     <div class="detail-stats">
       <div class="detail-stat"><span>ROBLOX USER ID</span><strong>${esc(a.id)}</strong></div>
-      <div class="detail-stat"><span>STATUS USERNAME</span><strong>${esc(usernameState)}</strong></div>
-      <div class="detail-stat"><span>MASUK KE STOK</span><strong>${esc(dateLabel(a.addedAt))}</strong></div>
+      <div class="detail-stat"><span>AKUN DIBUAT</span><strong>${esc(createdLabel)}</strong></div>
+      <div class="detail-stat"><span>TOTAL BADGE</span><strong>${esc(totalBadges)}</strong></div>
     </div>
     <div class="detail-section">
       <div class="detail-section-title"><span>01</span><h3>Informasi profil</h3></div>
       <div class="detail-info-row"><span>Username</span><strong>@${esc(username)}</strong></div>
       <div class="detail-info-row"><span>Display name</span><strong>${esc(display)}</strong></div>
+      <div class="detail-info-row"><span>Masuk ke daftar</span><strong>${esc(dateLabel(a.addedAt))}</strong></div>
       <div class="detail-info-row"><span>Profil resmi</span><a href="${esc(profile)}" target="_blank" rel="noopener noreferrer">Buka Roblox ↗</a></div>
-    </div>
-    <div class="detail-section">
-      <div class="detail-section-title"><span>02</span><h3>Informasi tambahan</h3></div>
-      <div class="detail-placeholder-grid">
-        <div class="detail-placeholder"><strong>RAP / Lims</strong><span>Tidak tersedia dari data yang tersimpan.</span></div>
-        <div class="detail-placeholder"><strong>Inventory & game</strong><span>Belum dimuat oleh pemeriksaan profil dasar.</span></div>
-        <div class="detail-placeholder"><strong>IP & lokasi jaringan</strong><span>Tidak ditampilkan pada halaman publik.</span></div>
-        <div class="detail-placeholder"><strong>Password</strong><span>Disimpan di area admin, tidak dikirim oleh API publik.</span></div>
-      </div>
-    </div>
-    <div class="detail-section">
-      <div class="detail-section-title"><span>03</span><h3>Aktivitas game</h3></div>
-      <div class="detail-placeholder-grid">
-        <div class="detail-placeholder"><strong>Game dimainkan</strong><span>Daftar game publik belum dimuat.</span></div>
-        <div class="detail-placeholder"><strong>Game favorit</strong><span>Daftar favorit belum dimuat.</span></div>
-      </div>
-    </div>
-    <div class="detail-section">
-      <div class="detail-section-title"><span>04</span><h3>Avatar & item</h3></div>
-      <div class="detail-placeholder-grid">
-        <div class="detail-placeholder"><strong>Item avatar</strong><span>Rincian outfit belum tersedia dari data tersimpan.</span></div>
-        <div class="detail-placeholder"><strong>Badge</strong><span>Badge profil terverifikasi ditampilkan jika tersedia.</span></div>
-      </div>
-    </div>
-    <div class="detail-actions">
+    </div>`;
+
+  let gamesPart;
+  if (!d) {
+    gamesPart = `<div class="detail-section"><div class="detail-placeholder"><span>Memuat data game dari Roblox…</span></div></div>`;
+  } else if (d.error) {
+    gamesPart = `<div class="detail-section"><div class="detail-placeholder"><span>Gagal memuat data game publik. Coba buka lagi.</span></div></div>`;
+  } else {
+    const played = (d.gamesPlayed || []).length;
+    gamesPart =
+      gamesBlock(`Game dimainkan${played ? ' · ' + played : ''}`, '02', d.gamesPlayed, 'Belum ada badge game publik yang terbaca.', true) +
+      gamesBlock('Game favorit', '03', d.favoriteGames, 'Tidak ada game favorit publik.', false);
+  }
+
+  const foot = `<div class="detail-actions">
       <button class="detail-primary" data-v="${esc(username)}" onclick="copyText(this.dataset.v,this)">▢　Salin USN</button>
       <a class="detail-secondary" href="${esc(profile)}" target="_blank" rel="noopener noreferrer">Lihat profil Roblox ↗</a>
-    </div>
-  `;
+    </div>`;
+
+  return head + gamesPart + foot;
 }
 
-function openDetail(id) {
+async function openDetail(id) {
   const a = data.find((x) => String(x.id) === String(id));
   if (!a) return;
-  detailContent.innerHTML = detailMarkup(a);
+  detailContent.innerHTML = detailMarkup(a, null); // tampil cepat + spinner teks
   backdrop.hidden = false;
   document.body.classList.add('modal-open');
+  try {
+    const r = await fetch(`/api/detail?id=${encodeURIComponent(a.id)}`, { cache: 'no-store' });
+    const d = await r.json();
+    // pastikan modal masih untuk akun yang sama
+    if (!backdrop.hidden) detailContent.innerHTML = detailMarkup(a, r.ok ? d : { error: true });
+  } catch (_) {
+    if (!backdrop.hidden) detailContent.innerHTML = detailMarkup(a, { error: true });
+  }
 }
 function closeDetail() {
   backdrop.hidden = true;

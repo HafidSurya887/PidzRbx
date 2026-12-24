@@ -20,14 +20,14 @@ Selesai. Buka:
 - `/admin.html` → login admin, tambah/hapus akun
 
 ## Catatan
-- "verif mail", "datpol", "datver" = **label manual** yang diset di admin,
-  karena status email terverifikasi TIDAK bisa dibaca dari username publik.
-- Yang otomatis terdeteksi dari username: avatar, display name, user ID, badge verified.
+- "datpol", "datver", "datpen" = **label manual** (tag teks) yang diset di admin.
+- Yang otomatis diambil lewat API publik Roblox: avatar, display name, user ID,
+  verified badge, tanggal akun dibuat, game favorit, dan jumlah badge per game.
 
-
-## Format stok akun
-- Tambah satu akun atau banyak akun dengan format `USN:PW:IP` (satu akun per baris).
-- Urutan informasi dan tombol salin dapat diatur di halaman admin.
-- Endpoint publik `/api/accounts` hanya mengirim data profil publik dan tidak mengirim password atau IP. Admin yang sudah lolos autentikasi dapat memuat data internal melalui header `x-admin`.
-- Halaman publik tidak menampilkan password atau IP. Halaman profil menandai informasi yang belum tersedia, bukan mengisi data perkiraan. Status password dan DATPOL/DATVER tidak diverifikasi oleh pemeriksaan username publik.
-
+## Cara menambah akun
+- Tambah **by username** — satu username per baris untuk menambah banyak sekaligus.
+- Aplikasi ini **hanya menyimpan dan menampilkan data profil publik Roblox**.
+  Tidak ada penyimpanan, tampilan, atau penyalinan password maupun IP.
+- Urutan baris dan tombol salin (USN / link profil) diatur di halaman admin.
+- Klik "Detail akun" untuk melihat daftar game dimainkan (dari badge) + game favorit,
+  semuanya bersumber dari API resmi Roblox.

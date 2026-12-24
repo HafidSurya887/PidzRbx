@@ -4,8 +4,6 @@ const PROFILE_URL = (id) => `https://www.roblox.com/users/${encodeURIComponent(i
 
 const FIELD_DEFS = {
   usn: { label: 'Username', get: (a) => a.usn || a.name || '', show: (a) => 'USN: ' + (a.usn || a.name || '') },
-  pw: { label: 'Password', get: (a) => a.pw || '', show: (a) => a.pw ? 'PW: ' + a.pw : '' },
-  ip: { label: 'IP', get: (a) => a.ip || '', show: (a) => a.ip ? 'IP: ' + a.ip : '' },
   displayName: { label: 'Display name', get: (a) => a.displayName || '', show: (a) => a.displayName || '' },
   username: { label: 'Username', get: (a) => a.name || '', show: (a) => a.name ? '@' + a.name : '' },
   id: { label: 'User ID', get: (a) => a.id == null ? '' : String(a.id), show: (a) => a.id == null ? '' : 'ID ' + a.id },
@@ -30,11 +28,10 @@ function iconSvg(name) {
 }
 
 const DEFAULT_SETTINGS = {
-  order: ['usn', 'pw', 'ip'],
+  order: ['usn', 'displayName', 'id'],
   copyButtons: [
     { label: '📋 Salin USN', field: 'usn', icon: 'user' },
-    { label: '🔑 Salin PW', field: 'pw', icon: 'shield' },
-    { label: '🌐 Salin IP', field: 'ip', icon: 'globe' },
+    { label: '🔗 Salin Profil', field: 'profile', icon: 'link' },
   ],
 };
 
@@ -77,28 +74,22 @@ function accCard(a, settings, actionsHtml, options = {}) {
     return `<div class="${cls}">${esc(value)}${vb}</div>`;
   }).join('');
 
-  const check = a.checkResult;
-  const usernameLabel = !check ? 'Username belum dicek' : check.usernameStatus === 'found' ? 'Username ditemukan' : check.usernameStatus === 'not_found' ? 'Username tidak ditemukan' : 'Username belum pasti';
-  const usernameClass = check?.usernameStatus === 'found' ? 'good' : check?.usernameStatus === 'not_found' ? 'warn' : '';
-  const categoryTag = a.category ? `<span class="badge cat">Label admin: ${esc(a.category)}</span>` : '';
+  const categoryTag = a.category ? `<span class="badge cat">Label: ${esc(a.category)}</span>` : '';
   const tags = `<div class="tags">${a.verifiedBadge ? '<span class="badge verif">✓ Verified Badge</span>' : ''}${categoryTag}</div>`;
 
   const copyButtons = btns.map((b) => {
     const def = FIELD_DEFS[b.field];
     if (!def) return '';
     const value = def.get(a);
-    // Data sensitif tidak tersedia dari endpoint publik, jadi tombol rahasia tidak dibuat aktif.
     if (!value) return '';
-    const isSecret = b.field === 'pw' || b.field === 'ip';
-    if (options.publicView && isSecret) return '';
-    const label = b.field === 'usn' ? 'USN' : b.field === 'pw' ? 'PW' : b.field === 'ip' ? 'IP' : (b.label || def.label);
+    const label = b.field === 'usn' ? 'USN' : (b.label || def.label);
     return `<button class="cbtn ${b.field === 'usn' ? 'primary-copy' : ''}" data-v="${esc(value)}">${iconSvg(b.icon)}<span>${esc(label)}</span></button>`;
   }).join('');
 
   const publicActions = options.publicView ? `
       <div class="public-copy-actions">
-        <button class="cbtn primary-copy" data-v="${esc(a.usn || a.name || '')}">${iconSvg('copy')}<span>USN</span></button>
-        <button class="copy-locked" type="button" disabled title="Password tidak dikirim ke halaman publik">${iconSvg('shield')}<span>PW</span><small>PRIVATE</small></button>
+        <button class="cbtn primary-copy" data-v="${esc(a.name || a.usn || '')}">${iconSvg('copy')}<span>Salin USN</span></button>
+        <button class="cbtn" data-v="${esc(PROFILE_URL(a.id))}">${iconSvg('link')}<span>Salin Profil</span></button>
       </div>` : (copyButtons ? `<div class="copyrow">${copyButtons}</div>` : '');
 
   return `<article class="acc public-acc">
@@ -113,11 +104,6 @@ function accCard(a, settings, actionsHtml, options = {}) {
     </div>
     <div class="public-divider"></div>
     ${publicActions}
-    <div class="public-status-row">
-      <span class="status-item ${usernameClass}"><b>${check?.usernameStatus === 'found' ? '✓' : check?.usernameStatus === 'not_found' ? '×' : '○'}</b>${esc(usernameLabel)}</span>
-      <span class="status-item"><b>⌑</b>Password belum diuji</span>
-      <span class="status-item"><b>◇</b>DATPOL/DATVER belum dipastikan</span>
-    </div>
     <div class="public-card-foot">
       <span>Informasi profil publik Roblox</span>
       <button class="detail-open" data-detail-id="${esc(a.id)}" type="button">Detail akun <span>↗</span></button>

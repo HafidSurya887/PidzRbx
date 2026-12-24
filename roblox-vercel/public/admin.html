@@ -21,7 +21,7 @@
 <!-- PANEL -->
 <div class="wrap" id="panel" style="display:none">
   <div class="top">
-    <div><h1>Admin</h1><div class="sub">Tambah & kelola akun</div></div>
+    <div><h1>Admin</h1><div class="sub">Tambah & kelola akun (data profil publik Roblox)</div></div>
     <div style="display:flex;gap:8px">
       <a class="btn ghost sm" href="index.html">Lihat depan</a>
       <button class="btn ghost sm" onclick="logout()">Keluar</button>
@@ -33,8 +33,8 @@
   <!-- Tambah banyak -->
   <div class="panel">
     <div class="ptitle">Tambah banyak akun</div>
-    <textarea id="bulkText" placeholder="Satu akun per baris dengan format USN:PW:IP&#10;rikyyyu:tuowmka:172.273&#10;Rizkyya:tumaa:629.1863"></textarea>
-    <div class="hint">Format wajib: username:password:ip. Satu baris untuk satu akun. Bisa juga upload file .txt.</div>
+    <textarea id="bulkText" placeholder="Satu username per baris&#10;Satoru57986&#10;TheKing_Oflionteo&#10;builderman"></textarea>
+    <div class="hint">Satu username Roblox per baris. Bisa juga upload file .txt. Hanya username yang diproses — tidak ada password/IP.</div>
     <input type="file" id="bulkFile" accept=".txt,text/plain" style="margin-top:8px">
     <div style="margin-top:12px"><button class="btn" id="bulkBtn" onclick="bulkAdd()">Cek & Tambah semua</button></div>
   </div>
@@ -44,8 +44,8 @@
     <div class="ptitle">Tambah satu akun</div>
     <div class="formrow">
       <div class="full">
-        <label class="f">Data akun (USN:PW:IP)</label>
-        <input id="accountLine" placeholder="rikyyyu:tuowmka:172.273" autocomplete="off">
+        <label class="f">Username Roblox</label>
+        <input id="accountLine" placeholder="contoh: Satoru57986" autocomplete="off">
       </div>
       <div>
         <label class="f">Label (opsional)</label>
@@ -53,13 +53,10 @@
       </div>
       <div>
         <label class="f">&nbsp;</label>
-        <label class="chk"><input type="checkbox" id="verif"> verif mail</label>
-      </div>
-      <div>
-        <label class="f">&nbsp;</label>
         <button class="btn" id="addBtn" onclick="add()">Tambah</button>
       </div>
     </div>
+    <div class="hint">Username dicek ke Roblox; kalau ada, profil publiknya (avatar, display name, badge) ikut tersimpan.</div>
   </div>
 
   <!-- Pengaturan tampilan -->
@@ -76,32 +73,15 @@
     <div style="margin-top:14px"><button class="btn" onclick="saveSettings()">Simpan pengaturan</button></div>
   </div>
 
-  <section class="panel checker-panel">
-    <div class="checker-head">
-      <div>
-        <div class="ptitle">Antrean pemeriksaan</div>
-        <p class="hint checker-note">Cek username publik Roblox satu per satu. Password dan status DATPOL/DATVER tidak diuji otomatis karena tidak ada hasil resmi yang bisa dipastikan lewat pemeriksaan publik.</p>
-      </div>
-      <span class="queue-state" id="queueState">Siap</span>
-    </div>
-    <div class="queue-stats">
-      <div><strong id="queueDone">0</strong><span>Selesai</span></div>
-      <div><strong id="queueCurrent">—</strong><span>Sedang dicek</span></div>
-      <div><strong id="queueLeft">0</strong><span>Menunggu</span></div>
-    </div>
-    <div class="queue-track"><span id="queueBar"></span></div>
-    <div class="queue-actions">
-      <button class="btn" id="checkAllBtn" onclick="checkAllAccounts()">Mulai cek semua</button>
-      <button class="btn ghost" id="stopQueueBtn" onclick="stopQueue()" disabled>Hentikan antrean</button>
-    </div>
-    <div id="checkSummary" class="check-summary" aria-live="polite">Hasil hanya menyatakan apakah username ditemukan pada pencarian publik Roblox, bukan apakah password benar.</div>
-    <div class="queue-log" id="queueLog" aria-live="polite"></div>
-  </section>
-
   <div class="countbar" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px;flex-wrap:wrap">
     <div class="count" id="count" style="margin:0"></div>
     <button class="btn danger sm" id="deleteAllBtn" onclick="deleteAll()">🗑️ Hapus semua akun</button>
   </div>
+
+  <div class="searchbar" style="margin-bottom:14px">
+    <input id="adminSearch" placeholder="Cari username / display name di daftar..." autocomplete="off">
+  </div>
+
   <div class="list" id="list"></div>
 </div>
 
@@ -111,7 +91,8 @@ const $ = (i) => document.getElementById(i);
 let pass = sessionStorage.getItem('admin') || '';
 let settings = DEFAULT_SETTINGS;
 let orderEdit = [];
-const FIELDS = [['usn','USN'],['pw','Password'],['ip','IP'],['displayName','Display name'],['username','Username'],['id','User ID'],['profile','Profil']];
+let accounts = [];
+const FIELDS = [['usn','USN'],['displayName','Display name'],['username','Username'],['id','User ID'],['profile','Profil']];
 const FLABEL = Object.fromEntries(FIELDS);
 
 function showMsg(t, ok){ const m=$('msg'); m.textContent=t; m.className='msg show '+(ok?'ok':'err'); }
@@ -120,7 +101,6 @@ async function showPanel(){
   $('loginBox').style.display='none'; $('panel').style.display='block';
   try { settings = await (await fetch('/api/settings')).json(); } catch(_){ settings = DEFAULT_SETTINGS; }
   buildEditor();
-  queueUI({done:0,total:0,current:'—',state:'Siap'});
   load();
 }
 
@@ -168,7 +148,7 @@ document.addEventListener('click', (e)=>{
 function buildEditor(){
   $('btnEditor').innerHTML = (settings.copyButtons||[]).map(copyBtnRow).join('');
   const order = (settings.order&&settings.order.length)?settings.order:DEFAULT_SETTINGS.order;
-  orderEdit = order.map(f=>({field:f, show:true}));
+  orderEdit = order.filter(f=>FLABEL[f]).map(f=>({field:f, show:true}));
   for (const [f] of FIELDS) if(!order.includes(f)) orderEdit.push({field:f, show:false});
   renderOrder();
 }
@@ -203,152 +183,61 @@ async function saveSettings(){
 
 /* ---------- Akun ---------- */
 async function add(){
-  const parts=$('accountLine').value.trim().split(':');
-  if(parts.length!==3 || parts.some(x=>!x.trim())) return showMsg('Format harus USN:PW:IP.',false);
-  const [username,password,ip]=parts.map(x=>x.trim());
+  const username = $('accountLine').value.trim();
+  if(!username) return showMsg('Isi username dulu.',false);
   $('addBtn').disabled=true;
-  const d=await api({action:'add', username, password, ip, category:$('category').value, verifMail:$('verif').checked});
+  const d=await api({action:'add', username, category:$('category').value});
   $('addBtn').disabled=false;
   if(!d) return;
   if(d.detail) return showMsg(d.detail,false);
   if(d.error==='notfound') return showMsg('Username tidak ditemukan di Roblox.',false);
   if(d.error==='dup') return showMsg(d.name+' sudah ada.',false);
   if(d.error) return showMsg('Gagal menambah.',false);
-  $('accountLine').value=''; $('verif').checked=false;
+  $('accountLine').value='';
   showMsg('Ditambahkan: '+d.account.name,true); load();
 }
 async function bulkAdd(){
   let text=$('bulkText').value||''; const file=$('bulkFile').files[0];
   if(file){ try{ text+='\n'+await file.text(); }catch(_){} }
-  const rows=text.split(/[\n\r]+/).map(s=>s.trim()).filter(Boolean);
-  if(!rows.length) return showMsg('Isi data akun dulu.',false);
-  $('bulkBtn').disabled=true; showMsg('Memproses '+rows.length+' akun...',true);
+  const rows=text.split(/[\n\r,]+/).map(s=>s.trim()).filter(Boolean);
+  if(!rows.length) return showMsg('Isi daftar username dulu.',false);
+  $('bulkBtn').disabled=true; showMsg('Memproses '+rows.length+' username...',true);
   const d=await api({action:'bulk', rows});
   $('bulkBtn').disabled=false;
   if(!d) return;
   if(d.detail) return showMsg(d.detail,false);
   if(d.error) return showMsg('Gagal: '+d.error,false);
   $('bulkText').value=''; $('bulkFile').value='';
-  showMsg(`Selesai — ${d.added} ditambahkan, ${d.dup} duplikat, ${d.invalid} format tidak valid, ${d.notfound} username tidak ditemukan.`,true); load();
+  showMsg(`Selesai — ${d.added} ditambahkan, ${d.dup} duplikat, ${d.notfound} username tidak ditemukan.`,true); load();
 }
-async function del(id){ if(!confirm('Hapus akun ini?')) return; const d=await api({action:'delete', id}); if(d&&d.detail) return showMsg(d.detail,false); showMsg('Akun berhasil dihapus.',true); load(); }
+async function del(id){ if(!confirm('Hapus akun ini dari daftar?')) return; const d=await api({action:'delete', id}); if(d&&d.detail) return showMsg(d.detail,false); showMsg('Akun dihapus dari daftar.',true); load(); }
 async function deleteAll(){
-  const total = Number(($('count').textContent.match(/\d+/)||[])[0] || 0);
+  const total = accounts.length;
   if(!total) return showMsg('Belum ada akun untuk dihapus.',false);
-  if(!confirm(`Yakin hapus SEMUA ${total} akun? Tindakan ini tidak bisa dibatalkan.`)) return;
+  if(!confirm(`Yakin hapus SEMUA ${total} akun dari daftar? Tindakan ini tidak bisa dibatalkan.`)) return;
   $('deleteAllBtn').disabled = true;
   const d = await api({action:'deleteAll'});
   $('deleteAllBtn').disabled = false;
   if(!d) return;
   if(d.detail || d.error) return showMsg(d.detail || 'Gagal menghapus semua akun.',false);
-  showMsg(`${d.deleted || total} akun berhasil dihapus.`,true);
+  showMsg(`${d.deleted || total} akun dihapus dari daftar.`,true);
   load();
 }
-async function refresh(id){ const d=await api({action:'refresh', id}); if(d&&d.detail) return showMsg(d.detail,false); load(); }
-let queueRunning = false;
-let queueStopRequested = false;
+async function refresh(id){ const d=await api({action:'refresh', id}); if(d&&d.detail) return showMsg(d.detail,false); showMsg('Profil disegarkan.',true); load(); }
 
-function queueUI({done=0,total=0,current='—',state='Siap'}={}){
-  $('queueDone').textContent = String(done);
-  $('queueCurrent').textContent = current || '—';
-  $('queueLeft').textContent = String(Math.max(0,total-done-(current && current!=='—' ? 1 : 0)));
-  $('queueState').textContent = state;
-  $('queueBar').style.width = total ? `${Math.round(done/total*100)}%` : '0%';
-  $('checkAllBtn').disabled = queueRunning;
-  $('stopQueueBtn').disabled = !queueRunning;
-  $('checkAllBtn').textContent = queueRunning ? 'Antrean berjalan…' : 'Mulai cek semua';
+function renderList(list){
+  const actions=(a)=>`<div class="account-actions">
+    <button class="btn ghost sm" data-v="${esc(a.name||'')}" onclick="copyText(this.dataset.v,this)">Salin USN</button>
+    <button class="btn ghost sm" onclick="refresh('${esc(a.id)}')">Refresh</button>
+    <button class="btn danger sm" onclick="del('${esc(a.id)}')">Hapus</button></div>`;
+  $('list').innerHTML = list.map(a=>accCard(a, {...settings, copyButtons: []}, actions(a))).join('') || '<div class="empty">Belum ada akun.</div>';
 }
-function queueLog(message, type=''){
-  const el = $('queueLog');
-  const row = document.createElement('div');
-  row.className = `queue-log-row ${type}`;
-  row.textContent = message;
-  el.prepend(row);
-  while(el.children.length > 8) el.lastElementChild.remove();
-}
-function wait(ms){ return new Promise(resolve => setTimeout(resolve, ms)); }
-
-async function checkAccount(id){
-  const button=document.querySelector(`[data-check-id="${CSS.escape(String(id))}"]`);
-  if(button){button.disabled=true;button.textContent='Mengecek…';}
-  const d=await api({action:'checkAccount',id});
-  if(button){button.disabled=false;button.textContent='Periksa';}
-  if(!d) return;
-  if(d.error||d.detail) return showMsg(d.detail||'Pemeriksaan gagal.',false);
-  const status=d.result?.usernameStatus;
-  showMsg(status==='found'
-    ? 'Username ditemukan di pencarian publik Roblox. Password dan DATPOL/DATVER belum diverifikasi.'
-    : status==='not_found'
-      ? 'Username tidak ditemukan pada pemeriksaan publik. Ini bukan bukti password salah.'
-      : 'Pemeriksaan belum menghasilkan kepastian.', status==='found');
-  await load();
+function applyAdminSearch(){
+  const v=$('adminSearch').value.toLowerCase().trim();
+  const list = v ? accounts.filter(a=>`${a.name||''} ${a.displayName||''}`.toLowerCase().includes(v)) : accounts;
+  renderList(list);
 }
 
-async function checkAllAccounts(){
-  if(queueRunning) return;
-  let list = [];
-  try {
-    const r = await fetch('/api/accounts', {headers:{'x-admin':pass}, cache:'no-store'});
-    list = await r.json();
-    if(!Array.isArray(list)) throw new Error('Daftar akun tidak valid.');
-  } catch(e) {
-    return showMsg('Gagal memuat stok untuk antrean pemeriksaan.', false);
-  }
-  if(!list.length) return showMsg('Belum ada akun untuk diperiksa.', false);
-
-  queueRunning = true;
-  queueStopRequested = false;
-  let done = 0, found = 0, notFound = 0, failed = 0;
-  $('queueLog').innerHTML = '';
-  $('checkSummary').textContent = `Antrean dimulai untuk ${list.length} akun. Satu akun diperiksa setiap giliran.`;
-  queueUI({done,total:list.length,current:'Menyiapkan',state:'Berjalan'});
-  showMsg(`Antrean pemeriksaan dimulai: ${list.length} akun.`, true);
-
-  for (let i=0; i<list.length; i++) {
-    if(queueStopRequested) break;
-    const account = list[i];
-    const label = account.name || account.usn || `Akun ${i+1}`;
-    queueUI({done,total:list.length,current:`${i+1}/${list.length}`,state:'Berjalan'});
-    queueLog(`Memeriksa ${label}…`);
-    try {
-      const d = await api({action:'checkAccount', id:account.id});
-      if(!d || d.error || d.detail) {
-        failed++;
-        queueLog(`${label}: pemeriksaan gagal, bisa dicoba ulang.`, 'error');
-      } else if(d.result?.usernameStatus === 'found') {
-        found++;
-        queueLog(`${label}: username ditemukan. Password belum diuji.`, 'success');
-      } else if(d.result?.usernameStatus === 'not_found') {
-        notFound++;
-        queueLog(`${label}: username tidak ditemukan pada pencarian publik.`, 'warning');
-      } else {
-        failed++;
-        queueLog(`${label}: hasil belum pasti.`, 'warning');
-      }
-    } catch(_) {
-      failed++;
-      queueLog(`${label}: koneksi gagal, bisa dicoba ulang.`, 'error');
-    }
-    done++;
-    queueUI({done,total:list.length,current:queueStopRequested?'Dihentikan':(done<list.length?`${done+1}/${list.length}`:'—'),state:queueStopRequested?'Dihentikan':(done===list.length?'Selesai':'Berjalan')});
-    $('checkSummary').textContent = `${done}/${list.length} selesai · ${found} username ditemukan · ${notFound} tidak ditemukan · ${failed} gagal/belum pasti. Password dan DATPOL/DATVER tidak diuji oleh pemeriksaan publik ini.`;
-    await load();
-    if(done < list.length && !queueStopRequested) await wait(650);
-  }
-
-  const stopped = queueStopRequested;
-  queueRunning = false;
-  queueUI({done,total:list.length,current:'—',state:stopped?'Dihentikan':'Selesai'});
-  $('checkSummary').textContent = `${done}/${list.length} selesai${stopped?' (antrean dihentikan)':''} · ${found} username ditemukan · ${notFound} tidak ditemukan · ${failed} gagal/belum pasti. Pemeriksaan ini tidak menguji password atau memastikan DATPOL/DATVER.`;
-  showMsg(stopped ? 'Antrean dihentikan. Hasil yang sudah selesai tetap tersimpan.' : 'Antrean pemeriksaan selesai.', true);
-  await load();
-}
-function stopQueue(){
-  if(!queueRunning) return;
-  queueStopRequested = true;
-  $('queueState').textContent = 'Menghentikan…';
-  $('stopQueueBtn').disabled = true;
-}
 async function load(){
   let list=[];
   try{
@@ -356,15 +245,13 @@ async function load(){
     list=await ra.json(); settings=await rs.json();
     if(list.error){ showMsg(list.detail||'Gagal memuat.',false); list=[]; }
   }catch(_){ showMsg('Gagal memuat daftar.',false); }
-  $('count').textContent=(list.length||0)+' akun';
-  const actions=(id)=>`<div class="account-actions">
-    <button class="btn ghost sm" data-check-id="${esc(id)}" onclick="checkAccount('${esc(id)}')">Periksa</button>
-    <button class="btn ghost sm" onclick="refresh('${esc(id)}')">Refresh</button>
-    <button class="btn danger sm" onclick="del('${esc(id)}')">Hapus</button></div>`;
-  $('list').innerHTML = list.map(a=>accCard(a, {...settings, copyButtons: []}, actions(a.id))).join('') || '<div class="empty">Belum ada akun.</div>';
-  $('deleteAllBtn').disabled = !list.length;
+  accounts = Array.isArray(list) ? list : [];
+  $('count').textContent=(accounts.length||0)+' akun';
+  applyAdminSearch();
+  $('deleteAllBtn').disabled = !accounts.length;
 }
 
+$('adminSearch') && $('adminSearch').addEventListener('input', applyAdminSearch);
 if(pass) showPanel();
 $('pass') && $('pass').addEventListener('keydown', e=>{ if(e.key==='Enter') doLogin(); });
 </script>
