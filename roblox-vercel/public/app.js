@@ -2,6 +2,12 @@
 
 const PROFILE_URL = (id) => `https://www.roblox.com/users/${encodeURIComponent(id)}/profile`;
 
+// Credential notes stay in this browser only; they are never sent to the Vercel API.
+const PRIVATE_KEY = 'pidz_private_account_notes_v1';
+function getPrivateAccounts(){ try { return JSON.parse(localStorage.getItem(PRIVATE_KEY) || '{}'); } catch(_) { return {}; } }
+function setPrivateAccount(username, pw, ip){ const all=getPrivateAccounts(); all[String(username||'').toLowerCase()]={pw:String(pw||''),ip:String(ip||'')}; localStorage.setItem(PRIVATE_KEY,JSON.stringify(all)); }
+function getPrivateAccount(username){ return getPrivateAccounts()[String(username||'').toLowerCase()] || {}; }
+
 const FIELD_DEFS = {
   usn: { label: 'Username', get: (a) => a.usn || a.name || '', show: (a) => 'USN: ' + (a.usn || a.name || '') },
   displayName: { label: 'Display name', get: (a) => a.displayName || '', show: (a) => a.displayName || '' },
@@ -87,11 +93,12 @@ function accCard(a, settings, actionsHtml, options = {}) {
     return `<button class="cbtn ${b.field === 'usn' ? 'primary-copy' : ''}" data-v="${esc(value)}">${iconSvg(b.icon)}<span>${esc(label)}</span></button>`;
   }).join('');
 
+  const privateData = getPrivateAccount(a.name || a.usn || '');
   const publicActions = options.publicView ? `
       <div class="public-copy-actions">
         <button class="cbtn primary-copy" data-v="${esc(a.name || a.usn || '')}">${iconSvg('copy')}<span>Salin USN</span></button>
-        <button class="cbtn" data-v="${esc(a.id == null ? '' : String(a.id))}">${iconSvg('hash')}<span>Salin User ID</span></button>
-        <button class="cbtn" data-v="${esc(PROFILE_URL(a.id))}">${iconSvg('link')}<span>Salin Profil</span></button>
+        <button class="cbtn" data-v="${esc(privateData.pw || '')}" ${privateData.pw ? '' : 'disabled title="PW hanya tersedia di browser tempat data dimasukkan"'}>${iconSvg('shield')}<span>Salin PW</span></button>
+        <button class="cbtn" data-v="${esc(privateData.ip || '')}" ${privateData.ip ? '' : 'disabled title="IP hanya tersedia di browser tempat data dimasukkan"'}>${iconSvg('globe')}<span>Salin IP</span></button>
       </div>` : (copyButtons ? `<div class="copyrow">${copyButtons}</div>` : '');
 
   return `<article class="acc public-acc">

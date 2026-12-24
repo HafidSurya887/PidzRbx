@@ -150,10 +150,11 @@ function detailMarkup(a, d) {
       inventoryBlock('03', d.wornItems);
   }
 
-  const foot = `<div class="detail-actions">
-      <button class="detail-primary" data-v="${esc(username)}" onclick="copyText(this.dataset.v,this)">▢　Salin USN</button>
-      <button class="detail-secondary" data-v="${esc(a.id == null ? '' : String(a.id))}" onclick="copyText(this.dataset.v,this)">#　Salin User ID</button>
-      <a class="detail-secondary" href="${esc(profile)}" target="_blank" rel="noopener noreferrer">Lihat profil Roblox ↗</a>
+  const privateData = getPrivateAccount(username);
+  const foot = `<div class="detail-actions three-copy">
+      <button class="detail-primary" data-v="${esc(username)}" onclick="copyText(this.dataset.v,this)">Salin USN</button>
+      <button class="detail-secondary" data-v="${esc(privateData.pw || '')}" ${privateData.pw ? '' : 'disabled'} onclick="copyText(this.dataset.v,this)">Salin PW</button>
+      <button class="detail-secondary" data-v="${esc(privateData.ip || '')}" ${privateData.ip ? '' : 'disabled'} onclick="copyText(this.dataset.v,this)">Salin IP</button>
     </div>`;
 
   return head + gamesPart + foot;

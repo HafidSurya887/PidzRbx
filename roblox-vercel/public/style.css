@@ -218,10 +218,12 @@ body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .public-acc-side span{font-size:9px;font-weight:800;letter-spacing:.14em;color:#a39890}
 .public-acc-side small{font-size:10px;color:#746c66}
 .public-divider{height:1px;background:#393431;margin:18px 0 15px}
-.public-copy-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.public-copy-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .public-copy-actions .cbtn,.copy-locked{min-height:58px;justify-content:center;border-radius:15px;font-size:16px;font-weight:800;letter-spacing:.02em}
 .public-copy-actions .cbtn .ic,.copy-locked .ic{width:19px;height:19px}
 .public-copy-actions .primary-copy{background:#990023;border-color:#990023;color:#fff}
+.public-copy-actions .cbtn{padding:6px 5px;font-size:clamp(10px,2.8vw,14px);white-space:nowrap}
+.public-copy-actions .cbtn:disabled,.detail-actions button:disabled{opacity:.42;cursor:not-allowed}
 .public-copy-actions .primary-copy:hover{background:#ad0b35}
 .copy-locked{position:relative;display:flex;align-items:center;gap:10px;background:transparent;border:1px solid #4a433e;color:#b8aaa1;cursor:not-allowed}
 .copy-locked small{position:absolute;right:10px;top:7px;font-size:7px;letter-spacing:.12em;color:#786e67}
@@ -315,7 +317,7 @@ body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
   .public-page .public-acc .hn{font-size:11px}
   .public-acc-side{display:none}
   .public-divider{margin:15px 0 12px}
-  .public-copy-actions{gap:8px}
+  .public-copy-actions{gap:6px}
   .public-copy-actions .cbtn,.copy-locked{min-height:52px;font-size:14px;border-radius:13px}
   .public-status-row{grid-template-columns:1fr 1fr;gap:11px 6px;padding:15px 0 12px}
   .status-item{font-size:10px;justify-content:flex-start;text-align:left}
@@ -343,3 +345,6 @@ body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
   .detail-info-row{align-items:flex-start;flex-direction:column;gap:5px}
   .detail-info-row strong,.detail-info-row a{text-align:left}
 }
+
+.detail-actions.three-copy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.detail-actions.three-copy button{min-width:0;padding:12px 5px;font-size:13px}

@@ -33,8 +33,8 @@
   <!-- Tambah banyak -->
   <div class="panel">
     <div class="ptitle">Tambah banyak akun</div>
-    <textarea id="bulkText" placeholder="Satu username per baris&#10;Satoru57986&#10;TheKing_Oflionteo&#10;builderman"></textarea>
-    <div class="hint">Satu username Roblox per baris. Bisa juga upload file .txt. Hanya username yang diproses — tidak ada password/IP.</div>
+    <textarea id="bulkText" placeholder="Format USN:PW:IP satu akun per baris&#10;Satoru57986:password:1.2.3.4&#10;TheKing_Oflionteo:password:5.6.7.8"></textarea>
+    <div class="hint">Format USN:PW:IP satu akun per baris. Username disimpan ke daftar online; PW dan IP hanya disimpan di browser ini dan tidak dikirim ke server.</div>
     <input type="file" id="bulkFile" accept=".txt,text/plain" style="margin-top:8px">
     <div style="margin-top:12px"><button class="btn" id="bulkBtn" onclick="bulkAdd()">Cek & Tambah semua</button></div>
   </div>
@@ -44,8 +44,8 @@
     <div class="ptitle">Tambah satu akun</div>
     <div class="formrow">
       <div class="full">
-        <label class="f">Username Roblox</label>
-        <input id="accountLine" placeholder="contoh: Satoru57986" autocomplete="off">
+        <label class="f">Format USN:PW:IP</label>
+        <input id="accountLine" placeholder="contoh: Satoru57986:password:1.2.3.4" autocomplete="off">
       </div>
       <div>
         <label class="f">Label (opsional)</label>
@@ -56,7 +56,7 @@
         <button class="btn" id="addBtn" onclick="add()">Tambah</button>
       </div>
     </div>
-    <div class="hint">Username dicek ke Roblox; kalau ada, profil publiknya (avatar, display name, badge) ikut tersimpan.</div>
+    <div class="hint">Username dicek ke Roblox. PW dan IP hanya tersimpan lokal di browser yang digunakan saat input.</div>
   </div>
 
   <!-- Pengaturan tampilan -->
@@ -182,33 +182,40 @@ async function saveSettings(){
 }
 
 /* ---------- Akun ---------- */
+function parseAccountLine(line){
+  const parts=String(line||'').trim().split(':');
+  return {username:(parts[0]||'').trim(), pw:(parts[1]||'').trim(), ip:(parts.slice(2).join(':')||'').trim()};
+}
 async function add(){
-  const username = $('accountLine').value.trim();
-  if(!username) return showMsg('Isi username dulu.',false);
+  const row=parseAccountLine($('accountLine').value);
+  if(!row.username) return showMsg('Isi USN:PW:IP dulu.',false);
   $('addBtn').disabled=true;
-  const d=await api({action:'add', username, category:$('category').value});
+  const d=await api({action:'add', username:row.username, category:$('category').value});
   $('addBtn').disabled=false;
   if(!d) return;
   if(d.detail) return showMsg(d.detail,false);
   if(d.error==='notfound') return showMsg('Username tidak ditemukan di Roblox.',false);
   if(d.error==='dup') return showMsg(d.name+' sudah ada.',false);
   if(d.error) return showMsg('Gagal menambah.',false);
+  setPrivateAccount(d.account.name || row.username, row.pw, row.ip);
   $('accountLine').value='';
-  showMsg('Ditambahkan: '+d.account.name,true); load();
+  showMsg('Ditambahkan: '+d.account.name+' (PW/IP tersimpan di browser ini saja).',true); load();
 }
 async function bulkAdd(){
   let text=$('bulkText').value||''; const file=$('bulkFile').files[0];
   if(file){ try{ text+='\n'+await file.text(); }catch(_){} }
-  const rows=text.split(/[\n\r,]+/).map(s=>s.trim()).filter(Boolean);
-  if(!rows.length) return showMsg('Isi daftar username dulu.',false);
-  $('bulkBtn').disabled=true; showMsg('Memproses '+rows.length+' username...',true);
-  const d=await api({action:'bulk', rows});
+  const parsed=text.split(/[\n\r,]+/).map(parseAccountLine).filter(x=>x.username);
+  if(!parsed.length) return showMsg('Isi daftar dengan format USN:PW:IP.',false);
+  $('bulkBtn').disabled=true; showMsg('Memproses '+parsed.length+' username...',true);
+  const d=await api({action:'bulk', rows:parsed.map(x=>x.username)});
   $('bulkBtn').disabled=false;
   if(!d) return;
   if(d.detail) return showMsg(d.detail,false);
   if(d.error) return showMsg('Gagal: '+d.error,false);
+  // Local-only private fields: never included in API requests.
+  parsed.forEach(x=>setPrivateAccount(x.username,x.pw,x.ip));
   $('bulkText').value=''; $('bulkFile').value='';
-  showMsg(`Selesai — ${d.added} ditambahkan, ${d.dup} duplikat, ${d.notfound} username tidak ditemukan.`,true); load();
+  showMsg(`Selesai — ${d.added} ditambahkan, ${d.dup} duplikat, ${d.notfound} username tidak ditemukan. PW/IP hanya ada di browser ini.`,true); load();
 }
 async function del(id){ if(!confirm('Hapus akun ini dari daftar?')) return; const d=await api({action:'delete', id}); if(d&&d.detail) return showMsg(d.detail,false); showMsg('Akun dihapus dari daftar.',true); load(); }
 async function deleteAll(){
