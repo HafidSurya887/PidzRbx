@@ -24,3 +24,8 @@ Selesai. Buka:
   karena status email terverifikasi TIDAK bisa dibaca dari username publik.
 - Yang otomatis terdeteksi dari username: avatar, display name, user ID, badge verified.
 
+
+## Format stok akun
+- Tambah satu akun atau banyak akun dengan format `USN:PW:IP` (satu akun per baris).
+- Urutan informasi dan tombol salin dapat diatur di halaman admin.
+- **Penting:** endpoint daftar akun saat ini bersifat publik, sehingga password dan IP yang disimpan dapat dibaca siapa pun yang membuka situs/API. Jangan masukkan password akun pribadi atau alamat IP sensitif; gunakan hanya data yang memang berhak kamu bagikan. Penjualan/pemindahan akun juga perlu mengikuti ketentuan Roblox.

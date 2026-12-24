@@ -4,6 +4,9 @@ const PROFILE_URL = (id) => `https://www.roblox.com/users/${id}/profile`;
 
 // Field yang boleh disalin — SEMUA data publik (diambil dari Roblox, bukan teks manual)
 const FIELD_DEFS = {
+  usn: { label: 'Username', get: (a) => a.usn || a.name, show: (a) => 'USN: ' + (a.usn || a.name) },
+  pw: { label: 'Password', get: (a) => a.pw || '', show: (a) => 'PW: ' + (a.pw || '') },
+  ip: { label: 'IP', get: (a) => a.ip || '', show: (a) => 'IP: ' + (a.ip || '') },
   displayName: { label: 'Display name', get: (a) => a.displayName,     show: (a) => a.displayName },
   username:    { label: 'Username',     get: (a) => a.name,            show: (a) => '@' + a.name },
   id:          { label: 'User ID',      get: (a) => String(a.id),      show: (a) => 'ID ' + a.id },
@@ -29,11 +32,11 @@ function iconSvg(name) {
 }
 
 const DEFAULT_SETTINGS = {
-  order: ['displayName', 'username', 'id'],
+  order: ['usn', 'pw', 'ip'],
   copyButtons: [
-    { label: 'USN', field: 'username', icon: 'user' },
-    { label: 'ID', field: 'id', icon: 'hash' },
-    { label: 'Profil', field: 'profile', icon: 'link' },
+    { label: '📋 Salin USN', field: 'usn', icon: 'user' },
+    { label: '🔑 Salin PW', field: 'pw', icon: 'shield' },
+    { label: '🌐 Salin IP', field: 'ip', icon: 'globe' },
   ],
 };
 
@@ -68,9 +71,11 @@ function accCard(a, settings, actionsHtml) {
   const lines = order.map((f, i) => {
     const def = FIELD_DEFS[f];
     if (!def) return '';
+    const value = def.show(a);
+    if (!value || /^(PW|IP): $/.test(value)) return '';
     const cls = i === 0 ? 'dn' : 'hn';
-    const vb = (i === 0 && a.verifiedBadge) ? ' <span class="badge vb">✔</span>' : '';
-    return `<div class="${cls}">${esc(def.show(a))}${vb}</div>`;
+    const vb = (f === 'displayName' && a.verifiedBadge) ? ' <span class="badge vb">✔</span>' : '';
+    return `<div class="${cls}">${esc(value)}${vb}</div>`;
   }).join('');
 
   const tags = `<div class="tags">

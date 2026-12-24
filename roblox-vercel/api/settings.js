@@ -1,14 +1,14 @@
 import { Redis } from '@upstash/redis';
 
 const KEY = 'settings';
-const ALLOWED = ['displayName', 'username', 'id', 'profile'];
+const ALLOWED = ['usn', 'pw', 'ip', 'displayName', 'username', 'id', 'profile'];
 const ICONS = ['copy', 'user', 'at', 'hash', 'link', 'tag', 'star', 'shield', 'globe'];
 const DEFAULT = {
-  order: ['displayName', 'username', 'id'],
+  order: ['usn', 'pw', 'ip'],
   copyButtons: [
-    { label: 'USN', field: 'username', icon: 'user' },
-    { label: 'ID', field: 'id', icon: 'hash' },
-    { label: 'Profil', field: 'profile', icon: 'link' },
+    { label: '📋 Salin USN', field: 'usn', icon: 'user' },
+    { label: '🔑 Salin PW', field: 'pw', icon: 'shield' },
+    { label: '🌐 Salin IP', field: 'ip', icon: 'globe' },
   ],
 };
 

@@ -50,7 +50,7 @@ async function load() {
 
 document.getElementById('q').addEventListener('input', (e) => {
   const v = e.target.value.toLowerCase().trim();
-  render(data.filter((a) => (a.name + ' ' + a.displayName).toLowerCase().includes(v)));
+  render(data.filter((a) => (a.name + ' ' + a.displayName + ' ' + (a.usn||'')).toLowerCase().includes(v)));
 });
 
 load();

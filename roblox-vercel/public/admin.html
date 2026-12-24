@@ -32,20 +32,20 @@
 
   <!-- Tambah banyak -->
   <div class="panel">
-    <div class="ptitle">Tambah banyak (paste / upload file)</div>
-    <textarea id="bulkText" placeholder="Satu username per baris, contoh:&#10;Krockedodloo&#10;Builderman&#10;Roblox"></textarea>
-    <div class="hint">Atau upload file .txt:</div>
+    <div class="ptitle">Tambah banyak akun</div>
+    <textarea id="bulkText" placeholder="Satu akun per baris dengan format USN:PW:IP&#10;rikyyyu:tuowmka:172.273&#10;Rizkyya:tumaa:629.1863"></textarea>
+    <div class="hint">Format wajib: username:password:ip. Satu baris untuk satu akun. Bisa juga upload file .txt.</div>
     <input type="file" id="bulkFile" accept=".txt,text/plain" style="margin-top:8px">
     <div style="margin-top:12px"><button class="btn" id="bulkBtn" onclick="bulkAdd()">Cek & Tambah semua</button></div>
   </div>
 
   <!-- Tambah satuan -->
   <div class="panel">
-    <div class="ptitle">Tambah satuan</div>
+    <div class="ptitle">Tambah satu akun</div>
     <div class="formrow">
       <div class="full">
-        <label class="f">Username Roblox</label>
-        <input id="username" placeholder="mis. Krockedodloo" autocomplete="off">
+        <label class="f">Data akun (USN:PW:IP)</label>
+        <input id="accountLine" placeholder="rikyyyu:tuowmka:172.273" autocomplete="off">
       </div>
       <div>
         <label class="f">Label (opsional)</label>
@@ -86,7 +86,7 @@ const $ = (i) => document.getElementById(i);
 let pass = sessionStorage.getItem('admin') || '';
 let settings = DEFAULT_SETTINGS;
 let orderEdit = [];
-const FIELDS = [['displayName','Display name'],['username','Username'],['id','User ID'],['profile','Profil']];
+const FIELDS = [['usn','USN'],['pw','Password'],['ip','IP'],['displayName','Display name'],['username','Username'],['id','User ID'],['profile','Profil']];
 const FLABEL = Object.fromEntries(FIELDS);
 
 function showMsg(t, ok){ const m=$('msg'); m.textContent=t; m.className='msg show '+(ok?'ok':'err'); }
@@ -177,31 +177,33 @@ async function saveSettings(){
 
 /* ---------- Akun ---------- */
 async function add(){
-  const username=$('username').value.trim(); if(!username) return;
+  const parts=$('accountLine').value.trim().split(':');
+  if(parts.length!==3 || parts.some(x=>!x.trim())) return showMsg('Format harus USN:PW:IP.',false);
+  const [username,password,ip]=parts.map(x=>x.trim());
   $('addBtn').disabled=true;
-  const d=await api({action:'add', username, category:$('category').value, verifMail:$('verif').checked});
+  const d=await api({action:'add', username, password, ip, category:$('category').value, verifMail:$('verif').checked});
   $('addBtn').disabled=false;
   if(!d) return;
   if(d.detail) return showMsg(d.detail,false);
   if(d.error==='notfound') return showMsg('Username tidak ditemukan di Roblox.',false);
   if(d.error==='dup') return showMsg(d.name+' sudah ada.',false);
   if(d.error) return showMsg('Gagal menambah.',false);
-  $('username').value=''; $('verif').checked=false;
+  $('accountLine').value=''; $('verif').checked=false;
   showMsg('Ditambahkan: '+d.account.name,true); load();
 }
 async function bulkAdd(){
   let text=$('bulkText').value||''; const file=$('bulkFile').files[0];
   if(file){ try{ text+='\n'+await file.text(); }catch(_){} }
-  const usernames=text.split(/[\n,\r;]+/).map(s=>s.trim()).filter(Boolean);
-  if(!usernames.length) return showMsg('Isi dulu username-nya.',false);
-  $('bulkBtn').disabled=true; showMsg('Memproses '+usernames.length+' username...',true);
-  const d=await api({action:'bulk', usernames});
+  const rows=text.split(/[\n\r]+/).map(s=>s.trim()).filter(Boolean);
+  if(!rows.length) return showMsg('Isi data akun dulu.',false);
+  $('bulkBtn').disabled=true; showMsg('Memproses '+rows.length+' akun...',true);
+  const d=await api({action:'bulk', rows});
   $('bulkBtn').disabled=false;
   if(!d) return;
   if(d.detail) return showMsg(d.detail,false);
   if(d.error) return showMsg('Gagal: '+d.error,false);
   $('bulkText').value=''; $('bulkFile').value='';
-  showMsg(`Selesai — ${d.added} ditambahkan, ${d.dup} sudah ada, ${d.notfound} tidak ketemu.`,true); load();
+  showMsg(`Selesai — ${d.added} ditambahkan, ${d.dup} duplikat, ${d.invalid} format tidak valid, ${d.notfound} username tidak ditemukan.`,true); load();
 }
 async function del(id){ if(!confirm('Hapus akun ini?')) return; const d=await api({action:'delete', id}); if(d&&d.detail) return showMsg(d.detail,false); load(); }
 async function refresh(id){ const d=await api({action:'refresh', id}); if(d&&d.detail) return showMsg(d.detail,false); load(); }

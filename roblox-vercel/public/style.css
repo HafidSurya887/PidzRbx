@@ -77,3 +77,8 @@ input[type=file]{padding:9px;font-size:13px}
 .login{max-width:340px;margin:60px auto}
 .login .panel{text-align:center}
 .login input{margin:14px 0}
+
+/* Data akun */
+.acc .info .dn,.acc .info .hn{overflow-wrap:anywhere;white-space:normal}
+.copyrow .cbtn{min-height:34px}
+@media(max-width:480px){.acc{align-items:flex-start}.acc img{width:52px;height:52px}.copyrow{gap:5px}.copyrow .cbtn{padding:7px 9px}}

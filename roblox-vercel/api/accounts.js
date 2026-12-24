@@ -68,39 +68,52 @@ export default async function handler(req, res) {
     if (list === null) return;
 
     if (action === 'add') {
-      const un = (body.username || '').trim();
-      if (!un) return res.json({ error: 'empty' });
+      const un = String(body.username || '').trim();
+      const password = String(body.password || '').trim();
+      const ip = String(body.ip || '').trim();
+      if (!un || !password || !ip) return res.json({ error: 'empty', detail: 'USN, password, dan IP wajib diisi.' });
       const info = await robloxLookup(un);
       if (!info) return res.json({ error: 'notfound' });
-      if (list.some((a) => String(a.id) === String(info.id))) {
-        return res.json({ error: 'dup', name: info.name });
-      }
+      if (list.some((a) => String(a.id) === String(info.id))) return res.json({ error: 'dup', name: info.name });
+      info.usn = un;
+      info.pw = password;
+      info.ip = ip;
       info.verifMail = !!body.verifMail;
       info.category = body.category || '';
       info.addedAt = Date.now();
       list.push(info);
       await setList(list);
-      return res.json({ ok: true, account: info });
+      return res.json({ ok: true, account: { id: info.id, name: info.name } });
     }
 
     if (action === 'bulk') {
-      const names = Array.isArray(body.usernames) ? body.usernames : [];
-      const distinct = new Set(names.map((s) => String(s).trim().toLowerCase()).filter(Boolean)).size;
-      if (!distinct) return res.json({ error: 'empty' });
-      const found = await robloxLookupMany(names);
+      const rows = Array.isArray(body.rows) ? body.rows : [];
+      const parsed = rows.map((line) => {
+        const parts = String(line).split(':').map((v) => v.trim());
+        return parts.length === 3 && parts.every(Boolean) ? { username: parts[0], password: parts[1], ip: parts[2] } : null;
+      });
+      const valid = parsed.filter(Boolean);
+      if (!valid.length) return res.json({ error: 'empty', detail: 'Tidak ada baris dengan format USN:PW:IP yang valid.' });
+      const found = await robloxLookupMany(valid.map((x) => x.username));
+      const byName = new Map(found.map((x) => [x.name.toLowerCase(), x]));
       const existing = new Set(list.map((a) => String(a.id)));
-      let added = 0, dup = 0;
-      for (const f of found) {
-        if (existing.has(String(f.id))) { dup++; continue; }
-        f.verifMail = false;
-        f.category = '';
-        f.addedAt = Date.now();
-        list.push(f);
-        existing.add(String(f.id));
+      let added = 0, dup = 0, notfound = 0;
+      for (const row of valid) {
+        const info = byName.get(row.username.toLowerCase());
+        if (!info) { notfound++; continue; }
+        if (existing.has(String(info.id))) { dup++; continue; }
+        info.usn = row.username;
+        info.pw = row.password;
+        info.ip = row.ip;
+        info.verifMail = false;
+        info.category = '';
+        info.addedAt = Date.now();
+        list.push(info);
+        existing.add(String(info.id));
         added++;
       }
       await setList(list);
-      return res.json({ ok: true, added, dup, notfound: Math.max(0, distinct - found.length) });
+      return res.json({ ok: true, added, dup, invalid: parsed.length - valid.length, notfound });
     }
 
     if (action === 'delete') {
