@@ -2,12 +2,13 @@ import { Redis } from '@upstash/redis';
 
 const KEY = 'settings';
 const ALLOWED = ['displayName', 'username', 'id', 'profile'];
+const ICONS = ['copy', 'user', 'at', 'hash', 'link', 'tag', 'star', 'shield', 'globe'];
 const DEFAULT = {
   order: ['displayName', 'username', 'id'],
   copyButtons: [
-    { label: 'USN', field: 'username' },
-    { label: 'ID', field: 'id' },
-    { label: 'Profil', field: 'profile' },
+    { label: 'USN', field: 'username', icon: 'user' },
+    { label: 'ID', field: 'id', icon: 'hash' },
+    { label: 'Profil', field: 'profile', icon: 'link' },
   ],
 };
 
@@ -51,7 +52,11 @@ export default async function handler(req, res) {
     const order = (Array.isArray(b.order) ? b.order : []).filter((f) => ALLOWED.includes(f));
     const copyButtons = (Array.isArray(b.copyButtons) ? b.copyButtons : [])
       .filter((x) => x && ALLOWED.includes(x.field))
-      .map((x) => ({ label: String(x.label || '').slice(0, 20) || x.field, field: x.field }))
+      .map((x) => ({
+        label: String(x.label || '').slice(0, 20) || x.field,
+        field: x.field,
+        icon: ICONS.includes(x.icon) ? x.icon : 'copy',
+      }))
       .slice(0, 6);
     const settings = {
       order: order.length ? order : DEFAULT.order,

@@ -32,9 +32,17 @@ label.f{display:block;font-size:12px;color:var(--mut);margin:0 0 5px 2px}
 .acc .hn{color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .copyrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.cbtn{background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
+.cbtn{display:inline-flex;align-items:center;gap:5px;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
 .cbtn:active{border-color:var(--accent2)}
 .cbtn.copied{background:rgba(47,169,104,.15);border-color:rgba(47,169,104,.4);color:#7fd6a5}
+.ic{width:14px;height:14px;flex:none}
+.iconpick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ichip{display:inline-flex;align-items:center;justify-content:center;width:40px;height:36px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--mut);cursor:pointer}
+.ichip .ic{width:18px;height:18px}
+.ichip.selected{border-color:var(--accent2);color:var(--text);background:var(--card2)}
+.btnedit{border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:10px;background:var(--card2)}
+.btnedit .setrow{margin-bottom:0}
+.btnedit .iconpick{margin-top:10px}
 .badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;line-height:1.4}
 .badge.cat{background:transparent;border:1px solid #6b4a2e;color:#d9ad7a}
 .badge.verif{background:rgba(47,169,104,.14);color:#53c98a;border:1px solid rgba(47,169,104,.3)}

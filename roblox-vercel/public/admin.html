@@ -120,13 +120,24 @@ function fieldSelect(sel){
   return `<select class="cb-field">${FIELDS.map(([v,l])=>`<option value="${v}" ${v===sel?'selected':''}>${l}</option>`).join('')}</select>`;
 }
 function copyBtnRow(b){
-  return `<div class="setrow">
-    <input type="text" class="cb-label" value="${esc(b.label)}" placeholder="Label" maxlength="20">
-    ${fieldSelect(b.field)}
-    <button class="iconbtn" onclick="this.closest('.setrow').remove()">✕</button>
+  const icon = b.icon || 'copy';
+  const chips = ICON_LIST.map(n=>`<span class="ichip ${n===icon?'selected':''}" data-ic="${n}">${iconSvg(n)}</span>`).join('');
+  return `<div class="btnedit">
+    <div class="setrow">
+      <input type="text" class="cb-label" value="${esc(b.label)}" placeholder="Nama tombol" maxlength="20">
+      ${fieldSelect(b.field)}
+      <button class="iconbtn" onclick="this.closest('.btnedit').remove()">✕</button>
+    </div>
+    <div class="iconpick">${chips}</div>
   </div>`;
 }
-function addCopyBtn(){ $('btnEditor').insertAdjacentHTML('beforeend', copyBtnRow({label:'Baru', field:'username'})); }
+function addCopyBtn(){ $('btnEditor').insertAdjacentHTML('beforeend', copyBtnRow({label:'Baru', field:'username', icon:'copy'})); }
+
+// pilih ikon
+document.addEventListener('click', (e)=>{
+  const chip = e.target.closest('.ichip');
+  if(chip){ chip.parentElement.querySelectorAll('.ichip').forEach(c=>c.classList.remove('selected')); chip.classList.add('selected'); }
+});
 
 function buildEditor(){
   $('btnEditor').innerHTML = (settings.copyButtons||[]).map(copyBtnRow).join('');
@@ -148,9 +159,10 @@ function toggleOrder(i){ orderEdit[i].show=!orderEdit[i].show; renderOrder(); }
 function moveOrder(i,d){ const j=i+d; if(j<0||j>=orderEdit.length) return; [orderEdit[i],orderEdit[j]]=[orderEdit[j],orderEdit[i]]; renderOrder(); }
 
 async function saveSettings(){
-  const copyButtons = [...$('btnEditor').querySelectorAll('.setrow')].map(r=>({
-    label: r.querySelector('.cb-label').value.trim(),
-    field: r.querySelector('.cb-field').value,
+  const copyButtons = [...$('btnEditor').querySelectorAll('.btnedit')].map(ed=>({
+    label: ed.querySelector('.cb-label').value.trim(),
+    field: ed.querySelector('.cb-field').value,
+    icon: (ed.querySelector('.ichip.selected')?.dataset.ic) || 'copy',
   }));
   const order = orderEdit.filter(o=>o.show).map(o=>o.field);
   if(!order.length) return showMsg('Minimal 1 baris harus tampil.', false);
