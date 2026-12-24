@@ -28,7 +28,6 @@ Selesai. Buka:
 - Tambah **by username** — satu username per baris untuk menambah banyak sekaligus.
 - Aplikasi ini **hanya menyimpan dan menampilkan data profil publik Roblox**.
   Tidak ada penyimpanan, tampilan, atau penyalinan password maupun IP.
-- Urutan baris dan tombol salin (USN / link profil) diatur di halaman admin.
+- Halaman depan menyediakan tombol salin USN, User ID, dan link profil. Urutan baris dan tombol salin diatur di halaman admin.
 - Klik "Detail akun" untuk melihat daftar game dimainkan (dari badge) + game favorit,
   semuanya bersumber dari API resmi Roblox.
-

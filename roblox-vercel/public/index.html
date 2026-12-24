@@ -152,6 +152,7 @@ function detailMarkup(a, d) {
 
   const foot = `<div class="detail-actions">
       <button class="detail-primary" data-v="${esc(username)}" onclick="copyText(this.dataset.v,this)">▢　Salin USN</button>
+      <button class="detail-secondary" data-v="${esc(a.id == null ? '' : String(a.id))}" onclick="copyText(this.dataset.v,this)">#　Salin User ID</button>
       <a class="detail-secondary" href="${esc(profile)}" target="_blank" rel="noopener noreferrer">Lihat profil Roblox ↗</a>
     </div>`;
 

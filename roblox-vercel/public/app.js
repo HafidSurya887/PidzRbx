@@ -31,6 +31,7 @@ const DEFAULT_SETTINGS = {
   order: ['usn', 'displayName', 'id'],
   copyButtons: [
     { label: '📋 Salin USN', field: 'usn', icon: 'user' },
+    { label: '🔢 Salin User ID', field: 'id', icon: 'hash' },
     { label: '🔗 Salin Profil', field: 'profile', icon: 'link' },
   ],
 };
@@ -89,6 +90,7 @@ function accCard(a, settings, actionsHtml, options = {}) {
   const publicActions = options.publicView ? `
       <div class="public-copy-actions">
         <button class="cbtn primary-copy" data-v="${esc(a.name || a.usn || '')}">${iconSvg('copy')}<span>Salin USN</span></button>
+        <button class="cbtn" data-v="${esc(a.id == null ? '' : String(a.id))}">${iconSvg('hash')}<span>Salin User ID</span></button>
         <button class="cbtn" data-v="${esc(PROFILE_URL(a.id))}">${iconSvg('link')}<span>Salin Profil</span></button>
       </div>` : (copyButtons ? `<div class="copyrow">${copyButtons}</div>` : '');
 
