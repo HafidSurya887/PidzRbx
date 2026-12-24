@@ -2,26 +2,50 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Daftar Akun Roblox</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d1b1a">
+<title>PIDZ — Roblox Accounts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div class="wrap">
-  <div class="top">
-    <div>
-      <h1>Daftar Akun</h1>
-      <div class="sub" id="count">memuat...</div>
+<body class="public-page">
+<div class="public-shell">
+  <header class="public-topbar">
+    <a class="brand" href="/" aria-label="PIDZ beranda"><span class="brand-mark">P</span><span>PIDZ<span class="brand-muted"> / ACCOUNTS</span></span></a>
+    <a class="admin-link" href="admin.html"><span aria-hidden="true">⌘</span> Admin</a>
+  </header>
+
+  <main>
+    <section class="public-intro">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> ROBLOX INVENTORY</div>
+        <h1>Koleksi Akun</h1>
+        <p>Informasi profil dan stok akun dalam satu tempat.</p>
+      </div>
+      <div class="stock-counter"><strong id="count">—</strong><span>akun tersedia</span></div>
+    </section>
+
+    <div class="searchbar public-search">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="q" placeholder="Cari username atau display name..." autocomplete="off" aria-label="Cari akun">
+      <span class="search-hint">SEARCH</span>
     </div>
-    <a class="btn ghost sm" href="admin.html">Admin</a>
-  </div>
 
-  <div class="searchbar">
-    <input id="q" placeholder="Cari username / display name..." autocomplete="off">
-  </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <div class="empty public-empty" id="empty" style="display:none">Belum ada akun yang ditampilkan.</div>
+  </main>
 
-  <div class="grid" id="grid"></div>
-  <div class="empty" id="empty" style="display:none">Belum ada akun. Tambah lewat halaman Admin.</div>
+  <footer class="public-footer"><span>PIDZ ACCOUNTS</span><span>Data profil bersumber dari informasi publik Roblox.</span></footer>
+</div>
+
+<div class="detail-backdrop" id="detailBackdrop" hidden>
+  <section class="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="sheet-handle"></div>
+    <button class="sheet-close" id="detailClose" aria-label="Tutup">×</button>
+    <div id="detailContent"></div>
+  </section>
 </div>
 
 <script src="app.js"></script>
@@ -29,30 +53,119 @@
 let data = [];
 let settings = DEFAULT_SETTINGS;
 const grid = document.getElementById('grid');
+const backdrop = document.getElementById('detailBackdrop');
+const detailContent = document.getElementById('detailContent');
 
 function render(list) {
-  document.getElementById('count').textContent = list.length + ' akun';
+  document.getElementById('count').textContent = list.length;
   document.getElementById('empty').style.display = list.length ? 'none' : 'block';
-  grid.innerHTML = list.map((a) => accCard(a, settings)).join('');
+  grid.innerHTML = list.map((a) => accCard(a, settings, '', { publicView: true })).join('');
 }
+
+function dateLabel(value) {
+  if (!value) return 'Belum tercatat';
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return 'Belum tercatat';
+  return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+function detailMarkup(a) {
+  const username = a.name || a.usn || 'Unknown';
+  const display = a.displayName || username;
+  const profile = PROFILE_URL(a.id);
+  const check = a.checkResult?.usernameStatus;
+  const usernameState = check === 'found' ? 'Ditemukan di pencarian publik' : check === 'not_found' ? 'Tidak ditemukan pada pemeriksaan terakhir' : 'Belum diperiksa';
+  const category = a.category ? `<span class="detail-tag manual">Label admin: ${esc(a.category)}</span>` : '<span class="detail-tag">Belum ada label admin</span>';
+  return `<div class="detail-profile-head">
+      <img class="detail-avatar" src="${esc(a.avatar || '')}" alt="Avatar ${esc(username)}" onerror="this.style.visibility='hidden'">
+      <div class="detail-identity">
+        <div class="detail-kicker">ROBLOX PROFILE</div>
+        <h2 id="detailTitle">${esc(display)}</h2>
+        <div class="detail-username">@${esc(username)}</div>
+        <div class="detail-tags">${a.verifiedBadge ? '<span class="detail-tag verified">✓ Verified Badge</span>' : '<span class="detail-tag">Verified badge: tidak terdeteksi</span>'}${category}</div>
+      </div>
+    </div>
+    <div class="detail-stats">
+      <div class="detail-stat"><span>ROBLOX USER ID</span><strong>${esc(a.id)}</strong></div>
+      <div class="detail-stat"><span>STATUS USERNAME</span><strong>${esc(usernameState)}</strong></div>
+      <div class="detail-stat"><span>MASUK KE STOK</span><strong>${esc(dateLabel(a.addedAt))}</strong></div>
+    </div>
+    <div class="detail-section">
+      <div class="detail-section-title"><span>01</span><h3>Informasi profil</h3></div>
+      <div class="detail-info-row"><span>Username</span><strong>@${esc(username)}</strong></div>
+      <div class="detail-info-row"><span>Display name</span><strong>${esc(display)}</strong></div>
+      <div class="detail-info-row"><span>Profil resmi</span><a href="${esc(profile)}" target="_blank" rel="noopener noreferrer">Buka Roblox ↗</a></div>
+    </div>
+    <div class="detail-section">
+      <div class="detail-section-title"><span>02</span><h3>Informasi tambahan</h3></div>
+      <div class="detail-placeholder-grid">
+        <div class="detail-placeholder"><strong>RAP / Lims</strong><span>Tidak tersedia dari data yang tersimpan.</span></div>
+        <div class="detail-placeholder"><strong>Inventory & game</strong><span>Belum dimuat oleh pemeriksaan profil dasar.</span></div>
+        <div class="detail-placeholder"><strong>IP & lokasi jaringan</strong><span>Tidak ditampilkan pada halaman publik.</span></div>
+        <div class="detail-placeholder"><strong>Password</strong><span>Disimpan di area admin, tidak dikirim oleh API publik.</span></div>
+      </div>
+    </div>
+    <div class="detail-section">
+      <div class="detail-section-title"><span>03</span><h3>Aktivitas game</h3></div>
+      <div class="detail-placeholder-grid">
+        <div class="detail-placeholder"><strong>Game dimainkan</strong><span>Daftar game publik belum dimuat.</span></div>
+        <div class="detail-placeholder"><strong>Game favorit</strong><span>Daftar favorit belum dimuat.</span></div>
+      </div>
+    </div>
+    <div class="detail-section">
+      <div class="detail-section-title"><span>04</span><h3>Avatar & item</h3></div>
+      <div class="detail-placeholder-grid">
+        <div class="detail-placeholder"><strong>Item avatar</strong><span>Rincian outfit belum tersedia dari data tersimpan.</span></div>
+        <div class="detail-placeholder"><strong>Badge</strong><span>Badge profil terverifikasi ditampilkan jika tersedia.</span></div>
+      </div>
+    </div>
+    <div class="detail-actions">
+      <button class="detail-primary" data-v="${esc(username)}" onclick="copyText(this.dataset.v,this)">▢　Salin USN</button>
+      <a class="detail-secondary" href="${esc(profile)}" target="_blank" rel="noopener noreferrer">Lihat profil Roblox ↗</a>
+    </div>
+  `;
+}
+
+function openDetail(id) {
+  const a = data.find((x) => String(x.id) === String(id));
+  if (!a) return;
+  detailContent.innerHTML = detailMarkup(a);
+  backdrop.hidden = false;
+  document.body.classList.add('modal-open');
+}
+function closeDetail() {
+  backdrop.hidden = true;
+  document.body.classList.remove('modal-open');
+}
+
+document.addEventListener('click', (e) => {
+  const detail = e.target.closest('[data-detail-id]');
+  if (detail) openDetail(detail.dataset.detailId);
+});
+document.getElementById('detailClose').addEventListener('click', closeDetail);
+backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeDetail(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDetail(); });
 
 async function load() {
   try {
-    const [ra, rs] = await Promise.all([fetch('/api/accounts'), fetch('/api/settings')]);
-    data = await ra.json();
-    settings = await rs.json();
-    if (data.error) { document.getElementById('count').textContent = 'gagal memuat'; data = []; }
+    const [ra, rs] = await Promise.all([fetch('/api/accounts', { cache: 'no-store' }), fetch('/api/settings', { cache: 'no-store' })]);
+    const accounts = await ra.json();
+    const prefs = await rs.json();
+    if (!ra.ok || !Array.isArray(accounts)) throw new Error(accounts.detail || 'Data akun tidak valid.');
+    data = accounts;
+    settings = prefs && !prefs.error ? prefs : DEFAULT_SETTINGS;
     render(data);
   } catch (e) {
-    document.getElementById('count').textContent = 'gagal memuat';
+    document.getElementById('count').textContent = '—';
+    document.getElementById('empty').textContent = 'Gagal memuat daftar akun. Coba muat ulang halaman.';
+    document.getElementById('empty').style.display = 'block';
   }
 }
 
 document.getElementById('q').addEventListener('input', (e) => {
   const v = e.target.value.toLowerCase().trim();
-  render(data.filter((a) => (a.name + ' ' + a.displayName + ' ' + (a.usn||'')).toLowerCase().includes(v)));
+  render(data.filter((a) => `${a.name || ''} ${a.displayName || ''} ${a.usn || ''}`.toLowerCase().includes(v)));
 });
-
 load();
 </script>
 </body>

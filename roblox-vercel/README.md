@@ -28,5 +28,5 @@ Selesai. Buka:
 ## Format stok akun
 - Tambah satu akun atau banyak akun dengan format `USN:PW:IP` (satu akun per baris).
 - Urutan informasi dan tombol salin dapat diatur di halaman admin.
-- **Penting:** endpoint daftar akun saat ini bersifat publik, sehingga password dan IP yang disimpan dapat dibaca siapa pun yang membuka situs/API. Jangan masukkan password akun pribadi atau alamat IP sensitif; gunakan hanya data yang memang berhak kamu bagikan. Penjualan/pemindahan akun juga perlu mengikuti ketentuan Roblox.
-
+- Endpoint publik `/api/accounts` hanya mengirim data profil publik dan tidak mengirim password atau IP. Admin yang sudah lolos autentikasi dapat memuat data internal melalui header `x-admin`.
+- Halaman publik tidak menampilkan password atau IP. Halaman profil menandai informasi yang belum tersedia, bukan mengisi data perkiraan. Status password dan DATPOL/DATVER tidak diverifikasi oleh pemeriksaan username publik.

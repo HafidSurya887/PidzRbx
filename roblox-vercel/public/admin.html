@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="admin-page">
 
 <!-- LOGIN -->
 <div class="login" id="loginBox">
@@ -76,12 +76,27 @@
     <div style="margin-top:14px"><button class="btn" onclick="saveSettings()">Simpan pengaturan</button></div>
   </div>
 
-  <div class="panel checker-panel">
-    <div class="ptitle">Pemeriksaan stok</div>
-    <p class="hint" style="margin:0 0 12px">Memeriksa apakah username masih ditemukan di Roblox dan kelengkapan data stok. Password tidak dicoba untuk login, dan status DATPOL/DATVER tidak ditebak.</p>
-    <button class="btn" id="checkAllBtn" onclick="checkAllAccounts()">Periksa semua stok</button>
-    <div id="checkSummary" class="check-summary" aria-live="polite"></div>
-  </div>
+  <section class="panel checker-panel">
+    <div class="checker-head">
+      <div>
+        <div class="ptitle">Antrean pemeriksaan</div>
+        <p class="hint checker-note">Cek username publik Roblox satu per satu. Password dan status DATPOL/DATVER tidak diuji otomatis karena tidak ada hasil resmi yang bisa dipastikan lewat pemeriksaan publik.</p>
+      </div>
+      <span class="queue-state" id="queueState">Siap</span>
+    </div>
+    <div class="queue-stats">
+      <div><strong id="queueDone">0</strong><span>Selesai</span></div>
+      <div><strong id="queueCurrent">—</strong><span>Sedang dicek</span></div>
+      <div><strong id="queueLeft">0</strong><span>Menunggu</span></div>
+    </div>
+    <div class="queue-track"><span id="queueBar"></span></div>
+    <div class="queue-actions">
+      <button class="btn" id="checkAllBtn" onclick="checkAllAccounts()">Mulai cek semua</button>
+      <button class="btn ghost" id="stopQueueBtn" onclick="stopQueue()" disabled>Hentikan antrean</button>
+    </div>
+    <div id="checkSummary" class="check-summary" aria-live="polite">Hasil hanya menyatakan apakah username ditemukan pada pencarian publik Roblox, bukan apakah password benar.</div>
+    <div class="queue-log" id="queueLog" aria-live="polite"></div>
+  </section>
 
   <div class="countbar" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px;flex-wrap:wrap">
     <div class="count" id="count" style="margin:0"></div>
@@ -105,6 +120,7 @@ async function showPanel(){
   $('loginBox').style.display='none'; $('panel').style.display='block';
   try { settings = await (await fetch('/api/settings')).json(); } catch(_){ settings = DEFAULT_SETTINGS; }
   buildEditor();
+  queueUI({done:0,total:0,current:'—',state:'Siap'});
   load();
 }
 
@@ -229,30 +245,114 @@ async function deleteAll(){
   load();
 }
 async function refresh(id){ const d=await api({action:'refresh', id}); if(d&&d.detail) return showMsg(d.detail,false); load(); }
+let queueRunning = false;
+let queueStopRequested = false;
+
+function queueUI({done=0,total=0,current='—',state='Siap'}={}){
+  $('queueDone').textContent = String(done);
+  $('queueCurrent').textContent = current || '—';
+  $('queueLeft').textContent = String(Math.max(0,total-done-(current && current!=='—' ? 1 : 0)));
+  $('queueState').textContent = state;
+  $('queueBar').style.width = total ? `${Math.round(done/total*100)}%` : '0%';
+  $('checkAllBtn').disabled = queueRunning;
+  $('stopQueueBtn').disabled = !queueRunning;
+  $('checkAllBtn').textContent = queueRunning ? 'Antrean berjalan…' : 'Mulai cek semua';
+}
+function queueLog(message, type=''){
+  const el = $('queueLog');
+  const row = document.createElement('div');
+  row.className = `queue-log-row ${type}`;
+  row.textContent = message;
+  el.prepend(row);
+  while(el.children.length > 8) el.lastElementChild.remove();
+}
+function wait(ms){ return new Promise(resolve => setTimeout(resolve, ms)); }
+
 async function checkAccount(id){
   const button=document.querySelector(`[data-check-id="${CSS.escape(String(id))}"]`);
-  if(button){button.disabled=true;button.textContent='Memeriksa…';}
+  if(button){button.disabled=true;button.textContent='Mengecek…';}
   const d=await api({action:'checkAccount',id});
   if(button){button.disabled=false;button.textContent='Periksa';}
   if(!d) return;
   if(d.error||d.detail) return showMsg(d.detail||'Pemeriksaan gagal.',false);
-  showMsg(d.result?.usernameStatus==='found'?'Username ditemukan di Roblox. Password dan DATPOL/DATVER belum diverifikasi.':'Username tidak ditemukan saat pemeriksaan. Coba lagi nanti.',d.result?.usernameStatus==='found');
-  load();
-}
-async function checkAllAccounts(){
-  const b=$('checkAllBtn'); b.disabled=true; b.textContent='Memeriksa stok…';
-  const d=await api({action:'checkAll'});
-  b.disabled=false; b.textContent='Periksa semua stok';
-  if(!d) return;
-  if(d.error||d.detail) return showMsg(d.detail||'Pemeriksaan gagal.',false);
-  $('checkSummary').textContent=`Selesai: ${d.checked} diperiksa · ${d.found} username ditemukan · ${d.missing} tidak ditemukan. Password dan kategori DATPOL/DATVER tetap perlu konfirmasi melalui sumber resmi.`;
-  showMsg('Pemeriksaan stok selesai.',true); load();
+  const status=d.result?.usernameStatus;
+  showMsg(status==='found'
+    ? 'Username ditemukan di pencarian publik Roblox. Password dan DATPOL/DATVER belum diverifikasi.'
+    : status==='not_found'
+      ? 'Username tidak ditemukan pada pemeriksaan publik. Ini bukan bukti password salah.'
+      : 'Pemeriksaan belum menghasilkan kepastian.', status==='found');
+  await load();
 }
 
+async function checkAllAccounts(){
+  if(queueRunning) return;
+  let list = [];
+  try {
+    const r = await fetch('/api/accounts', {headers:{'x-admin':pass}, cache:'no-store'});
+    list = await r.json();
+    if(!Array.isArray(list)) throw new Error('Daftar akun tidak valid.');
+  } catch(e) {
+    return showMsg('Gagal memuat stok untuk antrean pemeriksaan.', false);
+  }
+  if(!list.length) return showMsg('Belum ada akun untuk diperiksa.', false);
+
+  queueRunning = true;
+  queueStopRequested = false;
+  let done = 0, found = 0, notFound = 0, failed = 0;
+  $('queueLog').innerHTML = '';
+  $('checkSummary').textContent = `Antrean dimulai untuk ${list.length} akun. Satu akun diperiksa setiap giliran.`;
+  queueUI({done,total:list.length,current:'Menyiapkan',state:'Berjalan'});
+  showMsg(`Antrean pemeriksaan dimulai: ${list.length} akun.`, true);
+
+  for (let i=0; i<list.length; i++) {
+    if(queueStopRequested) break;
+    const account = list[i];
+    const label = account.name || account.usn || `Akun ${i+1}`;
+    queueUI({done,total:list.length,current:`${i+1}/${list.length}`,state:'Berjalan'});
+    queueLog(`Memeriksa ${label}…`);
+    try {
+      const d = await api({action:'checkAccount', id:account.id});
+      if(!d || d.error || d.detail) {
+        failed++;
+        queueLog(`${label}: pemeriksaan gagal, bisa dicoba ulang.`, 'error');
+      } else if(d.result?.usernameStatus === 'found') {
+        found++;
+        queueLog(`${label}: username ditemukan. Password belum diuji.`, 'success');
+      } else if(d.result?.usernameStatus === 'not_found') {
+        notFound++;
+        queueLog(`${label}: username tidak ditemukan pada pencarian publik.`, 'warning');
+      } else {
+        failed++;
+        queueLog(`${label}: hasil belum pasti.`, 'warning');
+      }
+    } catch(_) {
+      failed++;
+      queueLog(`${label}: koneksi gagal, bisa dicoba ulang.`, 'error');
+    }
+    done++;
+    queueUI({done,total:list.length,current:queueStopRequested?'Dihentikan':(done<list.length?`${done+1}/${list.length}`:'—'),state:queueStopRequested?'Dihentikan':(done===list.length?'Selesai':'Berjalan')});
+    $('checkSummary').textContent = `${done}/${list.length} selesai · ${found} username ditemukan · ${notFound} tidak ditemukan · ${failed} gagal/belum pasti. Password dan DATPOL/DATVER tidak diuji oleh pemeriksaan publik ini.`;
+    await load();
+    if(done < list.length && !queueStopRequested) await wait(650);
+  }
+
+  const stopped = queueStopRequested;
+  queueRunning = false;
+  queueUI({done,total:list.length,current:'—',state:stopped?'Dihentikan':'Selesai'});
+  $('checkSummary').textContent = `${done}/${list.length} selesai${stopped?' (antrean dihentikan)':''} · ${found} username ditemukan · ${notFound} tidak ditemukan · ${failed} gagal/belum pasti. Pemeriksaan ini tidak menguji password atau memastikan DATPOL/DATVER.`;
+  showMsg(stopped ? 'Antrean dihentikan. Hasil yang sudah selesai tetap tersimpan.' : 'Antrean pemeriksaan selesai.', true);
+  await load();
+}
+function stopQueue(){
+  if(!queueRunning) return;
+  queueStopRequested = true;
+  $('queueState').textContent = 'Menghentikan…';
+  $('stopQueueBtn').disabled = true;
+}
 async function load(){
   let list=[];
   try{
-    const [ra,rs]=await Promise.all([fetch('/api/accounts'), fetch('/api/settings')]);
+    const [ra,rs]=await Promise.all([fetch('/api/accounts',{headers:{'x-admin':pass},cache:'no-store'}), fetch('/api/settings',{cache:'no-store'})]);
     list=await ra.json(); settings=await rs.json();
     if(list.error){ showMsg(list.detail||'Gagal memuat.',false); list=[]; }
   }catch(_){ showMsg('Gagal memuat daftar.',false); }

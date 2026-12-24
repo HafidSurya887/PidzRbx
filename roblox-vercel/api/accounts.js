@@ -42,11 +42,20 @@ async function setList(list) {
 }
 
 export default async function handler(req, res) {
-  // ---- GET: daftar akun (publik) ----
+  // ---- GET: data publik / data lengkap admin ----
   if (req.method === 'GET') {
     const list = await getList(res);
     if (list === null) return;
-    return res.json(list);
+    res.setHeader('Cache-Control', 'no-store, max-age=0');
+    const isAdmin = !!process.env.ADMIN_PASS && (req.headers['x-admin'] || '') === process.env.ADMIN_PASS;
+    if (isAdmin) return res.json(list);
+    // Password dan IP tidak pernah dikirim ke endpoint publik.
+    const safeList = list.map((a) => ({
+      id: a.id, name: a.name, displayName: a.displayName, avatar: a.avatar,
+      verifiedBadge: !!a.verifiedBadge, category: a.category || '',
+      addedAt: a.addedAt || null, checkResult: a.checkResult || null,
+    }));
+    return res.json(safeList);
   }
 
   // ---- POST: aksi admin ----
@@ -144,8 +153,10 @@ export default async function handler(req, res) {
         a.checkResult = {
           usernameStatus: exists ? 'found' : 'not_found',
           passwordStatus: 'not_checked',
-          verificationStatus: 'not_available_publicly',
+          verificationStatus: 'not_verified',
           category: 'unknown',
+          checkMethod: 'roblox_public_username_lookup',
+          note: 'Pemeriksaan ini hanya mengecek keberadaan username melalui pencarian publik Roblox; tidak menguji password atau status verifikasi email/telepon.',
           checkedAt: Date.now(),
         };
       }
