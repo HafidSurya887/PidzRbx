@@ -8,6 +8,14 @@ function getPrivateAccounts(){ try { return JSON.parse(localStorage.getItem(PRIV
 function setPrivateAccount(username, pw, ip){ const all=getPrivateAccounts(); all[String(username||'').toLowerCase()]={pw:String(pw||''),ip:String(ip||'')}; localStorage.setItem(PRIVATE_KEY,JSON.stringify(all)); }
 function getPrivateAccount(username){ return getPrivateAccounts()[String(username||'').toLowerCase()] || {}; }
 
+// Status pemeriksaan manual dashboard, disimpan lokal di browser.
+const REVIEW_KEY = 'pidz_manual_review_status_v1';
+function getReviewStatuses(){ try { return JSON.parse(localStorage.getItem(REVIEW_KEY) || '{}'); } catch(_) { return {}; } }
+function saveReviewStatuses(v){ localStorage.setItem(REVIEW_KEY, JSON.stringify(v)); }
+function reviewKey(a){ return String(a.id || a.name || '').toLowerCase(); }
+function setReviewStatus(id, status){ const all=getReviewStatuses(); all[id]={status,done:true}; saveReviewStatuses(all); window.dispatchEvent(new Event('pidz-review-change')); }
+function restoreReviewedAccounts(){ const all=getReviewStatuses(); Object.keys(all).forEach(k=>{if(all[k]&&typeof all[k]==='object') all[k].done=false;}); saveReviewStatuses(all); window.dispatchEvent(new Event('pidz-review-change')); }
+
 const FIELD_DEFS = {
   usn: { label: 'Username', get: (a) => a.usn || a.name || '', show: (a) => 'USN: ' + (a.usn || a.name || '') },
   displayName: { label: 'Display name', get: (a) => a.displayName || '', show: (a) => a.displayName || '' },
@@ -94,6 +102,17 @@ function accCard(a, settings, actionsHtml, options = {}) {
   }).join('');
 
   const privateData = getPrivateAccount(a.name || a.usn || '');
+  const reviewStatus = options.publicView ? ((getReviewStatuses()[reviewKey(a)] || {}).status || '') : '';
+  const reviewControls = options.publicView ? `
+      <div class="dashboard-review">
+        <div class="review-statuses">
+          <button class="review-btn valid ${reviewStatus==='Valid'?'selected':''}" data-review-id="${esc(reviewKey(a))}" data-review-status="Valid">✓ Valid</button>
+          <button class="review-btn invalid ${reviewStatus==='Invalid'?'selected':''}" data-review-id="${esc(reviewKey(a))}" data-review-status="Invalid">× Invalid</button>
+          <button class="review-btn secure ${reviewStatus==='Secure'?'selected':''}" data-review-id="${esc(reviewKey(a))}" data-review-status="Secure">⬡ Secure</button>
+          <button class="review-btn cross ${reviewStatus==='Cross'?'selected':''}" data-review-id="${esc(reviewKey(a))}" data-review-status="Cross">◇ Cross</button>
+        </div>
+        ${reviewStatus ? `<div class="review-current">Status tersimpan: <b>${esc(reviewStatus)}</b></div>` : ''}
+      </div>` : '';
   const publicActions = options.publicView ? `
       <div class="public-copy-actions">
         <button class="cbtn primary-copy" data-v="${esc(a.name || a.usn || '')}">${iconSvg('copy')}<span>Salin USN</span></button>
@@ -113,6 +132,7 @@ function accCard(a, settings, actionsHtml, options = {}) {
     </div>
     <div class="public-divider"></div>
     ${publicActions}
+    ${reviewControls}
     <div class="public-card-foot">
       <span>Informasi profil publik Roblox</span>
       <button class="detail-open" data-detail-id="${esc(a.id)}" type="button">Detail akun <span>↗</span></button>
@@ -124,4 +144,9 @@ function accCard(a, settings, actionsHtml, options = {}) {
 document.addEventListener('click', (e) => {
   const b = e.target.closest('.cbtn');
   if (b) copyText(b.dataset.v, b);
+});
+
+document.addEventListener('click', (e) => {
+  const review = e.target.closest('[data-review-id][data-review-status]');
+  if (review) { e.preventDefault(); setReviewStatus(review.dataset.reviewId, review.dataset.reviewStatus); }
 });

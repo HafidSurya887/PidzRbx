@@ -33,8 +33,9 @@
       <span class="search-hint">SEARCH</span>
     </div>
 
+    <div class="review-summary" id="reviewSummary" aria-live="polite"></div>
     <div class="grid" id="grid" aria-live="polite"></div>
-    <div class="empty public-empty" id="empty" style="display:none">Belum ada akun yang ditampilkan.</div>
+    <div class="empty public-empty" id="empty" style="display:none">Tidak ada akun yang menunggu pemeriksaan.</div>
   </main>
 
   <footer class="public-footer"><span>PIDZ ACCOUNTS</span><span>Data profil bersumber dari informasi publik Roblox.</span></footer>
@@ -48,6 +49,10 @@
   </section>
 </div>
 
+<button class="restore-floating" id="restoreFloating" type="button" onclick="restoreReviewedAccounts()" hidden>
+  ↶ Kembalikan semua <span id="restoreCount">0</span>
+</button>
+
 <script src="app.js"></script>
 <script>
 let data = [];
@@ -57,9 +62,16 @@ const backdrop = document.getElementById('detailBackdrop');
 const detailContent = document.getElementById('detailContent');
 
 function render(list) {
-  document.getElementById('count').textContent = list.length;
-  document.getElementById('empty').style.display = list.length ? 'none' : 'block';
-  grid.innerHTML = list.map((a) => accCard(a, settings, '', { publicView: true })).join('');
+  const statuses = getReviewStatuses();
+  const pending = list.filter(a => !(statuses[reviewKey(a)] && statuses[reviewKey(a)].done));
+  const reviewed = list.length - pending.length;
+  document.getElementById('count').textContent = pending.length;
+  document.getElementById('empty').style.display = pending.length ? 'none' : 'block';
+  document.getElementById('reviewSummary').textContent = `${reviewed} sudah diperiksa · ${pending.length} menunggu`;
+  grid.innerHTML = pending.map((a) => accCard(a, settings, '', { publicView: true })).join('');
+  const restore = document.getElementById('restoreFloating');
+  document.getElementById('restoreCount').textContent = reviewed;
+  restore.hidden = reviewed === 0;
 }
 
 function dateLabel(value) {
@@ -187,6 +199,11 @@ document.addEventListener('click', (e) => {
 document.getElementById('detailClose').addEventListener('click', closeDetail);
 backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeDetail(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDetail(); });
+
+window.addEventListener('pidz-review-change', () => {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  render(q ? data.filter(a => `${a.name||''} ${a.displayName||''}`.toLowerCase().includes(q)) : data);
+});
 
 async function load() {
   try {
